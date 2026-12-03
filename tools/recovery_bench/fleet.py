@@ -1,6 +1,7 @@
 """Fixed local fleet batches against a fresh benchmark-owned broker."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
+import os
 from pathlib import Path
 import resource
 import statistics
@@ -10,6 +11,7 @@ from time import perf_counter_ns
 
 from harness import Broker, Plant, wait_for
 from pqgrid.mqtt import topics
+from pqgrid.mqtt.device_node import TransportError
 from pqgrid.wire import peek_tag
 
 from .combined import process_cpu
@@ -17,6 +19,23 @@ from .evidence import collect
 
 CASES = ("1", "10", "100")
 MAX_PARALLEL = 16
+
+
+def setup_failure(broker, device, connack_codes, exc, enrolled, offered):
+    log_tail = Path(broker.log).read_text(errors="replace").splitlines()[-32:]
+    flags = ("New connection", "New client connected", "Protocol error", "OpenSSL Error", "not authorised")
+    event = {
+        "role": "driver", "event": "enrollment_setup_failed", "time_ns": perf_counter_ns(),
+        "device": device.did.decode(), "exception": type(exc).__name__, "connack_codes": connack_codes,
+        "internal_callback_errors": len(device.mq.internal_errors),
+        "device_callback_error_types": sorted({entry[1] for entry in device.mq.internal_errors}),
+        "broker_recent_events": {flag: sum(flag in line for line in log_tail) for flag in flags},
+        "broker_running": broker.proc.poll() is None,
+    }
+    if Path("/proc/self/fd").exists():
+        event["runner_open_fds"] = len(os.listdir("/proc/self/fd"))
+    timeout = isinstance(exc, TimeoutError) or isinstance(exc, TransportError) and str(exc) == "no CONNACK"
+    return "timeout" if timeout else "failure", {"offered_devices": offered, "enrolled_before_failure": enrolled}, [event]
 
 
 def attempt(case, block, ident):
@@ -30,11 +49,24 @@ def attempt(case, block, ident):
         devices = [plant.add(f"der-{index:04d}".encode(), "der_ctrl") for index in range(count)]
         plant.publish_acl()
         plant.u.start()
-        for device in devices:
-            device.mq.connect()
-            device.mq.establish()
-            if not device.mq.flush(3):
-                raise TimeoutError("initial device setup did not flush")
+        for enrolled, device in enumerate(devices):
+            codes = []
+            callback = device.mq.c.on_connect
+
+            def observe_connack(paho, userdata, flags, reason, properties):
+                codes.append(reason.value)
+                callback(paho, userdata, flags, reason, properties)
+
+            device.mq.c.on_connect = observe_connack
+            try:
+                device.mq.connect()
+                device.mq.establish()
+                if not device.mq.flush(3):
+                    raise TimeoutError("initial device setup did not flush")
+            except (TransportError, OSError) as exc:
+                return setup_failure(broker, device, codes, exc, enrolled, count)
+            finally:
+                device.mq.c.on_connect = callback
             device.mq.disconnect()
 
         released = Event()

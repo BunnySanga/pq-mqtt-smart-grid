@@ -6,6 +6,18 @@ import paho.mqtt.client as mqtt
 class ResumingClient(mqtt.Client):
     tls_session = None
 
+    def _thread_main(self) -> None:
+        # Paho 2.1.0 creates a wakeup socket pair in loop_start(). Dispose of that
+        # pair before publishing that the thread has stopped. MQTT transport
+        # lifetime still follows Paho's disconnect and reconnect handling.
+        try:
+            self.loop_forever(retry_first_connection=True)
+        finally:
+            try:
+                self._reset_sockets(sockpair_only=True)
+            finally:
+                self._thread = None
+
     def replace_context(self, ctx):
         # Persistence backend survives CA rotation; fingerprint validation discards
         # credentials from the previous identity/trust configuration.

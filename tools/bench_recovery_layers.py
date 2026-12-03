@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests"), str(ROOT / "tests" / "integration")]
@@ -108,7 +109,8 @@ def main():
         counts = result["outcomes"]
         print(case, counts)
         bad += result["attempts"] - counts["success"]
-    return bool(bad or not summary or any(value["attempts"] != args.attempts for value in summary.values()))
+    validation = json.loads((args.output / "validation.json").read_text(encoding="utf-8"))
+    return bool(bad or validation["completed_timed_attempts"] != validation["planned_timed_attempts"])
 
 
 if __name__ == "__main__":

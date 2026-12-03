@@ -1,8 +1,10 @@
 """A TLS-authenticated broker may still refuse MQTT authorization."""
+import socket
 from threading import Event
 from types import SimpleNamespace
 from unittest.mock import Mock
 
+import paho.mqtt.client as mqtt
 import pytest
 from paho.mqtt.packettypes import PacketTypes
 from paho.mqtt.reasoncodes import ReasonCode
@@ -43,3 +45,26 @@ def test_tls_setup_failure_closes_the_transport_immediately(stage):
     with pytest.raises(ssl.SSLError):
         ResumingClient._ssl_wrap_socket(client, raw)
     raw.close.assert_called_once()
+
+
+def test_each_stopped_network_loop_releases_its_wakeup_sockets(monkeypatch):
+    client = ResumingClient(mqtt.CallbackAPIVersion.VERSION2, client_id="loop-cleanup")
+    exit_loop = Event()
+
+    def run_loop(*, retry_first_connection):
+        assert retry_first_connection
+        assert exit_loop.wait(2)
+
+    monkeypatch.setattr(mqtt, "_socketpair_compat", socket.socketpair)
+    monkeypatch.setattr(client, "loop_forever", run_loop)
+    for _ in range(2):
+        exit_loop.clear()
+        assert client.loop_start() == mqtt.MQTT_ERR_SUCCESS
+        read, write = client._sockpairR, client._sockpairW
+        assert read.fileno() >= 0 and write.fileno() >= 0
+        thread = client._thread
+        exit_loop.set()
+        thread.join(2)
+        assert not thread.is_alive() and client._thread is None
+        assert read.fileno() == write.fileno() == -1
+        assert client._sockpairR is client._sockpairW is None
