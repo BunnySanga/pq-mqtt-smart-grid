@@ -37,10 +37,10 @@ The follow-up review, fixes and matched resumption measurements are recorded in
 The active dependency pin is cryptography **51.0.0** with pyOpenSSL **26.5.1**; official wheels use
 OpenSSL **4.1.1**. Historical validation environments below are retained as evidence, not current requirements.
 
-**Latest recorded full-suite result:** 741 tests passed with no skips in Docker (234.40 s) at `99435af`, including
-real Mosquitto and the F01 regressions. The [suite log and software pilot](codex_research/objective3-layered/software-pilot/README.md)
-record the later source and measurement boundaries. The earlier 723-test result and four focused mutation results
-describe the preceding review build.
+**Latest recorded full-suite result:** 743 tests passed with no skips in Docker (240.27 s) at `f1cf2ab`, including
+real Mosquitto, F01 and the socket cleanup regression. The [fixed-build log](codex_research/objective3-layered/software-f1cf2ab/docker-test-results.txt)
+records this run. The 741-test [software pilot log](codex_research/objective3-layered/software-pilot/README.md) and the earlier
+723-test run describe preceding builds.
 
 Additional invariants: flash record operations are serialized across TLS and application threads; a refused
 MQTT CONNACK never means ready; unknown/stale handles are neutral `credential_misses`, not clone alarms;

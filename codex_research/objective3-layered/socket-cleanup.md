@@ -29,3 +29,6 @@ The stages run serially. The full Docker regression gates the component, resourc
 loss diagnostics. The primary schedule is 1,000 timed attempts per A-D/restart cell, ten blocks,
 three warmups per cell, scheduling seed 301, a 30-second attempt limit, and a six-hour primary wall
 budget. Each completed attempt is retained. Hardware implementation is excluded.
+
+The [fixed-build regression](software-f1cf2ab/README.md) passed 743 tests without skips and advanced
+the campaign to component timing.

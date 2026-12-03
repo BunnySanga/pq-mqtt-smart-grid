@@ -687,7 +687,7 @@ project's explicit requirements; it does not prove superiority over unbenchmarke
 ### Software evaluation completion checklist
 
 - [x] F01 is integrated in the combined source, with supplied and live-policy regressions passing.
-- [x] F01 and the unchanged production tree have a new Docker regression receipt with required broker tests and zero skips.
+- [x] F01 and the socket cleanup have a [fixed-build Docker regression receipt](objective3-layered/software-f1cf2ab/docker-test-results.txt) with required broker tests and zero skips.
 - [ ] Both TLS roles have separate full/resumed timings, traffic and resource results with qualified memory scope. Timing and traffic pilot tables are available.
 - [x] E2E full/resumed component measurements and enrollment cost have separate pilot tables.
 - [ ] A–D are measured for device-only, utility-only and both-endpoint restart with actual mode evidence. The 360-attempt pilot is complete.
