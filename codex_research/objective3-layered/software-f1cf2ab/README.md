@@ -102,9 +102,24 @@ used process RSS sampling and Python allocation tracing, with timing excluded fr
 [raw attempt, event and RSS records](combined-resources/raw.tar.gz).
 Raw archive SHA-256: `8f47c95312daa93fb945f20f015872bf0de24163b6854064b16c41bcf478be4d`.
 
+## Timing diagnostics
+
+The profiling and two observer runs each retained 120 successful attempts, ten per cell. For D with
+both endpoints restarting, median serialization work was 26 calls totaling 0.096 ms on the device
+and 29 totaling 0.117 ms on the utility. Those spans measure the serialization calls only. In the
+separate isolated utility TLS test the cache clear took 1.334 ms at the median. These findings support
+retaining the existing serialization implementation while evaluating the combined wall times.
+
+The median durable time with standard minus minimal observation varied by case from -5.32 to
++3.68 ms. The runs differ in capture detail and were run separately. This small comparison supplies
+no stable overhead estimate to subtract from primary timings.
+
+[Serialization profile](profiling/summary.json) · [standard observer](observer-standard/summary.json) ·
+[minimal observer](observer-minimal/summary.json).
+
 ## Full-schedule collection
 
-The primary experiment uses the frozen image and runs after the profiling and observer diagnostics.
+The primary experiment started on the frozen image after the completed profiling and observer diagnostics.
 [The archive tool](../../../tools/archive_objective3_software.py) exports a retained campaign container
 and verifies the expected 12,000 timed attempts across 10 balanced blocks, the 36 warmups, and the
 mode, stream reconciliation, and authenticated acknowledgement evidence for successful attempts.
