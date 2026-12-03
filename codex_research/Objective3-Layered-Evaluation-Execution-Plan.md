@@ -1,6 +1,8 @@
 # Objective 3: detailed implementation and evaluation plan
 
-Date: 3 December 2026. **Status: plan only; the work packages below are not completed by this document.**
+Date: 3 December 2026. **Status: F01 and the Docker software pilot are complete.** The
+[software pilot evidence](objective3-layered/software-pilot/README.md) links the receipts and run manifests.
+See the [completion checklist](#software-evaluation-completion-checklist) for remaining software work.
 
 This plan turns the outstanding work in the session-resumption brief into executable work packages. It
 supplements [the measurement audit](Objective3-Layered-Metrics-Plan.md) and preserves all historical reports
@@ -661,8 +663,8 @@ with a reason, not zero or an unexplained empty cell. Keep packet captures, if a
 limited to synthetic test traffic. Do not commit private credentials, caches, SQLite secrets or TLS key logs.
 Keep heavyweight public evidence outside git if needed, with an immutable location/checksum in the manifest.
 
-Commands for the new CLI will be recorded after implementation and a verified smoke run. No proposed CLI
-command in this plan should be mistaken for an already working tool.
+The [benchmark harness notes](../tools/recovery_bench/README.md) describe the implemented CLI. Each published
+run identifies its scope and exact benchmark inputs in its manifest.
 
 ## 15. P7 — final result presentation and acceptance criteria
 
@@ -684,13 +686,13 @@ project's explicit requirements; it does not prove superiority over unbenchmarke
 
 ### Software evaluation completion checklist
 
-- [ ] F01 is integrated in the combined source, with supplied and live-policy regressions passing.
-- [ ] New regression receipt is tied to the exact final production source; required broker tests did not skip.
-- [ ] Both TLS roles have separate full/resumed timings, traffic and resource results with qualified memory scope.
-- [ ] E2E full/resumed component measurements and enrollment cost have separate tables.
-- [ ] A–D are measured for device-only, utility-only and both-endpoint restart with actual mode evidence.
-- [ ] A protected alert and authenticated acknowledgement establish application recovery; duplicates are checked.
-- [ ] Warm E2E reuse, fallback and queued-alert cases are separately described and measured to their declared scope.
+- [x] F01 is integrated in the combined source, with supplied and live-policy regressions passing.
+- [x] F01 and the unchanged production tree have a new Docker regression receipt with required broker tests and zero skips.
+- [ ] Both TLS roles have separate full/resumed timings, traffic and resource results with qualified memory scope. Timing and traffic pilot tables are available.
+- [x] E2E full/resumed component measurements and enrollment cost have separate pilot tables.
+- [ ] A–D are measured for device-only, utility-only and both-endpoint restart with actual mode evidence. The 360-attempt pilot is complete.
+- [x] The pilot verifies protected alert acceptance and authenticated acknowledgement, with duplicate checks.
+- [x] Warm E2E reuse, single credential loss and queued-alert pilot cases have separately labeled evidence.
 - [ ] Retained data, allocated storage, RAM and write/erase cost are not conflated.
 - [ ] All planned timed attempts are accounted for; uncertainty, observer overhead and exclusions are disclosed.
 - [ ] Failure/security results and capacity limits have reproducible evidence; no unresolved critical finding is hidden.
@@ -698,7 +700,7 @@ project's explicit requirements; it does not prove superiority over unbenchmarke
 - [ ] Current documentation and CLAUDE's updated/unchanged register match the actual completion state.
 - [ ] Historical reports remain unchanged; a new final PDF records methodology, results and remaining work.
 - [ ] Changes are published on the review branch/PR; merge is a separate action.
-- [ ] The user's local commit/diff comparison is completed when that folder is accessible, or explicitly pending.
+- [x] The user's Mac F01 changes were reconciled with the reviewed PR base in an isolated checkout.
 
 ### Separate deployment/research completion checklist
 
@@ -707,5 +709,5 @@ project's explicit requirements; it does not prove superiority over unbenchmarke
 - [ ] Independent restore fencing, backup/secret protection and revocation procedures are deployed and exercised.
 - [ ] The custom E2E composition has the required formal/security assurance for the intended deployment.
 
-All unchecked items are **planned/pending** at publication of this document. This turn prepares the plan;
-it does not execute the fixes, new benchmarks, hardware work or final evaluation.
+Unchecked items indicate remaining evaluation scope. Hardware implementation is excluded from the current
+software evaluation.

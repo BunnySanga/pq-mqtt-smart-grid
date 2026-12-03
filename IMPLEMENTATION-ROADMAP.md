@@ -1924,6 +1924,9 @@ profiling, faults, fleet/load checks, raw-evidence schema and final report gates
 budgets, retaining fallback, failures and timeouts. The primary software evaluation can run without Docker;
 Mac, Docker, emulated-network and hardware evidence must remain separately labeled.
 
-This is an execution plan, not an implementation receipt. The benchmark entry point and helper/test files
-named as proposed do not exist yet. F01 integration, new layered measurements and final combined-code
-regression remain pending. No historical reports or raw measurements were changed by this update.
+### 17.4 Software pilot and F01 integration
+
+[Published software pilot evidence](codex_research/objective3-layered/software-pilot/README.md) records the
+F01 integration, 741-test Docker run, isolated TLS/E2E measurements, and 360-attempt combined pilot. The
+benchmark entry point is [bench_recovery_layers.py](tools/bench_recovery_layers.py). The 12,000-attempt
+software campaign and expanded resource and fleet results are tracked in the [execution checklist](codex_research/Objective3-Layered-Evaluation-Execution-Plan.md#software-evaluation-completion-checklist).

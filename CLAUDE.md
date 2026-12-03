@@ -37,9 +37,10 @@ The follow-up review, fixes and matched resumption measurements are recorded in
 The active dependency pin is cryptography **51.0.0** with pyOpenSSL **26.5.1**; official wheels use
 OpenSSL **4.1.1**. Historical validation environments below are retained as evidence, not current requirements.
 
-**Latest recorded full-suite result:** 723 tests passed with no skips on the upgraded backend (304.79 s). Four focused fix
-mutations failed their regression assertions as intended. Current measurements show lower bytes but higher
-cold-recovery latency; do not claim an established cold-latency speedup. See the review report and raw samples.
+**Latest recorded full-suite result:** 741 tests passed with no skips in Docker (234.40 s) at `99435af`, including
+real Mosquitto and the F01 regressions. The [suite log and software pilot](codex_research/objective3-layered/software-pilot/README.md)
+record the later source and measurement boundaries. The earlier 723-test result and four focused mutation results
+describe the preceding review build.
 
 Additional invariants: flash record operations are serialized across TLS and application threads; a refused
 MQTT CONNACK never means ready; unknown/stale handles are neutral `credential_misses`, not clone alarms;
@@ -47,24 +48,16 @@ TLS setup failure closes its socket, and clients explicitly offer only the confi
 
 ### Measurement-plan audit and local F01 comparison
 
-[Objective3-Layered-Metrics-Plan.md](codex_research/Objective3-Layered-Metrics-Plan.md) maps the original
-26 November evaluation plan to current evidence. TLS correctness/resumption is tested, but isolated TLS
-performance and the four-way TLS/E2E comparison remain outstanding. Existing connection-phase timers include
-MQTT; Python E2E allocations are not whole-system RAM. Preserve historical results and their source hashes.
+The [detailed execution plan](codex_research/Objective3-Layered-Evaluation-Execution-Plan.md) records the
+methodology and current checklist. F01 was reconciled with the original Mac work in an isolated checkout and
+integrated at `495d581`. Both endpoints enforce the active policy for raw telemetry. All 13 supplied cases
+and both real-broker policy rollout cases passed.
 
-The user supplied a local F01 telemetry-policy regression file. A temporary-copy run against the published
-Objective 3 source produced **9 failed, 4 passed**: sender/receiver telemetry paths lack current-tier guards.
-Those tests were outside the earlier 723-case suite. The full local implementation diff is still pending;
-the local fixes have not been merged into this cloud tree or published branch. Integrate and validate them
-before claiming the combined code is complete. This plan audit changes documentation, not runtime behavior.
-
-The [detailed execution plan](codex_research/Objective3-Layered-Evaluation-Execution-Plan.md) now defines
-P0–P8: preserve/reconcile local work, integrate F01, validate instrumentation, isolate both TLS roles and E2E,
-measure the four configurations across three restart scenarios, profile overhead, exercise failures/storage/load,
-and publish final evidence. Its proposed scripts/tests are not implemented by the plan. Final timing budgets
-are fixed attempts with every failure retained; hardware/energy/WAN claims remain pending their own facilities.
-The current task has cloud Linux access, not access to the user's Mac folder. No new tests or measurements
-were run for this planning update. Historical reports and raw results remain unchanged.
+The [software pilot evidence](codex_research/objective3-layered/software-pilot/README.md) contains separate
+TLS tables for both roles, isolated full/enrollment/resumed E2E measurements, 360 combined attempts, and
+queued-alert, warm-reuse, credential-loss, storage and diagnostic resource runs. The both-restart pilot
+measured fewer encrypted bytes with similar median durable recovery. Expanded resource, fault, fleet and
+final-duration software measurements remain open. Hardware implementation is outside the current evaluation.
 
 ## Initial implementation validation (before the follow-up review)
 

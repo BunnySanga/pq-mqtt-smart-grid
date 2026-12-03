@@ -1,0 +1,380 @@
+{"attempt_id": 0, "role": "controller", "event": "recovery_trigger", "time_ns": 1620959727778}
+{"attempt_id": 0, "role": "utility", "event": "boot_start", "time_ns": 1621102029487}
+{"attempt_id": 0, "role": "utility", "event": "boot_complete", "time_ns": 1621108186153}
+{"attempt_id": 0, "role": "utility", "event": "tcp_start", "time_ns": 1621108305528}
+{"attempt_id": 0, "role": "utility", "event": "tcp_connected", "time_ns": 1621114807403}
+{"attempt_id": 0, "role": "utility", "event": "tls_start", "time_ns": 1621116242445}
+{"attempt_id": 0, "role": "utility", "event": "tls_client_complete", "time_ns": 1621116834112, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 0, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1621117218570}
+{"attempt_id": 0, "role": "utility", "event": "cache_save_returned", "time_ns": 1621118162112}
+{"attempt_id": 0, "role": "utility", "event": "mqtt_connack", "time_ns": 1621118725070}
+{"attempt_id": 0, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 1621120124737, "retained": false}
+{"attempt_id": 0, "role": "device", "event": "boot_start", "time_ns": 1621215525237}
+{"attempt_id": 0, "role": "device", "event": "boot_complete", "time_ns": 1621217473403}
+{"attempt_id": 0, "role": "device", "event": "tcp_start", "time_ns": 1621217605987}
+{"attempt_id": 0, "role": "device", "event": "tcp_connected", "time_ns": 1621223873278}
+{"attempt_id": 0, "role": "device", "event": "tls_start", "time_ns": 1621224151820}
+{"attempt_id": 0, "role": "device", "event": "tls_client_complete", "time_ns": 1621224764445, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 0, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1621225207237}
+{"attempt_id": 0, "role": "device", "event": "cache_save_returned", "time_ns": 1621226475237}
+{"attempt_id": 0, "role": "device", "event": "mqtt_connack", "time_ns": 1621226992778}
+{"attempt_id": 0, "role": "device", "event": "required_subscriptions_ready", "time_ns": 1621226995445, "retained": true}
+{"attempt_id": 0, "role": "device", "event": "e2e_start", "time_ns": 1621227280237}
+{"attempt_id": 0, "role": "device", "event": "e2e_publish", "time_ns": 1621228076112, "message": "RH", "payload_bytes": 1386, "mqtt_bytes": 1417}
+{"attempt_id": 0, "role": "utility", "event": "e2e_publish", "time_ns": 1621229736570, "message": "RS", "payload_bytes": 1226, "mqtt_bytes": 1259}
+{"attempt_id": 0, "role": "device", "event": "e2e_publish", "time_ns": 1621230703487, "message": "DF", "payload_bytes": 46, "mqtt_bytes": 76}
+{"attempt_id": 0, "role": "utility", "event": "utility_rotation_durable", "time_ns": 1621233211445}
+{"attempt_id": 0, "role": "utility", "event": "e2e_publish", "time_ns": 1621233347112, "message": "NT", "payload_bytes": 99, "mqtt_bytes": 132}
+{"attempt_id": 0, "role": "device", "event": "device_credential_durable", "time_ns": 1621234660362}
+{"attempt_id": 0, "role": "device", "event": "e2e_final_verified", "time_ns": 1621234665987}
+{"attempt_id": 0, "role": "device", "event": "establish_returned", "time_ns": 1621234692153}
+{"attempt_id": 0, "role": "device", "event": "alert_send_called", "time_ns": 1621234789487, "workload": "9488ccb67fb77369"}
+{"attempt_id": 0, "role": "device", "event": "alert_enqueued", "time_ns": 1621234917445, "workload": "9488ccb67fb77369"}
+{"attempt_id": 0, "role": "device", "event": "application_publish", "time_ns": 1621235045945, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 0, "role": "utility", "event": "alert_accepted", "time_ns": 1621235710028, "workload": "9488ccb67fb77369", "duplicate": false}
+{"attempt_id": 0, "role": "utility", "event": "application_publish", "time_ns": 1621235758320, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 0, "role": "device", "event": "alert_ack_verified", "time_ns": 1621236107653, "workload": "9488ccb67fb77369"}
+{"attempt_id": 0, "role": "device", "event": "outbox_ack_durable", "time_ns": 1621236158528, "workload": "9488ccb67fb77369"}
+{"attempt_id": 0, "role": "controller", "event": "observed_modes", "time_ns": 1621236982112, "tls_reused": {"utility": true, "device": true}, "e2e": "resumed", "missing_credential": null}
+{"attempt_id": 1, "role": "controller", "event": "recovery_trigger", "time_ns": 1622287501612}
+{"attempt_id": 1, "role": "device", "event": "boot_start", "time_ns": 1622403591654}
+{"attempt_id": 1, "role": "device", "event": "boot_complete", "time_ns": 1622405459446}
+{"attempt_id": 1, "role": "device", "event": "tcp_start", "time_ns": 1622405580654}
+{"attempt_id": 1, "role": "device", "event": "tcp_connected", "time_ns": 1622411827071}
+{"attempt_id": 1, "role": "device", "event": "tls_start", "time_ns": 1622412092696}
+{"attempt_id": 1, "role": "device", "event": "tls_client_complete", "time_ns": 1622412684279, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 1, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1622413134529}
+{"attempt_id": 1, "role": "device", "event": "cache_save_returned", "time_ns": 1622414406196}
+{"attempt_id": 1, "role": "device", "event": "mqtt_connack", "time_ns": 1622414918654}
+{"attempt_id": 1, "role": "device", "event": "required_subscriptions_ready", "time_ns": 1622414921321, "retained": true}
+{"attempt_id": 1, "role": "device", "event": "e2e_start", "time_ns": 1622415485487}
+{"attempt_id": 1, "role": "device", "event": "e2e_publish", "time_ns": 1622416228321, "message": "RH", "payload_bytes": 1386, "mqtt_bytes": 1417}
+{"attempt_id": 1, "role": "utility", "event": "e2e_publish", "time_ns": 1622417572446, "message": "RS", "payload_bytes": 1226, "mqtt_bytes": 1259}
+{"attempt_id": 1, "role": "device", "event": "e2e_publish", "time_ns": 1622418522237, "message": "DF", "payload_bytes": 46, "mqtt_bytes": 76}
+{"attempt_id": 1, "role": "utility", "event": "utility_rotation_durable", "time_ns": 1622421323612}
+{"attempt_id": 1, "role": "utility", "event": "e2e_publish", "time_ns": 1622421440029, "message": "NT", "payload_bytes": 99, "mqtt_bytes": 132}
+{"attempt_id": 1, "role": "device", "event": "device_credential_durable", "time_ns": 1622422785154}
+{"attempt_id": 1, "role": "device", "event": "e2e_final_verified", "time_ns": 1622422790696}
+{"attempt_id": 1, "role": "device", "event": "establish_returned", "time_ns": 1622422815862}
+{"attempt_id": 1, "role": "device", "event": "alert_send_called", "time_ns": 1622422884946, "workload": "a819d276e4ad561f"}
+{"attempt_id": 1, "role": "device", "event": "alert_enqueued", "time_ns": 1622423011446, "workload": "a819d276e4ad561f"}
+{"attempt_id": 1, "role": "device", "event": "application_publish", "time_ns": 1622423138154, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 1, "role": "utility", "event": "alert_accepted", "time_ns": 1622423812612, "workload": "a819d276e4ad561f", "duplicate": false}
+{"attempt_id": 1, "role": "utility", "event": "application_publish", "time_ns": 1622423862487, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 1, "role": "device", "event": "alert_ack_verified", "time_ns": 1622424190654, "workload": "a819d276e4ad561f"}
+{"attempt_id": 1, "role": "device", "event": "outbox_ack_durable", "time_ns": 1622424240487, "workload": "a819d276e4ad561f"}
+{"attempt_id": 1, "role": "controller", "event": "observed_modes", "time_ns": 1622424977946, "tls_reused": {"device": true}, "e2e": "resumed", "missing_credential": null}
+{"attempt_id": 2, "role": "controller", "event": "recovery_trigger", "time_ns": 1623605172946}
+{"attempt_id": 2, "role": "device", "event": "boot_start", "time_ns": 1623725414863}
+{"attempt_id": 2, "role": "device", "event": "boot_complete", "time_ns": 1623727169446}
+{"attempt_id": 2, "role": "device", "event": "tcp_start", "time_ns": 1623727285071}
+{"attempt_id": 2, "role": "device", "event": "tcp_connected", "time_ns": 1623733513613}
+{"attempt_id": 2, "role": "device", "event": "tls_start", "time_ns": 1623733628738}
+{"attempt_id": 2, "role": "device", "event": "tls_client_complete", "time_ns": 1623734530821, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 2, "role": "device", "event": "mqtt_connack", "time_ns": 1623735407530}
+{"attempt_id": 2, "role": "device", "event": "required_subscriptions_ready", "time_ns": 1623735410405, "retained": true}
+{"attempt_id": 2, "role": "device", "event": "e2e_start", "time_ns": 1623735931155}
+{"attempt_id": 2, "role": "device", "event": "e2e_publish", "time_ns": 1623736338946, "message": "CH", "payload_bytes": 2493, "mqtt_bytes": 2524}
+{"attempt_id": 2, "role": "utility", "event": "e2e_publish", "time_ns": 1623737563946, "message": "SH", "payload_bytes": 2412, "mqtt_bytes": 2445}
+{"attempt_id": 2, "role": "device", "event": "e2e_publish", "time_ns": 1623738648946, "message": "DF", "payload_bytes": 46, "mqtt_bytes": 76}
+{"attempt_id": 2, "role": "utility", "event": "e2e_publish", "time_ns": 1623740759238, "message": "FIN", "payload_bytes": 47, "mqtt_bytes": 79}
+{"attempt_id": 2, "role": "device", "event": "e2e_final_verified", "time_ns": 1623741828488}
+{"attempt_id": 2, "role": "device", "event": "establish_returned", "time_ns": 1623741856696}
+{"attempt_id": 2, "role": "device", "event": "alert_send_called", "time_ns": 1623741931280, "workload": "2f808f31788db826"}
+{"attempt_id": 2, "role": "device", "event": "alert_enqueued", "time_ns": 1623741994780, "workload": "2f808f31788db826"}
+{"attempt_id": 2, "role": "device", "event": "application_publish", "time_ns": 1623742130113, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 2, "role": "utility", "event": "alert_accepted", "time_ns": 1623742757238, "workload": "2f808f31788db826", "duplicate": false}
+{"attempt_id": 2, "role": "utility", "event": "application_publish", "time_ns": 1623742803738, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 2, "role": "device", "event": "alert_ack_verified", "time_ns": 1623743117446, "workload": "2f808f31788db826"}
+{"attempt_id": 2, "role": "device", "event": "outbox_ack_durable", "time_ns": 1623743142155, "workload": "2f808f31788db826"}
+{"attempt_id": 2, "role": "controller", "event": "observed_modes", "time_ns": 1623743805571, "tls_reused": {"device": false}, "e2e": "full", "missing_credential": null}
+{"attempt_id": 3, "role": "controller", "event": "recovery_trigger", "time_ns": 1624913615322}
+{"attempt_id": 3, "role": "device", "event": "boot_start", "time_ns": 1625030706072}
+{"attempt_id": 3, "role": "device", "event": "boot_complete", "time_ns": 1625032572155}
+{"attempt_id": 3, "role": "device", "event": "tcp_start", "time_ns": 1625032691489}
+{"attempt_id": 3, "role": "device", "event": "tcp_connected", "time_ns": 1625038921489}
+{"attempt_id": 3, "role": "device", "event": "tls_start", "time_ns": 1625039035655}
+{"attempt_id": 3, "role": "device", "event": "tls_client_complete", "time_ns": 1625039932030, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 3, "role": "device", "event": "mqtt_connack", "time_ns": 1625040833780}
+{"attempt_id": 3, "role": "device", "event": "required_subscriptions_ready", "time_ns": 1625040836822, "retained": true}
+{"attempt_id": 3, "role": "device", "event": "e2e_start", "time_ns": 1625041422489}
+{"attempt_id": 3, "role": "device", "event": "e2e_publish", "time_ns": 1625042237614, "message": "RH", "payload_bytes": 1386, "mqtt_bytes": 1417}
+{"attempt_id": 3, "role": "utility", "event": "e2e_publish", "time_ns": 1625043531864, "message": "RS", "payload_bytes": 1226, "mqtt_bytes": 1259}
+{"attempt_id": 3, "role": "device", "event": "e2e_publish", "time_ns": 1625044457197, "message": "DF", "payload_bytes": 46, "mqtt_bytes": 76}
+{"attempt_id": 3, "role": "utility", "event": "utility_rotation_durable", "time_ns": 1625046704155}
+{"attempt_id": 3, "role": "utility", "event": "e2e_publish", "time_ns": 1625046823697, "message": "NT", "payload_bytes": 99, "mqtt_bytes": 132}
+{"attempt_id": 3, "role": "device", "event": "device_credential_durable", "time_ns": 1625048016780}
+{"attempt_id": 3, "role": "device", "event": "e2e_final_verified", "time_ns": 1625048022989}
+{"attempt_id": 3, "role": "device", "event": "establish_returned", "time_ns": 1625048049947}
+{"attempt_id": 3, "role": "device", "event": "alert_send_called", "time_ns": 1625048158989, "workload": "2bc91128bb76c41b"}
+{"attempt_id": 3, "role": "device", "event": "alert_enqueued", "time_ns": 1625048275489, "workload": "2bc91128bb76c41b"}
+{"attempt_id": 3, "role": "device", "event": "application_publish", "time_ns": 1625048394572, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 3, "role": "utility", "event": "alert_accepted", "time_ns": 1625048995530, "workload": "2bc91128bb76c41b", "duplicate": false}
+{"attempt_id": 3, "role": "utility", "event": "application_publish", "time_ns": 1625049053280, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 3, "role": "device", "event": "alert_ack_verified", "time_ns": 1625049343989, "workload": "2bc91128bb76c41b"}
+{"attempt_id": 3, "role": "device", "event": "outbox_ack_durable", "time_ns": 1625049392364, "workload": "2bc91128bb76c41b"}
+{"attempt_id": 3, "role": "controller", "event": "observed_modes", "time_ns": 1625050064489, "tls_reused": {"device": false}, "e2e": "resumed", "missing_credential": null}
+{"attempt_id": 4, "role": "controller", "event": "recovery_trigger", "time_ns": 1626096872447}
+{"attempt_id": 4, "role": "utility", "event": "boot_start", "time_ns": 1626216039114}
+{"attempt_id": 4, "role": "utility", "event": "boot_complete", "time_ns": 1626222452239}
+{"attempt_id": 4, "role": "utility", "event": "tcp_start", "time_ns": 1626222560114}
+{"attempt_id": 4, "role": "utility", "event": "tcp_connected", "time_ns": 1626228843031}
+{"attempt_id": 4, "role": "utility", "event": "tls_start", "time_ns": 1626228970572}
+{"attempt_id": 4, "role": "utility", "event": "tls_client_complete", "time_ns": 1626229849614, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 4, "role": "utility", "event": "mqtt_connack", "time_ns": 1626230690239}
+{"attempt_id": 4, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 1626231994989, "retained": false}
+{"attempt_id": 4, "role": "device", "event": "alert_send_called", "time_ns": 1626232189406, "workload": "7d4dbfcedc5c9313"}
+{"attempt_id": 4, "role": "device", "event": "alert_enqueued", "time_ns": 1626232269447, "workload": "7d4dbfcedc5c9313"}
+{"attempt_id": 4, "role": "device", "event": "application_publish", "time_ns": 1626232452864, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 4, "role": "utility", "event": "e2e_publish", "time_ns": 1626232921406, "message": "resync_hint", "payload_bytes": 17, "mqtt_bytes": 49}
+{"attempt_id": 4, "role": "device", "event": "resync_observed", "time_ns": 1626233281406}
+{"attempt_id": 4, "role": "device", "event": "e2e_start", "time_ns": 1626233373447}
+{"attempt_id": 4, "role": "device", "event": "e2e_publish", "time_ns": 1626233778781, "message": "CH", "payload_bytes": 2493, "mqtt_bytes": 2524}
+{"attempt_id": 4, "role": "utility", "event": "e2e_publish", "time_ns": 1626234972447, "message": "SH", "payload_bytes": 2412, "mqtt_bytes": 2445}
+{"attempt_id": 4, "role": "device", "event": "e2e_publish", "time_ns": 1626236082906, "message": "DF", "payload_bytes": 193, "mqtt_bytes": 224}
+{"attempt_id": 4, "role": "utility", "event": "alert_accepted", "time_ns": 1626237845697, "workload": "7d4dbfcedc5c9313", "duplicate": false}
+{"attempt_id": 4, "role": "utility", "event": "e2e_publish", "time_ns": 1626237895031, "message": "FIN", "payload_bytes": 122, "mqtt_bytes": 155}
+{"attempt_id": 4, "role": "device", "event": "e2e_final_verified", "time_ns": 1626239040114}
+{"attempt_id": 4, "role": "device", "event": "alert_ack_verified", "time_ns": 1626239048114, "workload": "7d4dbfcedc5c9313"}
+{"attempt_id": 4, "role": "device", "event": "outbox_ack_durable", "time_ns": 1626239076656, "workload": "7d4dbfcedc5c9313"}
+{"attempt_id": 4, "role": "device", "event": "establish_returned", "time_ns": 1626239100114}
+{"attempt_id": 4, "role": "device", "event": "alert_send_called", "time_ns": 1626239190572, "workload": "e9eed32b9a79380e"}
+{"attempt_id": 4, "role": "device", "event": "alert_enqueued", "time_ns": 1626239280614, "workload": "e9eed32b9a79380e"}
+{"attempt_id": 4, "role": "device", "event": "application_publish", "time_ns": 1626239388822, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 4, "role": "utility", "event": "alert_accepted", "time_ns": 1626239967031, "workload": "e9eed32b9a79380e", "duplicate": false}
+{"attempt_id": 4, "role": "utility", "event": "application_publish", "time_ns": 1626240013239, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 4, "role": "device", "event": "alert_ack_verified", "time_ns": 1626240288906, "workload": "e9eed32b9a79380e"}
+{"attempt_id": 4, "role": "device", "event": "outbox_ack_durable", "time_ns": 1626240336822, "workload": "e9eed32b9a79380e"}
+{"attempt_id": 4, "role": "controller", "event": "observed_modes", "time_ns": 1626240983072, "tls_reused": {"utility": false}, "e2e": "full", "missing_credential": null}
+{"attempt_id": 5, "role": "controller", "event": "recovery_trigger", "time_ns": 1627430866656}
+{"attempt_id": 5, "role": "device", "event": "boot_start", "time_ns": 1627547479740}
+{"attempt_id": 5, "role": "device", "event": "boot_complete", "time_ns": 1627549380406}
+{"attempt_id": 5, "role": "device", "event": "tcp_start", "time_ns": 1627549498406}
+{"attempt_id": 5, "role": "device", "event": "tcp_connected", "time_ns": 1627555803031}
+{"attempt_id": 5, "role": "device", "event": "tls_start", "time_ns": 1627556082823}
+{"attempt_id": 5, "role": "device", "event": "tls_client_complete", "time_ns": 1627556673490, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 5, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1627557118656}
+{"attempt_id": 5, "role": "device", "event": "cache_save_returned", "time_ns": 1627558394073}
+{"attempt_id": 5, "role": "device", "event": "mqtt_connack", "time_ns": 1627558902531}
+{"attempt_id": 5, "role": "device", "event": "required_subscriptions_ready", "time_ns": 1627558905156, "retained": true}
+{"attempt_id": 5, "role": "device", "event": "e2e_start", "time_ns": 1627559189781}
+{"attempt_id": 5, "role": "device", "event": "e2e_publish", "time_ns": 1627559595531, "message": "CH", "payload_bytes": 2493, "mqtt_bytes": 2524}
+{"attempt_id": 5, "role": "utility", "event": "e2e_publish", "time_ns": 1627561056198, "message": "SH", "payload_bytes": 2412, "mqtt_bytes": 2445}
+{"attempt_id": 5, "role": "device", "event": "e2e_publish", "time_ns": 1627562142073, "message": "DF", "payload_bytes": 46, "mqtt_bytes": 76}
+{"attempt_id": 5, "role": "utility", "event": "e2e_publish", "time_ns": 1627564183615, "message": "FIN", "payload_bytes": 47, "mqtt_bytes": 79}
+{"attempt_id": 5, "role": "device", "event": "e2e_final_verified", "time_ns": 1627565233865}
+{"attempt_id": 5, "role": "device", "event": "establish_returned", "time_ns": 1627565262615}
+{"attempt_id": 5, "role": "device", "event": "alert_send_called", "time_ns": 1627565335198, "workload": "879ea6c763f577ea"}
+{"attempt_id": 5, "role": "device", "event": "alert_enqueued", "time_ns": 1627565472490, "workload": "879ea6c763f577ea"}
+{"attempt_id": 5, "role": "device", "event": "application_publish", "time_ns": 1627565625615, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 5, "role": "utility", "event": "alert_accepted", "time_ns": 1627566305990, "workload": "879ea6c763f577ea", "duplicate": false}
+{"attempt_id": 5, "role": "utility", "event": "application_publish", "time_ns": 1627566355906, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 5, "role": "device", "event": "alert_ack_verified", "time_ns": 1627566676531, "workload": "879ea6c763f577ea"}
+{"attempt_id": 5, "role": "device", "event": "outbox_ack_durable", "time_ns": 1627566725240, "workload": "879ea6c763f577ea"}
+{"attempt_id": 5, "role": "controller", "event": "observed_modes", "time_ns": 1627567441781, "tls_reused": {"device": true}, "e2e": "full", "missing_credential": null}
+{"attempt_id": 6, "role": "controller", "event": "recovery_trigger", "time_ns": 1628737595740}
+{"attempt_id": 6, "role": "utility", "event": "boot_start", "time_ns": 1628855421782}
+{"attempt_id": 6, "role": "utility", "event": "boot_complete", "time_ns": 1628862560699}
+{"attempt_id": 6, "role": "utility", "event": "tcp_start", "time_ns": 1628862675824}
+{"attempt_id": 6, "role": "utility", "event": "tcp_connected", "time_ns": 1628868948324}
+{"attempt_id": 6, "role": "utility", "event": "tls_start", "time_ns": 1628870023115}
+{"attempt_id": 6, "role": "utility", "event": "tls_client_complete", "time_ns": 1628870604449, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 6, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1628870970074}
+{"attempt_id": 6, "role": "utility", "event": "cache_save_returned", "time_ns": 1628871985990}
+{"attempt_id": 6, "role": "utility", "event": "mqtt_connack", "time_ns": 1628872535990}
+{"attempt_id": 6, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 1628873917574, "retained": false}
+{"attempt_id": 6, "role": "device", "event": "alert_send_called", "time_ns": 1628874146199, "workload": "7c2d7132e5b3442b"}
+{"attempt_id": 6, "role": "device", "event": "alert_enqueued", "time_ns": 1628874297032, "workload": "7c2d7132e5b3442b"}
+{"attempt_id": 6, "role": "device", "event": "application_publish", "time_ns": 1628874480990, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 6, "role": "utility", "event": "e2e_publish", "time_ns": 1628874998115, "message": "resync_hint", "payload_bytes": 17, "mqtt_bytes": 49}
+{"attempt_id": 6, "role": "device", "event": "resync_observed", "time_ns": 1628875346365}
+{"attempt_id": 6, "role": "device", "event": "e2e_start", "time_ns": 1628875433199}
+{"attempt_id": 6, "role": "device", "event": "e2e_publish", "time_ns": 1628875832032, "message": "CH", "payload_bytes": 2493, "mqtt_bytes": 2524}
+{"attempt_id": 6, "role": "utility", "event": "e2e_publish", "time_ns": 1628877078407, "message": "SH", "payload_bytes": 2412, "mqtt_bytes": 2445}
+{"attempt_id": 6, "role": "device", "event": "e2e_publish", "time_ns": 1628878244365, "message": "DF", "payload_bytes": 193, "mqtt_bytes": 224}
+{"attempt_id": 6, "role": "utility", "event": "alert_accepted", "time_ns": 1628880069657, "workload": "7c2d7132e5b3442b", "duplicate": false}
+{"attempt_id": 6, "role": "utility", "event": "e2e_publish", "time_ns": 1628880127115, "message": "FIN", "payload_bytes": 122, "mqtt_bytes": 155}
+{"attempt_id": 6, "role": "device", "event": "e2e_final_verified", "time_ns": 1628881249324}
+{"attempt_id": 6, "role": "device", "event": "alert_ack_verified", "time_ns": 1628881256865, "workload": "7c2d7132e5b3442b"}
+{"attempt_id": 6, "role": "device", "event": "outbox_ack_durable", "time_ns": 1628881304740, "workload": "7c2d7132e5b3442b"}
+{"attempt_id": 6, "role": "device", "event": "establish_returned", "time_ns": 1628881330615}
+{"attempt_id": 6, "role": "device", "event": "alert_send_called", "time_ns": 1628881401615, "workload": "fc130a4a2908baef"}
+{"attempt_id": 6, "role": "device", "event": "alert_enqueued", "time_ns": 1628881524074, "workload": "fc130a4a2908baef"}
+{"attempt_id": 6, "role": "device", "event": "application_publish", "time_ns": 1628881648615, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 6, "role": "utility", "event": "alert_accepted", "time_ns": 1628882282074, "workload": "fc130a4a2908baef", "duplicate": false}
+{"attempt_id": 6, "role": "utility", "event": "application_publish", "time_ns": 1628882333032, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 6, "role": "device", "event": "alert_ack_verified", "time_ns": 1628882633574, "workload": "fc130a4a2908baef"}
+{"attempt_id": 6, "role": "device", "event": "outbox_ack_durable", "time_ns": 1628882682074, "workload": "fc130a4a2908baef"}
+{"attempt_id": 6, "role": "controller", "event": "observed_modes", "time_ns": 1628883414282, "tls_reused": {"utility": true}, "e2e": "full", "missing_credential": null}
+{"attempt_id": 7, "role": "controller", "event": "recovery_trigger", "time_ns": 1630125198658}
+{"attempt_id": 7, "role": "utility", "event": "boot_start", "time_ns": 1630268772866}
+{"attempt_id": 7, "role": "utility", "event": "boot_complete", "time_ns": 1630276146366}
+{"attempt_id": 7, "role": "utility", "event": "tcp_start", "time_ns": 1630276259241}
+{"attempt_id": 7, "role": "utility", "event": "tcp_connected", "time_ns": 1630282444491}
+{"attempt_id": 7, "role": "utility", "event": "tls_start", "time_ns": 1630283639158}
+{"attempt_id": 7, "role": "utility", "event": "tls_client_complete", "time_ns": 1630284243199, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 7, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1630284633283}
+{"attempt_id": 7, "role": "utility", "event": "cache_save_returned", "time_ns": 1630285450158}
+{"attempt_id": 7, "role": "utility", "event": "mqtt_connack", "time_ns": 1630286013908}
+{"attempt_id": 7, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 1630287457324, "retained": false}
+{"attempt_id": 7, "role": "device", "event": "boot_start", "time_ns": 1630381137199}
+{"attempt_id": 7, "role": "device", "event": "boot_complete", "time_ns": 1630383036033}
+{"attempt_id": 7, "role": "device", "event": "tcp_start", "time_ns": 1630383180991}
+{"attempt_id": 7, "role": "device", "event": "tcp_connected", "time_ns": 1630389680949}
+{"attempt_id": 7, "role": "device", "event": "tls_start", "time_ns": 1630389963533}
+{"attempt_id": 7, "role": "device", "event": "tls_client_complete", "time_ns": 1630390579491, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 7, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1630391023158}
+{"attempt_id": 7, "role": "device", "event": "cache_save_returned", "time_ns": 1630392300574}
+{"attempt_id": 7, "role": "device", "event": "mqtt_connack", "time_ns": 1630392796866}
+{"attempt_id": 7, "role": "device", "event": "required_subscriptions_ready", "time_ns": 1630392799449, "retained": true}
+{"attempt_id": 7, "role": "device", "event": "e2e_start", "time_ns": 1630393334491}
+{"attempt_id": 7, "role": "device", "event": "e2e_publish", "time_ns": 1630393753991, "message": "CH", "payload_bytes": 2493, "mqtt_bytes": 2524}
+{"attempt_id": 7, "role": "utility", "event": "e2e_publish", "time_ns": 1630395116574, "message": "SH", "payload_bytes": 2412, "mqtt_bytes": 2445}
+{"attempt_id": 7, "role": "device", "event": "e2e_publish", "time_ns": 1630396249991, "message": "DF", "payload_bytes": 46, "mqtt_bytes": 76}
+{"attempt_id": 7, "role": "utility", "event": "e2e_publish", "time_ns": 1630398553283, "message": "FIN", "payload_bytes": 47, "mqtt_bytes": 79}
+{"attempt_id": 7, "role": "device", "event": "e2e_final_verified", "time_ns": 1630399693408}
+{"attempt_id": 7, "role": "device", "event": "establish_returned", "time_ns": 1630399720699}
+{"attempt_id": 7, "role": "device", "event": "alert_send_called", "time_ns": 1630399825908, "workload": "039b31bd7ac39f66"}
+{"attempt_id": 7, "role": "device", "event": "alert_enqueued", "time_ns": 1630399954491, "workload": "039b31bd7ac39f66"}
+{"attempt_id": 7, "role": "device", "event": "application_publish", "time_ns": 1630400093866, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 7, "role": "utility", "event": "alert_accepted", "time_ns": 1630400736491, "workload": "039b31bd7ac39f66", "duplicate": false}
+{"attempt_id": 7, "role": "utility", "event": "application_publish", "time_ns": 1630400782741, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 7, "role": "device", "event": "alert_ack_verified", "time_ns": 1630401109866, "workload": "039b31bd7ac39f66"}
+{"attempt_id": 7, "role": "device", "event": "outbox_ack_durable", "time_ns": 1630401158366, "workload": "039b31bd7ac39f66"}
+{"attempt_id": 7, "role": "controller", "event": "observed_modes", "time_ns": 1630401968574, "tls_reused": {"utility": true, "device": true}, "e2e": "full", "missing_credential": null}
+{"attempt_id": 8, "role": "controller", "event": "recovery_trigger", "time_ns": 1631446654200}
+{"attempt_id": 8, "role": "utility", "event": "boot_start", "time_ns": 1631595628408}
+{"attempt_id": 8, "role": "utility", "event": "boot_complete", "time_ns": 1631602717242}
+{"attempt_id": 8, "role": "utility", "event": "tcp_start", "time_ns": 1631602832492}
+{"attempt_id": 8, "role": "utility", "event": "tcp_connected", "time_ns": 1631609074617}
+{"attempt_id": 8, "role": "utility", "event": "tls_start", "time_ns": 1631609187992}
+{"attempt_id": 8, "role": "utility", "event": "tls_client_complete", "time_ns": 1631610114075, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 8, "role": "utility", "event": "mqtt_connack", "time_ns": 1631610953992}
+{"attempt_id": 8, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 1631612328783, "retained": false}
+{"attempt_id": 8, "role": "device", "event": "boot_start", "time_ns": 1631706205783}
+{"attempt_id": 8, "role": "device", "event": "boot_complete", "time_ns": 1631708032492}
+{"attempt_id": 8, "role": "device", "event": "tcp_start", "time_ns": 1631708170242}
+{"attempt_id": 8, "role": "device", "event": "tcp_connected", "time_ns": 1631714647617}
+{"attempt_id": 8, "role": "device", "event": "tls_start", "time_ns": 1631714761783}
+{"attempt_id": 8, "role": "device", "event": "tls_client_complete", "time_ns": 1631715685117, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 8, "role": "device", "event": "mqtt_connack", "time_ns": 1631716575783}
+{"attempt_id": 8, "role": "device", "event": "required_subscriptions_ready", "time_ns": 1631716579117, "retained": true}
+{"attempt_id": 8, "role": "device", "event": "e2e_start", "time_ns": 1631716845158}
+{"attempt_id": 8, "role": "device", "event": "e2e_publish", "time_ns": 1631717313658, "message": "CH", "payload_bytes": 2493, "mqtt_bytes": 2524}
+{"attempt_id": 8, "role": "utility", "event": "e2e_publish", "time_ns": 1631718881658, "message": "SH", "payload_bytes": 2412, "mqtt_bytes": 2445}
+{"attempt_id": 8, "role": "device", "event": "e2e_publish", "time_ns": 1631719936992, "message": "DF", "payload_bytes": 46, "mqtt_bytes": 76}
+{"attempt_id": 8, "role": "utility", "event": "e2e_publish", "time_ns": 1631722050117, "message": "FIN", "payload_bytes": 47, "mqtt_bytes": 79}
+{"attempt_id": 8, "role": "device", "event": "e2e_final_verified", "time_ns": 1631723174033}
+{"attempt_id": 8, "role": "device", "event": "establish_returned", "time_ns": 1631723199700}
+{"attempt_id": 8, "role": "device", "event": "alert_send_called", "time_ns": 1631723302658, "workload": "d8e2d3676bbf6757"}
+{"attempt_id": 8, "role": "device", "event": "alert_enqueued", "time_ns": 1631723368908, "workload": "d8e2d3676bbf6757"}
+{"attempt_id": 8, "role": "device", "event": "application_publish", "time_ns": 1631723482783, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 8, "role": "utility", "event": "alert_accepted", "time_ns": 1631724094242, "workload": "d8e2d3676bbf6757", "duplicate": false}
+{"attempt_id": 8, "role": "utility", "event": "application_publish", "time_ns": 1631724149908, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 8, "role": "device", "event": "alert_ack_verified", "time_ns": 1631724438700, "workload": "d8e2d3676bbf6757"}
+{"attempt_id": 8, "role": "device", "event": "outbox_ack_durable", "time_ns": 1631724462033, "workload": "d8e2d3676bbf6757"}
+{"attempt_id": 8, "role": "controller", "event": "observed_modes", "time_ns": 1631725190742, "tls_reused": {"utility": false, "device": false}, "e2e": "full", "missing_credential": null}
+{"attempt_id": 9, "role": "controller", "event": "recovery_trigger", "time_ns": 1632778951367}
+{"attempt_id": 9, "role": "utility", "event": "boot_start", "time_ns": 1632899338326}
+{"attempt_id": 9, "role": "utility", "event": "boot_complete", "time_ns": 1632905949701}
+{"attempt_id": 9, "role": "utility", "event": "tcp_start", "time_ns": 1632906087284}
+{"attempt_id": 9, "role": "utility", "event": "tcp_connected", "time_ns": 1632912651409}
+{"attempt_id": 9, "role": "utility", "event": "tls_start", "time_ns": 1632914100992}
+{"attempt_id": 9, "role": "utility", "event": "tls_client_complete", "time_ns": 1632914742326, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 9, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1632915148784}
+{"attempt_id": 9, "role": "utility", "event": "cache_save_returned", "time_ns": 1632916992992}
+{"attempt_id": 9, "role": "utility", "event": "mqtt_connack", "time_ns": 1632917528242}
+{"attempt_id": 9, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 1632918898242, "retained": false}
+{"attempt_id": 9, "role": "device", "event": "alert_send_called", "time_ns": 1632919114867, "workload": "ec76630eaaa6181e"}
+{"attempt_id": 9, "role": "device", "event": "alert_enqueued", "time_ns": 1632919262659, "workload": "ec76630eaaa6181e"}
+{"attempt_id": 9, "role": "device", "event": "application_publish", "time_ns": 1632919440409, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 9, "role": "utility", "event": "e2e_publish", "time_ns": 1632919950534, "message": "resync_hint", "payload_bytes": 17, "mqtt_bytes": 49}
+{"attempt_id": 9, "role": "device", "event": "resync_observed", "time_ns": 1632920290451}
+{"attempt_id": 9, "role": "device", "event": "e2e_start", "time_ns": 1632920374701}
+{"attempt_id": 9, "role": "device", "event": "e2e_publish", "time_ns": 1632921214742, "message": "RH", "payload_bytes": 1386, "mqtt_bytes": 1417}
+{"attempt_id": 9, "role": "utility", "event": "e2e_publish", "time_ns": 1632922507242, "message": "RS", "payload_bytes": 1226, "mqtt_bytes": 1259}
+{"attempt_id": 9, "role": "device", "event": "e2e_publish", "time_ns": 1632923596117, "message": "DF", "payload_bytes": 193, "mqtt_bytes": 224}
+{"attempt_id": 9, "role": "utility", "event": "utility_rotation_durable", "time_ns": 1632925410576}
+{"attempt_id": 9, "role": "utility", "event": "alert_accepted", "time_ns": 1632925487784, "workload": "ec76630eaaa6181e", "duplicate": false}
+{"attempt_id": 9, "role": "utility", "event": "e2e_publish", "time_ns": 1632925541492, "message": "NT", "payload_bytes": 174, "mqtt_bytes": 207}
+{"attempt_id": 9, "role": "device", "event": "device_credential_durable", "time_ns": 1632926899034}
+{"attempt_id": 9, "role": "device", "event": "e2e_final_verified", "time_ns": 1632926902951}
+{"attempt_id": 9, "role": "device", "event": "alert_ack_verified", "time_ns": 1632926909326, "workload": "ec76630eaaa6181e"}
+{"attempt_id": 9, "role": "device", "event": "outbox_ack_durable", "time_ns": 1632926949992, "workload": "ec76630eaaa6181e"}
+{"attempt_id": 9, "role": "device", "event": "establish_returned", "time_ns": 1632926973534}
+{"attempt_id": 9, "role": "device", "event": "alert_send_called", "time_ns": 1632927080701, "workload": "244e668042c56524"}
+{"attempt_id": 9, "role": "device", "event": "alert_enqueued", "time_ns": 1632927202826, "workload": "244e668042c56524"}
+{"attempt_id": 9, "role": "device", "event": "application_publish", "time_ns": 1632927307784, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 9, "role": "utility", "event": "alert_accepted", "time_ns": 1632927906492, "workload": "244e668042c56524", "duplicate": false}
+{"attempt_id": 9, "role": "utility", "event": "application_publish", "time_ns": 1632927950451, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 9, "role": "device", "event": "alert_ack_verified", "time_ns": 1632928258909, "workload": "244e668042c56524"}
+{"attempt_id": 9, "role": "device", "event": "outbox_ack_durable", "time_ns": 1632928304492, "workload": "244e668042c56524"}
+{"attempt_id": 9, "role": "controller", "event": "observed_modes", "time_ns": 1632929077034, "tls_reused": {"utility": true}, "e2e": "resumed", "missing_credential": null}
+{"attempt_id": 10, "role": "controller", "event": "recovery_trigger", "time_ns": 1634102182451}
+{"attempt_id": 10, "role": "utility", "event": "boot_start", "time_ns": 1634244063743}
+{"attempt_id": 10, "role": "utility", "event": "boot_complete", "time_ns": 1634250596910}
+{"attempt_id": 10, "role": "utility", "event": "tcp_start", "time_ns": 1634250708868}
+{"attempt_id": 10, "role": "utility", "event": "tcp_connected", "time_ns": 1634256906951}
+{"attempt_id": 10, "role": "utility", "event": "tls_start", "time_ns": 1634257027785}
+{"attempt_id": 10, "role": "utility", "event": "tls_client_complete", "time_ns": 1634257893576, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 10, "role": "utility", "event": "mqtt_connack", "time_ns": 1634258746618}
+{"attempt_id": 10, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 1634260100743, "retained": false}
+{"attempt_id": 10, "role": "device", "event": "boot_start", "time_ns": 1634354952035}
+{"attempt_id": 10, "role": "device", "event": "boot_complete", "time_ns": 1634356841201}
+{"attempt_id": 10, "role": "device", "event": "tcp_start", "time_ns": 1634356974368}
+{"attempt_id": 10, "role": "device", "event": "tcp_connected", "time_ns": 1634363276076}
+{"attempt_id": 10, "role": "device", "event": "tls_start", "time_ns": 1634363391910}
+{"attempt_id": 10, "role": "device", "event": "tls_client_complete", "time_ns": 1634364295618, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 10, "role": "device", "event": "mqtt_connack", "time_ns": 1634365182285}
+{"attempt_id": 10, "role": "device", "event": "required_subscriptions_ready", "time_ns": 1634365185160, "retained": true}
+{"attempt_id": 10, "role": "device", "event": "e2e_start", "time_ns": 1634365446285}
+{"attempt_id": 10, "role": "device", "event": "e2e_publish", "time_ns": 1634366236118, "message": "RH", "payload_bytes": 1386, "mqtt_bytes": 1417}
+{"attempt_id": 10, "role": "utility", "event": "e2e_publish", "time_ns": 1634367817076, "message": "RS", "payload_bytes": 1226, "mqtt_bytes": 1259}
+{"attempt_id": 10, "role": "device", "event": "e2e_publish", "time_ns": 1634368752326, "message": "DF", "payload_bytes": 46, "mqtt_bytes": 76}
+{"attempt_id": 10, "role": "utility", "event": "utility_rotation_durable", "time_ns": 1634371071743}
+{"attempt_id": 10, "role": "utility", "event": "e2e_publish", "time_ns": 1634371193993, "message": "NT", "payload_bytes": 99, "mqtt_bytes": 132}
+{"attempt_id": 10, "role": "device", "event": "device_credential_durable", "time_ns": 1634372389868}
+{"attempt_id": 10, "role": "device", "event": "e2e_final_verified", "time_ns": 1634372394993}
+{"attempt_id": 10, "role": "device", "event": "establish_returned", "time_ns": 1634372417910}
+{"attempt_id": 10, "role": "device", "event": "alert_send_called", "time_ns": 1634372513993, "workload": "499afb6f2f0ac7a9"}
+{"attempt_id": 10, "role": "device", "event": "alert_enqueued", "time_ns": 1634372628868, "workload": "499afb6f2f0ac7a9"}
+{"attempt_id": 10, "role": "device", "event": "application_publish", "time_ns": 1634372742410, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 10, "role": "utility", "event": "alert_accepted", "time_ns": 1634373362868, "workload": "499afb6f2f0ac7a9", "duplicate": false}
+{"attempt_id": 10, "role": "utility", "event": "application_publish", "time_ns": 1634373407826, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 10, "role": "device", "event": "alert_ack_verified", "time_ns": 1634373704451, "workload": "499afb6f2f0ac7a9"}
+{"attempt_id": 10, "role": "device", "event": "outbox_ack_durable", "time_ns": 1634373752285, "workload": "499afb6f2f0ac7a9"}
+{"attempt_id": 10, "role": "controller", "event": "observed_modes", "time_ns": 1634374470243, "tls_reused": {"utility": false, "device": false}, "e2e": "resumed", "missing_credential": null}
+{"attempt_id": 11, "role": "controller", "event": "recovery_trigger", "time_ns": 1635425009369}
+{"attempt_id": 11, "role": "utility", "event": "boot_start", "time_ns": 1635544530202}
+{"attempt_id": 11, "role": "utility", "event": "boot_complete", "time_ns": 1635551723785}
+{"attempt_id": 11, "role": "utility", "event": "tcp_start", "time_ns": 1635551838494}
+{"attempt_id": 11, "role": "utility", "event": "tcp_connected", "time_ns": 1635558157577}
+{"attempt_id": 11, "role": "utility", "event": "tls_start", "time_ns": 1635558272744}
+{"attempt_id": 11, "role": "utility", "event": "tls_client_complete", "time_ns": 1635559145410, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 11, "role": "utility", "event": "mqtt_connack", "time_ns": 1635560029119}
+{"attempt_id": 11, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 1635561439535, "retained": false}
+{"attempt_id": 11, "role": "device", "event": "alert_send_called", "time_ns": 1635561650410, "workload": "9d6bfe0ae0189ddd"}
+{"attempt_id": 11, "role": "device", "event": "alert_enqueued", "time_ns": 1635561793160, "workload": "9d6bfe0ae0189ddd"}
+{"attempt_id": 11, "role": "device", "event": "application_publish", "time_ns": 1635561983369, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 11, "role": "utility", "event": "e2e_publish", "time_ns": 1635562492077, "message": "resync_hint", "payload_bytes": 17, "mqtt_bytes": 49}
+{"attempt_id": 11, "role": "device", "event": "resync_observed", "time_ns": 1635562815785}
+{"attempt_id": 11, "role": "device", "event": "e2e_start", "time_ns": 1635562896327}
+{"attempt_id": 11, "role": "device", "event": "e2e_publish", "time_ns": 1635563699535, "message": "RH", "payload_bytes": 1386, "mqtt_bytes": 1417}
+{"attempt_id": 11, "role": "utility", "event": "e2e_publish", "time_ns": 1635564980744, "message": "RS", "payload_bytes": 1226, "mqtt_bytes": 1259}
+{"attempt_id": 11, "role": "device", "event": "e2e_publish", "time_ns": 1635566042577, "message": "DF", "payload_bytes": 193, "mqtt_bytes": 224}
+{"attempt_id": 11, "role": "utility", "event": "utility_rotation_durable", "time_ns": 1635568021702}
+{"attempt_id": 11, "role": "utility", "event": "alert_accepted", "time_ns": 1635568103035, "workload": "9d6bfe0ae0189ddd", "duplicate": false}
+{"attempt_id": 11, "role": "utility", "event": "e2e_publish", "time_ns": 1635568153494, "message": "NT", "payload_bytes": 174, "mqtt_bytes": 207}
+{"attempt_id": 11, "role": "device", "event": "device_credential_durable", "time_ns": 1635569412869}
+{"attempt_id": 11, "role": "device", "event": "e2e_final_verified", "time_ns": 1635569416702}
+{"attempt_id": 11, "role": "device", "event": "alert_ack_verified", "time_ns": 1635569422702, "workload": "9d6bfe0ae0189ddd"}
+{"attempt_id": 11, "role": "device", "event": "outbox_ack_durable", "time_ns": 1635569462785, "workload": "9d6bfe0ae0189ddd"}
+{"attempt_id": 11, "role": "device", "event": "establish_returned", "time_ns": 1635569486744}
+{"attempt_id": 11, "role": "device", "event": "alert_send_called", "time_ns": 1635569563119, "workload": "bea03f47011a178a"}
+{"attempt_id": 11, "role": "device", "event": "alert_enqueued", "time_ns": 1635569682077, "workload": "bea03f47011a178a"}
+{"attempt_id": 11, "role": "device", "event": "application_publish", "time_ns": 1635569800369, "payload_bytes": 137, "mqtt_bytes": 178}
+{"attempt_id": 11, "role": "utility", "event": "alert_accepted", "time_ns": 1635570391660, "workload": "bea03f47011a178a", "duplicate": false}
+{"attempt_id": 11, "role": "utility", "event": "application_publish", "time_ns": 1635570434660, "payload_bytes": 65, "mqtt_bytes": 107}
+{"attempt_id": 11, "role": "device", "event": "alert_ack_verified", "time_ns": 1635570725535, "workload": "bea03f47011a178a"}
+{"attempt_id": 11, "role": "device", "event": "outbox_ack_durable", "time_ns": 1635570771619, "workload": "bea03f47011a178a"}
+{"attempt_id": 11, "role": "controller", "event": "observed_modes", "time_ns": 1635571496119, "tls_reused": {"utility": false}, "e2e": "resumed", "missing_credential": null}
