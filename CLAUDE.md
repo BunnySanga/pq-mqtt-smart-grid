@@ -37,7 +37,7 @@ The follow-up review, fixes and matched resumption measurements are recorded in
 The active dependency pin is cryptography **51.0.0** with pyOpenSSL **26.5.1**; official wheels use
 OpenSSL **4.1.1**. Historical validation environments below are retained as evidence, not current requirements.
 
-**Latest result:** 723 tests passed with no skips on the upgraded backend (304.79 s). Four focused fix
+**Latest recorded full-suite result:** 723 tests passed with no skips on the upgraded backend (304.79 s). Four focused fix
 mutations failed their regression assertions as intended. Current measurements show lower bytes but higher
 cold-recovery latency; do not claim an established cold-latency speedup. See the review report and raw samples.
 
@@ -57,6 +57,14 @@ Objective 3 source produced **9 failed, 4 passed**: sender/receiver telemetry pa
 Those tests were outside the earlier 723-case suite. The full local implementation diff is still pending;
 the local fixes have not been merged into this cloud tree or published branch. Integrate and validate them
 before claiming the combined code is complete. This plan audit changes documentation, not runtime behavior.
+
+The [detailed execution plan](codex_research/Objective3-Layered-Evaluation-Execution-Plan.md) now defines
+P0–P8: preserve/reconcile local work, integrate F01, validate instrumentation, isolate both TLS roles and E2E,
+measure the four configurations across three restart scenarios, profile overhead, exercise failures/storage/load,
+and publish final evidence. Its proposed scripts/tests are not implemented by the plan. Final timing budgets
+are fixed attempts with every failure retained; hardware/energy/WAN claims remain pending their own facilities.
+The current task has cloud Linux access, not access to the user's Mac folder. No new tests or measurements
+were run for this planning update. Historical reports and raw results remain unchanged.
 
 ## Initial implementation validation (before the follow-up review)
 
@@ -125,6 +133,8 @@ New current files include `CLAUDE.md`, `docs/STATEFUL-PASR.md`,
 `codex_research/Objective3-Stateful-PASR-Implementation-Map.md` and
 `codex_research/stateful-pasr-file-status.csv`. The additional
 `codex_research/Objective3-Layered-Metrics-Plan.md` records the measurement audit and outstanding experiments.
+`codex_research/Objective3-Layered-Evaluation-Execution-Plan.md` adds the detailed work packages, proposed
+file changes, resource methodology, evidence contract and acceptance checklists; all execution items remain pending.
 The new `docs/history/PASR-v2.2.md` preserves the superseded
 master PASR section explicitly as history. No existing report was rewritten.
 

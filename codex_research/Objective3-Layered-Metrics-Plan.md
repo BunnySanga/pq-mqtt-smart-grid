@@ -4,6 +4,11 @@ Date: 3 December 2026. Status: **measurement coverage audited; additional experi
 Published implementation reviewed: `14fe9e0bfbe9881b0d320c6ca5efefa9e048046e`.
 This document supplements the 26 November documentation plan; it does not replace historical reports.
 
+The subsequent [detailed execution plan](Objective3-Layered-Evaluation-Execution-Plan.md) expands these
+requirements into ordered work packages, exact observation boundaries, a proposed file map, fault cases,
+evidence schemas and completion gates. It also refines sampling to a fixed **attempt** budget; no additional
+implementation or experiment is completed by either planning document.
+
 ## 1. The earlier plan already requires this work
 
 Section 11 of `Objective3-Stateful-PASR-Documentation-Plan.md` requires:
@@ -208,8 +213,9 @@ counting scopes. Do not calculate TLS-only cost by subtracting separate-run E2E 
    and broker; preserve authentication, fresh hybrid groups and durable storage throughout.
 4. Start with a pilot to validate accounting and readiness boundaries. Run configurations in alternating or
    randomized blocks on the same host to reduce drift; retain trial order, warmups and all failures.
-5. Use a planned minimum of 1,000 timed successful trials/configuration across multiple blocks for descriptive
-   p95 estimates, plus all failure records; report uncertainty and justify any smaller exploratory run. This is
+5. Use a planned budget of 1,000 timed attempts/configuration across multiple blocks for descriptive
+   distributions; retain successes, fallback, failures and timeouts instead of running until a success target
+   is reached. Report uncertainty and justify any smaller exploratory run. This is
    a sampling plan, not a claim that 1,000 observations prove rare-event reliability or production tail behavior.
 6. Report means/medians/tails without choosing only the favorable statistic. Keep fixed workload, random seeds
    for network emulation and test parameters. Record broker CPU and machine load.

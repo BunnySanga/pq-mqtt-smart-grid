@@ -215,6 +215,8 @@ security analysis remain required before production or comparative research clai
 
 The per-layer coverage audit and outstanding TLS/E2E comparison matrix are specified in
 [Objective3-Layered-Metrics-Plan.md](../codex_research/Objective3-Layered-Metrics-Plan.md).
+The [detailed execution plan](../codex_research/Objective3-Layered-Evaluation-Execution-Plan.md) supplies
+ordered implementation/evaluation steps and completion gates; its new instrumentation and experiments remain pending.
 TLS resumption correctness tests are not a complete TLS-only performance benchmark; connection-phase timings
 include MQTT, and E2E allocation tracing does not measure the whole system's native memory.
 

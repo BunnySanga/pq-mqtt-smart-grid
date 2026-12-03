@@ -1914,3 +1914,16 @@ matrix, measurement boundaries, metric register and sampling requirements. Befor
 preserve and integrate the user's local F01 telemetry-policy guards: their supplied tests exposed nine failures
 on the published Objective 3 tree. The earlier 723-pass receipt does not include those cases. This audit adds
 no new runtime implementation or benchmark-completion claim.
+
+### 17.3 Detailed evaluation execution plan
+
+[Objective3-Layered-Evaluation-Execution-Plan.md](codex_research/Objective3-Layered-Evaluation-Execution-Plan.md)
+defines ordered packages P0–P8, F01 acceptance cases, proposed benchmark/test files, per-link TLS boundaries,
+E2E and four-way combined measurement, protected-message/ACK completion, CPU/RAM/storage methodology,
+profiling, faults, fleet/load checks, raw-evidence schema and final report gates. Sampling uses fixed attempt
+budgets, retaining fallback, failures and timeouts. The primary software evaluation can run without Docker;
+Mac, Docker, emulated-network and hardware evidence must remain separately labeled.
+
+This is an execution plan, not an implementation receipt. The benchmark entry point and helper/test files
+named as proposed do not exist yet. F01 integration, new layered measurements and final combined-code
+regression remain pending. No historical reports or raw measurements were changed by this update.

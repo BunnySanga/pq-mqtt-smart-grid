@@ -72,6 +72,11 @@ Additional evaluation requirements and the remaining TLS/E2E measurement gaps ar
 the plan, CLAUDE status, roadmap, protocol measurement note and file register; it does not implement or run
 the additional benchmarks. The user's local F01 telemetry-policy implementation still needs to be reconciled.
 
+The [detailed execution plan](Objective3-Layered-Evaluation-Execution-Plan.md), especially section 14,
+maps the next runtime, harness, test and documentation work to specific paths. Those paths are planned work,
+not additions to the implemented-file inventory above. It includes per-link TLS measurement, a fixed-attempt
+sampling policy, application-level recovery completion, fault/load checks and final evidence gates.
+
 Coordinate device and utility upgrades because v3 changes the key-schedule domain. Start with trusted current
 registry/policy state and independent authentication; do not migrate old sealed tickets into current authority.
 Keep the restore fence outside the database rollback domain. A fence mismatch requires trusted reconciliation,
