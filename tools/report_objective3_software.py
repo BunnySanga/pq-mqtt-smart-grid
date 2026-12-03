@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from collections import Counter
 from pathlib import Path
 import json
+from statistics import median
 from xml.sax.saxutils import escape
 
 from reportlab.lib.colors import HexColor, white
@@ -45,6 +46,8 @@ def completed(directory, expected_cases, expected_n):
     if len({row["attempt_id"] for row in attempts}) != len(attempts):
         raise ValueError(f"duplicate attempt identifiers in {directory.name}")
     observed = Counter((r["case"], r["outcome"]) for r in attempts if not r["warmup"])
+    if sum(observed.values()) != check["planned_timed_attempts"]:
+        raise ValueError(f"raw timed-attempt count disagrees in {directory.name}")
     if any(summary[case]["attempts"] != expected_n or sum(summary[case]["outcomes"].values()) != expected_n
            for case in expected_cases):
         raise ValueError(f"incomplete per-case counts in {directory.name}")
@@ -53,6 +56,22 @@ def completed(directory, expected_cases, expected_n):
             if observed[case, outcome] != count:
                 raise ValueError(f"summary and raw outcomes disagree in {directory.name}")
     return manifest, summary
+
+
+def median_tls_process_cpu(directory):
+    totals = {case: [] for case in TLS_CASES}
+    with (directory / "attempts.jsonl").open(encoding="utf-8") as source:
+        for line in source:
+            row = json.loads(line)
+            if row["warmup"] or row["outcome"] != "success":
+                continue
+            role = row["case"].split("-")[0]
+            counters = row["metrics"]
+            user = counters.get(f"{role}_user_cpu_ns")
+            system = counters.get(f"{role}_system_cpu_ns")
+            if user is not None and system is not None:
+                totals[row["case"]].append(user + system)
+    return {case: median(values) if values else None for case, values in totals.items()}
 
 
 def val(summary, case, metric, statistic="median"):
@@ -99,7 +118,7 @@ def footer(canvas, doc):
     canvas.drawRightString(A4[0] - 43, 30, str(doc.page))
 
 
-def components(tls, tls_resources, e2e):
+def components(tls, tls_resources, tls_process_cpu, e2e):
     tls_rows, resource_rows, e2e_rows = [], [], []
     for case in TLS_CASES:
         role, mode = case.split("-")
@@ -109,9 +128,8 @@ def components(tls, tls_resources, e2e):
                          ms(val(tls, case, "client_start_to_first_cache_save_return_ns")),
                          num(val(tls, case, "client_to_broker_stream_bytes_at_client_tls_complete")),
                          num(val(tls, case, "broker_to_client_stream_bytes_at_client_tls_complete"))])
-        cpu = [val(tls_resources, case, f"{role}_{kind}_cpu_ns") for kind in ("system", "user")]
         resource_rows.append([f"{role} / {mode}",
-                              ms(sum(cpu)) if all(value is not None for value in cpu) else "n/a",
+                              ms(tls_process_cpu[case]),
                               mib(val(tls_resources, case, f"{role}_rss_baseline_bytes")),
                               mib(val(tls_resources, case, f"{role}_rss_sampled_peak_bytes")),
                               mib(val(tls_resources, case, "broker_rss_sampled_peak_bytes")),
@@ -133,8 +151,8 @@ def components(tls, tls_resources, e2e):
         table(["Role / mode", "Client CPU ms", "Client base MiB", "Client peak MiB", "Broker peak MiB", "Cache B"],
               resource_rows, [105, 78, 77, 78, 83, 75]),
         Spacer(1, 7),
-        Paragraph("30 separate resource attempts per cell. CPU column is the sum of median user and system "
-                  "counters. RSS peaks are sampled. Broker CPU and additional store counters are in the raw summary.", NOTE),
+        Paragraph("30 separate resource attempts per cell. Client CPU sums user and system counters within each "
+                  "attempt. RSS peaks are sampled. Broker CPU and additional store counters are in the raw summary.", NOTE),
         Paragraph("Direct endpoint establishment", SUB),
         table(["Mode", "Payload B", "Wall ms", "Wall p95 ms", "Device CPU ms", "Utility CPU ms", "Program B"],
               e2e_rows, [98, 69, 59, 61, 72, 73, 64]),
@@ -222,7 +240,7 @@ def main():
              Paragraph(f"Frozen source: {escape(timings['source_commit'][:12])}. "
                        f"Environment: {escape(timings['environment'])}, "
                        f"{escape(timings.get('broker_version', 'broker version unavailable'))}.", NOTE)]
-    story += components(tls, tls_resources, e2e)
+    story += components(tls, tls_resources, median_tls_process_cpu(args.data / "tls-resources"), e2e)
     if not args.components_only:
         primary_meta, primary = completed(args.data / "primary", PRIMARY_CASES, 1000)
         combined_meta, resources = completed(args.data / "combined-resources", PRIMARY_CASES, 30)
