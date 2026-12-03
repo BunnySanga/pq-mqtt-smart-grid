@@ -27,3 +27,9 @@ include matched block contrasts for B-A, C-A, D-A and their interaction.
 Primary results cover one device, a local loopback relay, graceful shutdown, simulated flash, and one
 utility writer. RSS is sampled process memory on Linux. The profile run times serialization spans.
 The fleet diagnostic has its own scope and does not measure distributed capacity.
+
+For a retained Docker container that ran the full software campaign with stages under
+`/tmp/software-evaluation`, use `tools/archive_objective3_software.py CONTAINER NEW_DIRECTORY --pdf NEW_PDF`
+with the report dependencies installed. It waits for the container, copies the evidence, validates
+all primary block counts, roles and application milestones, and renders the report. A failed or
+incomplete campaign leaves the exported files for inspection.

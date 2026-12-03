@@ -82,3 +82,30 @@ the authenticated application ACK and durable queue settlement.
 
 [Fleet summary](fleet/summary.json) · [per-device fleet events](fleet/events.jsonl) ·
 [Credential-loss summary](credential-loss/summary.json)
+
+## Combined process and storage resources
+
+All 360 traced attempts succeeded. The evidence validator independently checked each attempt's
+requested and observed mode, authenticated ACK order, and sum of directional stream counters.
+These medians are for the **both-endpoint restart** cases A and D. The summary includes all 12 cells.
+
+| Configuration | Device sampled peak RSS, MiB | Utility sampled peak RSS, MiB | Broker sampled peak RSS, MiB | Device live flash, B | Device programmed bytes | Utility fenced transactions |
+|---|---:|---:|---:|---:|---:|---:|
+| A, full TLS and E2E | 49.51 | 50.32 | 9.70 | 24 | 145 | 3 |
+| D, resumed TLS and E2E | 49.60 | 50.41 | 9.70 | 1,601 | 1,788 | 5 |
+
+The reserved device flash remained 32 KiB. Each D endpoint retained a median 1,299-byte TLS cache
+payload. Device and utility E2E credential sizes remain separate from TLS cache size. These probes
+used process RSS sampling and Python allocation tracing, with timing excluded from primary results.
+
+[Combined resource summary](combined-resources/summary.json) ·
+[raw attempt, event and RSS records](combined-resources/raw.tar.gz).
+Raw archive SHA-256: `8f47c95312daa93fb945f20f015872bf0de24163b6854064b16c41bcf478be4d`.
+
+## Full-schedule collection
+
+The primary experiment uses the frozen image and runs after the profiling and observer diagnostics.
+[The archive tool](../../../tools/archive_objective3_software.py) exports a retained campaign container
+and verifies the expected 12,000 timed attempts across 10 balanced blocks, the 36 warmups, and the
+mode, stream reconciliation, and authenticated acknowledgement evidence for successful attempts.
+The summary tables preserve failures, timeouts, and fallback counts separately.

@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 from collections import Counter
 from pathlib import Path
 import json
-from statistics import median
+from statistics import mean, median
 from xml.sax.saxutils import escape
 
 from reportlab.lib.colors import HexColor, white
@@ -55,6 +55,12 @@ def completed(directory, expected_cases, expected_n):
         for outcome, count in row["outcomes"].items():
             if observed[case, outcome] != count:
                 raise ValueError(f"summary and raw outcomes disagree in {directory.name}")
+        successful = [item["metrics"] for item in attempts
+                      if not item["warmup"] and item["case"] == case and item["outcome"] == "success"]
+        for key, stats in row["successful_metrics"].items():
+            values = [item[key] for item in successful if item.get(key) is not None]
+            if len(values) != stats["n"] or median(values) != stats["median"] or mean(values) != stats["mean"]:
+                raise ValueError(f"summary and raw metrics disagree in {directory.name}, {case}, {key}")
     return manifest, summary
 
 
@@ -225,6 +231,56 @@ def primary_pages(directory, primary, resources, fleet):
     ]
 
 
+def diagnostic_pages(primary, profile, standard, minimal, failures):
+    summary = []
+    for scenario in SCENARIOS:
+        full, resumed = f"A/{scenario}", f"D/{scenario}"
+        a = val(primary, full, "total_both_links_stream_bytes")
+        d = val(primary, resumed, "total_both_links_stream_bytes")
+        delta = 100 * (d - a) / a if a and d is not None else None
+        summary.append([scenario, ms(val(primary, full, "durable_recovery_ns")),
+                        ms(val(primary, resumed, "durable_recovery_ns")),
+                        num(a, 1), num(d, 1), num(delta, 1)])
+    diag = []
+    for scenario in SCENARIOS:
+        case = f"D/{scenario}"
+        diag.append([scenario, ms(val(standard, case, "durable_recovery_ns")),
+                     ms(val(minimal, case, "durable_recovery_ns")),
+                     ms(val(profile, case, "device_tls_serialize_wall_ns")),
+                     ms(val(profile, case, "utility_tls_serialize_wall_ns"))])
+    loss = [
+        [label, str(failures[case]["outcomes"]["success"]), ms(val(failures, case, "durable_recovery_ns")),
+         num(val(failures, case, "total_both_links_stream_bytes"), 1)]
+        for label, case in (("Device TLS cache", "missing-device-tls"), ("Device E2E credential", "missing-device-e2e"))
+    ]
+    return [
+        PageBreak(), Paragraph("INTERPRETATION AND REPRODUCTION", TOP),
+        Paragraph("Where the costs changed", TITLE),
+        table(["Restart", "Full ms", "Resumed ms", "Full stream B", "Resumed stream B", "Change %"],
+              summary, [110, 69, 77, 85, 86, 72]),
+        Spacer(1, 7),
+        Paragraph("Median successful A and D results. Matched block contrasts and their uncertainty are shown "
+                  "separately. This loopback run includes no bandwidth or round-trip-delay emulation.", NOTE),
+        Paragraph("Observer and persistence diagnostics", SUB),
+        table(["Restart / D", "Standard ms", "Minimal ms", "Device serialize ms", "Utility serialize ms"],
+              diag, [103, 88, 86, 111, 111]),
+        Spacer(1, 7),
+        Paragraph("Each observer or profiling run has ten attempts per cell. Both observer settings retain "
+                  "the events needed to validate recovery. Serialization spans are measured in a separate "
+                  "profiling run and describe only one operation within the connection.", NOTE),
+        Paragraph("Independent credential loss", SUB),
+        table(["Missing at boot", "Verified", "Durable ms", "Stream bytes"], loss, [163, 80, 111, 145]),
+        Spacer(1, 7),
+        Paragraph("Ten attempts per condition. With the TLS cache absent, E2E still resumes. With the E2E "
+                  "credential absent, TLS still resumes. All other evidence is scoped to the labeled cases.", NOTE),
+        Paragraph("Reproduction", SUB),
+        Paragraph("The archive includes the Docker test log, source and environment manifests, raw attempts, "
+                  "event ledgers, and summary tables. The primary run uses ten randomized blocks, three "
+                  "warmups per cell, and a fixed attempt budget. The software results describe one local broker, "
+                  "one utility writer and simulated device flash.", BODY),
+    ]
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -245,8 +301,13 @@ def main():
         primary_meta, primary = completed(args.data / "primary", PRIMARY_CASES, 1000)
         combined_meta, resources = completed(args.data / "combined-resources", PRIMARY_CASES, 30)
         fleet_meta, fleet = completed(args.data / "fleet", ("1", "10", "100"), 3)
-        manifests.extend([primary_meta, combined_meta, fleet_meta])
+        profile_meta, profile = completed(args.data / "profiling", PRIMARY_CASES, 10)
+        standard_meta, standard = completed(args.data / "observer-standard", PRIMARY_CASES, 10)
+        minimal_meta, minimal = completed(args.data / "observer-minimal", PRIMARY_CASES, 10)
+        failure_meta, failures = completed(args.data / "credential-loss", ("missing-device-e2e", "missing-device-tls"), 10)
+        manifests.extend([primary_meta, combined_meta, fleet_meta, profile_meta, standard_meta, minimal_meta, failure_meta])
         story += primary_pages(args.data, primary, resources, fleet)
+        story += diagnostic_pages(primary, profile, standard, minimal, failures)
     if len({(meta["source_commit"], meta["runtime_sha256"], meta["benchmark_sha256"])
             for meta in manifests}) != 1:
         raise ValueError("report inputs use different frozen builds")
