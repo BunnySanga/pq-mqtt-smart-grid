@@ -35,6 +35,7 @@ from paho.mqtt.properties import Properties
 
 from ..e2e.handshake import UnknownSessionError
 from ..errors import EnvelopeError, PolicyError, PolicyMismatchError, PqgridError, TicketReusedError
+from ..policy.model import Tier
 from ..suite.kdf import ct_eq
 from ..wire import peek_tag
 from . import topics
@@ -216,10 +217,12 @@ class UtilityMqtt:
                     self._handshake(did, payload)
                 elif kind == "alert":
                     self._alert_topic(did, m.topic, payload)
-                elif kind == "telemetry":                            # hop-only tier: the broker ACL admits it,
-                    rec = self.n.endpoint.registry.get(did)          # the registry decides (H1: revocation must
-                    if rec is None or not rec.active or rec.dclass != cls:   # not wait for an ACL recompile)
+                elif kind == "telemetry":
+                    rec = self.n.endpoint.registry.get(did)          # revocation must not wait for an ACL reload
+                    if rec is None or not rec.active or rec.dclass != cls:
                         raise ValueError("telemetry from an unknown or revoked device, or on another class's topic")
+                    if self.n.endpoint.policy.tier(m.topic) is not Tier.TELEMETRY:
+                        raise EnvelopeError("raw telemetry requires TELEMETRY tier under the installed policy")
                     self.telemetry.append((did, payload))
                 elif kind == "status" and payload == b"online":
                     self._connects(did)

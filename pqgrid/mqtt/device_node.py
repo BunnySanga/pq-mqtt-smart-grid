@@ -41,6 +41,7 @@ from paho.mqtt.properties import Properties
 from ..commands.zones import ZoneKeyMissing
 from ..e2e.envelopes import df_alert_limit, verify_alert_ack, zone_sync
 from ..errors import EnvelopeError, HandshakeError, PqgridError, ReplayError
+from ..policy.model import Tier
 from ..suite.rand import random_bytes
 from ..wire import dec, peek_tag, r64
 from . import topics
@@ -485,7 +486,12 @@ class DeviceMqtt:
         self._publish(topic, env)
 
     def send_telemetry(self, payload: bytes) -> None:
-        self._publish(topics.telemetry(self.cls, self.did), payload)     # TELEMETRY: the TLS hop only (§11)
+        """The raw telemetry path supports only explicitly permitted TLS-only traffic."""
+        with self.lock:
+            topic = topics.telemetry(self.cls, self.did)
+            if self.d.policy.tier(topic) is not Tier.TELEMETRY:
+                raise EnvelopeError("raw telemetry requires TELEMETRY tier under the installed policy")
+            self._publish(topic, payload)
 
     def send_setpoint_ack(self) -> bool:
         with self.lock:
