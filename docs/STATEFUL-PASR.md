@@ -213,6 +213,11 @@ Old sealed-ticket results (761 / 3,097 bytes, earlier Docker timing and simulate
 historical evidence only. MCU RAM, energy, endurance, outage-scale load, WAN latency and formal
 security analysis remain required before production or comparative research claims.
 
+The per-layer coverage audit and outstanding TLS/E2E comparison matrix are specified in
+[Objective3-Layered-Metrics-Plan.md](../codex_research/Objective3-Layered-Metrics-Plan.md).
+TLS resumption correctness tests are not a complete TLS-only performance benchmark; connection-phase timings
+include MQTT, and E2E allocation tracing does not measure the whole system's native memory.
+
 ## Migration and rollback
 
 Upgrade device and utility together; v3 full handshakes use a new cryptographic domain.

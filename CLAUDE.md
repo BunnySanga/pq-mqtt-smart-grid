@@ -45,6 +45,19 @@ Additional invariants: flash record operations are serialized across TLS and app
 MQTT CONNACK never means ready; unknown/stale handles are neutral `credential_misses`, not clone alarms;
 TLS setup failure closes its socket, and clients explicitly offer only the configured hybrid groups.
 
+### Measurement-plan audit and local F01 comparison
+
+[Objective3-Layered-Metrics-Plan.md](codex_research/Objective3-Layered-Metrics-Plan.md) maps the original
+26 November evaluation plan to current evidence. TLS correctness/resumption is tested, but isolated TLS
+performance and the four-way TLS/E2E comparison remain outstanding. Existing connection-phase timers include
+MQTT; Python E2E allocations are not whole-system RAM. Preserve historical results and their source hashes.
+
+The user supplied a local F01 telemetry-policy regression file. A temporary-copy run against the published
+Objective 3 source produced **9 failed, 4 passed**: sender/receiver telemetry paths lack current-tier guards.
+Those tests were outside the earlier 723-case suite. The full local implementation diff is still pending;
+the local fixes have not been merged into this cloud tree or published branch. Integrate and validate them
+before claiming the combined code is complete. This plan audit changes documentation, not runtime behavior.
+
 ## Initial implementation validation (before the follow-up review)
 
 | Check | Result and scope |
@@ -110,7 +123,9 @@ means the body stays a baseline record; the notice points to current behavior. R
 New current files include `CLAUDE.md`, `docs/STATEFUL-PASR.md`,
 `codex_research/Objective3-Review-and-Results.md`, the new `codex_research/objective3-review/` evidence,
 `codex_research/Objective3-Stateful-PASR-Implementation-Map.md` and
-`codex_research/stateful-pasr-file-status.csv`. The new `docs/history/PASR-v2.2.md` preserves the superseded
+`codex_research/stateful-pasr-file-status.csv`. The additional
+`codex_research/Objective3-Layered-Metrics-Plan.md` records the measurement audit and outstanding experiments.
+The new `docs/history/PASR-v2.2.md` preserves the superseded
 master PASR section explicitly as history. No existing report was rewritten.
 
 ## Code and other files

@@ -1901,3 +1901,16 @@ OpenSSL 4.1.1. The pyOpenSSL 26.5.1 and paho 2.1.0 pins remain.
 Current test receipts, fixed findings, compromise limits, measurement methodology and before/after figures:
 [Objective3-Review-and-Results.md](codex_research/Objective3-Review-and-Results.md). Earlier reports and
 benchmark files remain unchanged; they describe the source and dependencies used for those earlier runs.
+
+### 17.2 Layered measurement coverage audit
+
+The original 26 November plan's full-system metrics are only partially covered. TLS correctness and cold
+resumption are tested; current performance evidence comprises local E2E measurements and combined MQTT/TLS
+recovery. Isolated TLS measurements on each hop, independently enabled TLS/E2E configurations, first protected
+application-message delivery and complete native/process resources remain outstanding.
+
+[Objective3-Layered-Metrics-Plan.md](codex_research/Objective3-Layered-Metrics-Plan.md) specifies the comparison
+matrix, measurement boundaries, metric register and sampling requirements. Before final combined-code results,
+preserve and integrate the user's local F01 telemetry-policy guards: their supplied tests exposed nine failures
+on the published Objective 3 tree. The earlier 723-pass receipt does not include those cases. This audit adds
+no new runtime implementation or benchmark-completion claim.

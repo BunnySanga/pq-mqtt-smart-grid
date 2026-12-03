@@ -67,6 +67,11 @@ for every primary-repository path, including unchanged source/PDF files.
 
 ## Deployment review
 
+Additional evaluation requirements and the remaining TLS/E2E measurement gaps are recorded in
+[Objective3-Layered-Metrics-Plan.md](Objective3-Layered-Metrics-Plan.md). This documentation audit changes
+the plan, CLAUDE status, roadmap, protocol measurement note and file register; it does not implement or run
+the additional benchmarks. The user's local F01 telemetry-policy implementation still needs to be reconciled.
+
 Coordinate device and utility upgrades because v3 changes the key-schedule domain. Start with trusted current
 registry/policy state and independent authentication; do not migrate old sealed tickets into current authority.
 Keep the restore fence outside the database rollback domain. A fence mismatch requires trusted reconciliation,

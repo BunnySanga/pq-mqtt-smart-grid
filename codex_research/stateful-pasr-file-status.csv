@@ -13,6 +13,7 @@ Reference Papers/2026-1020.pdf,unchanged,project file
 Reference Papers/2511.02924v2.pdf,unchanged,project file
 Reference Papers/3664476.3670463.pdf,unchanged,project file
 Reference Papers/Samandari-Gritti-2023-Post-Quantum-Authentication-in-MQTT.pdf,unchanged,project file
+codex_research/Objective3-Layered-Metrics-Plan.md,added,measurement plan and coverage audit; experiments pending
 codex_research/Objective3-Review-and-Results.md,added,project file
 codex_research/Objective3-Stateful-PASR-Implementation-Map.md,added,project file
 codex_research/objective3-review/benchmarks-before-dependency-upgrade.json,added,new review evidence
