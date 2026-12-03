@@ -1,11 +1,12 @@
 """Attempt accounting and reproducible aggregate statistics."""
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import csv
 import hashlib
 import json
 import math
 import platform
 import random
+import signal
 import sqlite3
 import statistics
 from importlib.metadata import version
@@ -14,6 +15,24 @@ from pathlib import Path
 from traceback import extract_tb
 
 from OpenSSL import SSL
+
+
+@contextmanager
+def attempt_deadline(seconds):
+    if not seconds:
+        yield
+        return
+
+    def expired(_signal, _frame):
+        raise TimeoutError("benchmark attempt wall-time limit")
+
+    prior = signal.signal(signal.SIGALRM, expired)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, prior)
 
 
 def tree_hash(root, files):
@@ -42,6 +61,8 @@ def manifest(root, args):
         "warmups_per_case": args.warmups,
         "blocks": args.blocks,
         "schedule_seed": args.seed,
+        "attempt_timeout_s": args.attempt_timeout_s,
+        "campaign_budget_s": args.campaign_budget_s,
         "quantile_method": "nearest rank",
         "uncertainty_method": "case-wise percentile bootstrap of successful block means (500 draws)",
     }
@@ -94,7 +115,7 @@ def summarize(rows, seed):
 def save_summary(directory, summary):
     write_json(directory / "summary.json", summary)
     with (directory / "summary.csv").open("x", newline="") as output:
-        writer = csv.writer(output)
+        writer = csv.writer(output, lineterminator="\n")
         writer.writerow(("case", "metric", "attempts", "success", "fallback", "failure", "timeout",
                          "n", "mean", "median", "p95", "min", "max"))
         for case, entry in summary.items():
@@ -102,6 +123,43 @@ def save_summary(directory, summary):
             for metric, values in (entry["successful_metrics"] or {"": {}}).items():
                 writer.writerow([case, metric, entry["attempts"], *counts,
                                  *(values.get(key) for key in ("n", "mean", "median", "p95", "min", "max"))])
+
+
+def matched_effects(rows, seed):
+    metric_names = ("durable_recovery_ns", "restart_inclusive_durable_ns", "total_both_links_stream_bytes")
+    definitions = {"B-A": {"B": 1, "A": -1}, "C-A": {"C": 1, "A": -1}, "D-A": {"D": 1, "A": -1},
+                   "interaction": {"D": 1, "B": -1, "C": -1, "A": 1}}
+    out = {}
+    for scenario in ("device", "utility", "both"):
+        scope = [row for row in rows if not row["warmup"] and row["outcome"] == "success"
+                 and row["case"].endswith("/" + scenario)]
+        for metric in metric_names:
+            grouped = {}
+            for row in scope:
+                value = row["metrics"].get(metric)
+                if value is not None:
+                    grouped.setdefault((row["block"], row["case"].split("/")[0]), []).append(value)
+            means = {key: statistics.mean(values) for key, values in grouped.items()}
+            for name, weights in definitions.items():
+                blocks = [block for block in sorted({key[0] for key in means})
+                          if all((block, mode) in means for mode in weights)]
+                differences = [sum(weight * means[block, mode] for mode, weight in weights.items())
+                               for block in blocks]
+                if not differences:
+                    continue
+                baseline = statistics.mean(means[block, "A"] for block in blocks)
+                effect = statistics.mean(differences)
+                interval = None
+                if len(differences) >= 3:
+                    rng = random.Random(seed)
+                    draws = sorted(statistics.mean(rng.choices(differences, k=len(differences))) for _ in range(500))
+                    interval = [draws[12], draws[487]]
+                out.setdefault(scenario, {}).setdefault(metric, {})[name] = {
+                    "matched_blocks": len(blocks), "mean_absolute_change": effect,
+                    "percent_of_A_mean": 100 * effect / baseline if baseline else None,
+                    "mean_block_bootstrap_95": interval,
+                }
+    return out
 
 
 def collect(args, cases, attempt):
@@ -113,10 +171,15 @@ def collect(args, cases, attempt):
         resources = None
         if getattr(args, "layer", None) == "resources":
             resources = scope.enter_context((args.output / "resources.jsonl").open("x"))
+        budget = getattr(args, "campaign_budget_s", None)
+        began = perf_counter_ns()
         for ident, (block, warmup, case) in enumerate(schedule(cases, args.attempts, args.warmups, args.blocks, args.seed)):
             started = perf_counter_ns()
+            if budget is not None and started - began >= budget * 1e9:
+                break
             try:
-                outcome, metrics, observations = attempt(case, block, ident)
+                with attempt_deadline(getattr(args, "attempt_timeout_s", None)):
+                    outcome, metrics, observations = attempt(case, block, ident)
                 error_type = None
             except Exception as exc:
                 # A failure retains its denominator. Exception strings can carry internal data.
@@ -144,7 +207,13 @@ def collect(args, cases, attempt):
                 resources.flush()
     summary = summarize(rows, args.seed)
     save_summary(args.output, summary)
+    if getattr(args, "layer", None) == "combined":
+        write_json(args.output / "matched-effects.json", matched_effects(rows, args.seed))
+    expected = len(cases) * args.attempts
+    timed = sum(not row["warmup"] for row in rows)
     write_json(args.output / "validation.json",
                {"events": event_count, "resource_samples": resource_count, "attempts": len(rows),
-                "all_timed_attempts_succeeded": all(row["outcome"] == "success" for row in rows if not row["warmup"])})
+                "planned_timed_attempts": expected, "completed_timed_attempts": timed,
+                "all_timed_attempts_succeeded": timed == expected
+                and all(row["outcome"] == "success" for row in rows if not row["warmup"])})
     return summary

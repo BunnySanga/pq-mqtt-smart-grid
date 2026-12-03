@@ -6,6 +6,13 @@ from threading import Event, Lock, Thread
 from time import perf_counter_ns
 
 
+def rss_bytes(pid, page_size):
+    try:
+        return int(Path(f"/proc/{pid}/statm").read_text().split()[1]) * page_size
+    except (FileNotFoundError, ProcessLookupError, IndexError):
+        return None
+
+
 class Sampler:
     def __init__(self, interval=0.002):
         self.interval = interval
@@ -29,15 +36,13 @@ class Sampler:
             with self.lock:
                 roles = tuple(self.roles.items())
             for role, pid in roles:
-                stat = Path(f"/proc/{pid}/statm")
-                try:
-                    pages = int(stat.read_text().split()[1])
-                except (FileNotFoundError, ProcessLookupError, IndexError):
+                size = rss_bytes(pid, self.page_size)
+                if size is None:
                     continue
                 if len(self.samples) == self.samples.maxlen:
                     self.dropped = True
                 self.samples.append({"role": role, "event": "rss_sample", "time_ns": perf_counter_ns(),
-                                     "pid": pid, "rss_bytes": pages * self.page_size})
+                                     "pid": pid, "rss_bytes": size})
             self.stop.wait(self.interval)
 
     def finish(self):

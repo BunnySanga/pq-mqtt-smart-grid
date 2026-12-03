@@ -9,9 +9,10 @@ Use `python tools/bench_recovery_layers.py LAYER --output NEW_DIRECTORY --enviro
 | `e2e` | Full with resumption disabled, full with first credential issuance, and steady-state PSK_KEM resume. Direct endpoint calls on one thread, with separate CPU spans by role, production SQLite/fence, and simulated flash. |
 | `tls` | Full and resumed hybrid TLS for the device and utility independently. Full starts with an empty cache and records issuance. Resumed starts from cold objects with a retained credential. There is no E2E traffic. |
 | `combined` | Four TLS/E2E mode combinations across device, utility and both-endpoint restart. Independent spawned endpoints, real Mosquitto, two stream counters, and a verified application ACK. |
-| `resources` | Separate Linux runs for sampled RSS and Python allocation measurements. |
+| `resources` | Separate Linux runs for sampled RSS and Python allocation measurements. With `--component tls`, only the selected TLS client role and broker are active. |
 | `failures` | Independent loss of the device TLS cache or E2E credential, followed by a normal recovery and protected alert. |
 | `storage` | Utility SQLite sizing at 1 to 10,000 synthetic rows. The row payload width comes from a real enrollment. |
+| `fleet` | Offer 1, 10 or 100 test DER devices together to a fresh local broker and utility, with at most 16 device workers. Recovery delay includes waiting in the queue. |
 
 For a combined run, select `--workload queued` to keep an alert in the durable outbox before the restart, or `--workload warm` to reconnect the device's TLS link with both live E2E contexts. The default `live` workload sends a synthetic 64-byte alert after E2E confirmation. If only the utility restarts, a separate protected probe triggers the normal resync path on the surviving device. That probe is counted in the recovery traffic. Use `--profile` on a separate combined run to count and time TLS session serialization.
 
@@ -19,4 +20,10 @@ The combined timer begins after the graceful shutdown of affected endpoints and 
 
 A fixed schedule retains failures, fallbacks, timeouts and warmups in `attempts.jsonl`. Report outcome counts alongside successful-mode latency. Confidence intervals describe successful block means where there are at least three blocks. Synthetic credential material stays in temporary fixtures. The evidence logs sizes, mode identifiers, source locations and opaque workload identifiers.
 
-Current measurement limits include one test device, a local loopback relay, graceful shutdown, simulated flash, and one utility writer. RSS is sampled process memory on Linux. The profile run times serialization spans rather than decomposing the entire critical path. Hardware energy and endurance, WAN behavior, fleet-load capacity and broader fault coverage require separate evidence.
+`--attempt-timeout-s` bounds fixture setup and recovery. `--campaign-budget-s` stops starting attempts
+after the recorded wall budget. Validation records both completed and planned counts. Combined runs
+include matched block contrasts for B-A, C-A, D-A and their interaction.
+
+Primary results cover one device, a local loopback relay, graceful shutdown, simulated flash, and one
+utility writer. RSS is sampled process memory on Linux. The profile run times serialization spans.
+The fleet diagnostic has its own scope and does not measure distributed capacity.

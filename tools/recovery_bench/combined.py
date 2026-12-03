@@ -337,6 +337,13 @@ class Runtime:
             (state["device_rows"], state["credential_bytes"]) = self.node.db.one(
                 "SELECT count(*), coalesce(sum(length(record)), 0) FROM pasr_credentials")
         state["tls_cache_bytes"] = len(self.cache.backend.load() or b"") if self.cache is not None else 0
+        if self.cache is not None:
+            operations = list(self.cache.operations)
+            for name in ("load", "clear", "save"):
+                spans = [(wall, cpu) for operation, wall, cpu in operations if operation == name]
+                state[f"cache_{name}_count"] = len(spans)
+                state[f"cache_{name}_wall_ns"] = sum(wall for wall, _ in spans)
+                state[f"cache_{name}_cpu_ns"] = sum(cpu for _, cpu in spans)
         if tracemalloc.is_tracing():
             state["python_current_bytes"], state["python_peak_bytes"] = tracemalloc.get_traced_memory()
         state["tls_serialize_calls"] = len(self.profile_spans)
@@ -351,6 +358,8 @@ class Runtime:
             if self.role == "utility":
                 self.mq.alerts.drain()
             self.profile_spans.clear()
+            if self.cache is not None:
+                self.cache.operations.clear()
             if tracemalloc.is_tracing():
                 tracemalloc.reset_peak()
         return {"role": self.role, "state": state, "events": events,
@@ -429,7 +438,8 @@ class Worker:
 
 
 class Fixture:
-    def __init__(self, scope, tls_enabled, e2e_enabled, *, resources=False, profile=False, observer="standard"):
+    def __init__(self, scope, tls_enabled, e2e_enabled, *, resources=False, profile=False, observer="standard",
+                 enroll=True):
         root = Path(scope.enter_context(TemporaryDirectory()))
         broker = Broker(root / "broker")
         self.broker = broker
@@ -470,6 +480,8 @@ class Fixture:
                        "resources": resources, "profile": profile, "observer": observer}
         self.workers = {}
         scope.callback(self.close)
+        if not enroll:
+            return
         for role in ("utility", "device"):
             self.boot(role)
             if self.call(role, "connect"):

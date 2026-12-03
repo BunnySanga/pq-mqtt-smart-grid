@@ -3,7 +3,7 @@ from collections import Counter
 import json
 from types import SimpleNamespace
 
-from tools.recovery_bench.evidence import collect, schedule, summarize
+from tools.recovery_bench.evidence import collect, matched_effects, schedule, summarize
 
 
 def test_schedule_balances_every_case_per_block_and_records_warmups():
@@ -45,3 +45,18 @@ def test_evidence_keeps_failed_attempts_without_exception_text(tmp_path):
     assert "sensitive detail" not in raw
     assert json.loads((tmp_path / "events.jsonl").read_text())["attempt_id"] == 1
     assert not json.loads((tmp_path / "validation.json").read_text())["all_timed_attempts_succeeded"]
+
+
+def test_matched_effects_do_not_pair_successes_across_different_blocks():
+    rows = [
+        {"case": f"{mode}/both", "block": block, "warmup": False, "outcome": outcome,
+         "metrics": {"durable_recovery_ns": value}}
+        for block, mode, outcome, value in (
+            (0, "A", "success", 100), (0, "B", "success", 90), (0, "C", "success", 80),
+            (0, "D", "success", 67), (1, "A", "success", 120), (1, "D", "fallback", 60),
+        )
+    ]
+    paired = matched_effects(rows, 301)["both"]["durable_recovery_ns"]
+    assert paired["D-A"]["matched_blocks"] == 1
+    assert paired["D-A"]["mean_absolute_change"] == -33
+    assert paired["interaction"]["mean_absolute_change"] == -3
