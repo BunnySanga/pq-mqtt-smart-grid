@@ -88,6 +88,11 @@ class Fixture:
         after_exchange = flash_counts(self.flash)
         metrics = {
             "exchange_wall_ns": end - start,
+            "e2e_total_bytes": sum(map(len, messages)),
+            "e2e_messages": len(messages),
+            "e2e_confirmation_round_trips": 2,
+            "device_cpu_ns_including_boot": cpu_ns["device"],
+            "utility_cpu_ns": cpu_ns["utility"],
             "device_boot_ns": events[0]["end_ns"] - events[0]["start_ns"],
             "boot_through_exchange_ns": end - events[0]["start_ns"],
             "device_cpu_including_boot_ns": cpu_ns["device"],
