@@ -3,6 +3,9 @@
 [Execution plan and checklist](../../Objective3-Layered-Evaluation-Execution-Plan.md#software-evaluation-completion-checklist) ·
 [Pilot PDF](Objective3-Pilot-Evaluation.pdf) · [Docker environment and reproduction](F01-environment.md)
 
+Later component measurements and the frozen campaign settings are in the
+[expanded software evaluation](../software-8deb9a9/README.md).
+
 | Evidence | Result |
 |---|---|
 | [Docker regression log](docker-test-results.txt) | 741 passed, zero skipped at `99435af714dc1b62bbea04cd582ebb86c6572c97`. This includes the 13 supplied F01 regressions, the two real-Mosquitto policy rollouts, and three benchmark accounting tests. |

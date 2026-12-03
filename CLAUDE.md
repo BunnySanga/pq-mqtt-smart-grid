@@ -59,6 +59,10 @@ queued-alert, warm-reuse, credential-loss, storage and diagnostic resource runs.
 measured fewer encrypted bytes with similar median durable recovery. Expanded resource, fault, fleet and
 final-duration software measurements remain open. Hardware implementation is outside the current evaluation.
 
+The [socket cleanup follow-up](codex_research/objective3-layered/socket-cleanup.md) records the fleet
+enrollment failure found during expanded evaluation, the correction in the shared MQTT client, and the
+campaign restarted on the corrected production code.
+
 ## Initial implementation validation (before the follow-up review)
 
 | Check | Result and scope |

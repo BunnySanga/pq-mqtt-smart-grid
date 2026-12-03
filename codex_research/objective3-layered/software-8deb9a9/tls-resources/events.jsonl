@@ -1,0 +1,960 @@
+{"attempt_id": 0, "role": "device", "event": "tcp_start", "time_ns": 201928884133}
+{"attempt_id": 0, "role": "device", "event": "tcp_connected", "time_ns": 201936123092}
+{"attempt_id": 0, "role": "device", "event": "tls_start", "time_ns": 201936372508}
+{"attempt_id": 0, "role": "device", "event": "tls_client_complete", "time_ns": 201937775258, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 0, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 201938480175}
+{"attempt_id": 0, "role": "device", "event": "cache_save_returned", "time_ns": 201939775633}
+{"attempt_id": 0, "role": "device", "event": "mqtt_connack", "time_ns": 201940353300}
+{"attempt_id": 0, "role": "device", "event": "required_subscriptions_ready", "time_ns": 201941534425, "retained": false}
+{"attempt_id": 1, "role": "device", "event": "tcp_start", "time_ns": 203088862426}
+{"attempt_id": 1, "role": "device", "event": "tcp_connected", "time_ns": 203095469717}
+{"attempt_id": 1, "role": "device", "event": "tls_start", "time_ns": 203095752467}
+{"attempt_id": 1, "role": "device", "event": "tls_client_complete", "time_ns": 203096417676, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 1, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 203096869509}
+{"attempt_id": 1, "role": "device", "event": "cache_save_returned", "time_ns": 203098091092}
+{"attempt_id": 1, "role": "device", "event": "mqtt_connack", "time_ns": 203098606384}
+{"attempt_id": 1, "role": "device", "event": "required_subscriptions_ready", "time_ns": 203098609134, "retained": true}
+{"attempt_id": 2, "role": "utility", "event": "tcp_start", "time_ns": 204008389384}
+{"attempt_id": 2, "role": "utility", "event": "tcp_connected", "time_ns": 204015170551}
+{"attempt_id": 2, "role": "utility", "event": "tls_start", "time_ns": 204015411801}
+{"attempt_id": 2, "role": "utility", "event": "tls_client_complete", "time_ns": 204016680718, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 2, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 204017568676}
+{"attempt_id": 2, "role": "utility", "event": "cache_save_returned", "time_ns": 204019267134}
+{"attempt_id": 2, "role": "utility", "event": "mqtt_connack", "time_ns": 204019891426}
+{"attempt_id": 2, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 204021459426, "retained": false}
+{"attempt_id": 3, "role": "utility", "event": "tcp_start", "time_ns": 205239187093}
+{"attempt_id": 3, "role": "utility", "event": "tcp_connected", "time_ns": 205245889468}
+{"attempt_id": 3, "role": "utility", "event": "tls_start", "time_ns": 205247427760}
+{"attempt_id": 3, "role": "utility", "event": "tls_client_complete", "time_ns": 205248065093, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 3, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 205248455218}
+{"attempt_id": 3, "role": "utility", "event": "cache_save_returned", "time_ns": 205249947802}
+{"attempt_id": 3, "role": "utility", "event": "mqtt_connack", "time_ns": 205250526968}
+{"attempt_id": 3, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 205251982468, "retained": false}
+{"attempt_id": 4, "role": "device", "event": "tcp_start", "time_ns": 206426425177}
+{"attempt_id": 4, "role": "device", "event": "tcp_connected", "time_ns": 206432814469}
+{"attempt_id": 4, "role": "device", "event": "tls_start", "time_ns": 206433142719}
+{"attempt_id": 4, "role": "device", "event": "tls_client_complete", "time_ns": 206433796011, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 4, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 206434278927}
+{"attempt_id": 4, "role": "device", "event": "cache_save_returned", "time_ns": 206435504302}
+{"attempt_id": 4, "role": "device", "event": "mqtt_connack", "time_ns": 206435999386}
+{"attempt_id": 4, "role": "device", "event": "required_subscriptions_ready", "time_ns": 206436007594, "retained": true}
+{"attempt_id": 5, "role": "device", "event": "tcp_start", "time_ns": 207311556719}
+{"attempt_id": 5, "role": "device", "event": "tcp_connected", "time_ns": 207318059886}
+{"attempt_id": 5, "role": "device", "event": "tls_start", "time_ns": 207318207719}
+{"attempt_id": 5, "role": "device", "event": "tls_client_complete", "time_ns": 207319293094, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 5, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 207319753761}
+{"attempt_id": 5, "role": "device", "event": "cache_save_returned", "time_ns": 207320911594}
+{"attempt_id": 5, "role": "device", "event": "mqtt_connack", "time_ns": 207321423094}
+{"attempt_id": 5, "role": "device", "event": "required_subscriptions_ready", "time_ns": 207322124011, "retained": false}
+{"attempt_id": 6, "role": "utility", "event": "tcp_start", "time_ns": 208465969137}
+{"attempt_id": 6, "role": "utility", "event": "tcp_connected", "time_ns": 208472339928}
+{"attempt_id": 6, "role": "utility", "event": "tls_start", "time_ns": 208472543470}
+{"attempt_id": 6, "role": "utility", "event": "tls_client_complete", "time_ns": 208473640845, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 6, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 208474076678}
+{"attempt_id": 6, "role": "utility", "event": "cache_save_returned", "time_ns": 208475257553}
+{"attempt_id": 6, "role": "utility", "event": "mqtt_connack", "time_ns": 208475812595}
+{"attempt_id": 6, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 208477223220, "retained": false}
+{"attempt_id": 7, "role": "utility", "event": "tcp_start", "time_ns": 209673035720}
+{"attempt_id": 7, "role": "utility", "event": "tcp_connected", "time_ns": 209679538096}
+{"attempt_id": 7, "role": "utility", "event": "tls_start", "time_ns": 209681464679}
+{"attempt_id": 7, "role": "utility", "event": "tls_client_complete", "time_ns": 209682074637, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 7, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 209682473637}
+{"attempt_id": 7, "role": "utility", "event": "cache_save_returned", "time_ns": 209683839012}
+{"attempt_id": 7, "role": "utility", "event": "mqtt_connack", "time_ns": 209684406512}
+{"attempt_id": 7, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 209685823429, "retained": false}
+{"attempt_id": 8, "role": "device", "event": "tcp_start", "time_ns": 210719813887}
+{"attempt_id": 8, "role": "device", "event": "tcp_connected", "time_ns": 210726541137}
+{"attempt_id": 8, "role": "device", "event": "tls_start", "time_ns": 210726776470}
+{"attempt_id": 8, "role": "device", "event": "tls_client_complete", "time_ns": 210727992720, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 8, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 210728581470}
+{"attempt_id": 8, "role": "device", "event": "cache_save_returned", "time_ns": 210729747220}
+{"attempt_id": 8, "role": "device", "event": "mqtt_connack", "time_ns": 210730295054}
+{"attempt_id": 8, "role": "device", "event": "required_subscriptions_ready", "time_ns": 210730987304, "retained": false}
+{"attempt_id": 9, "role": "utility", "event": "tcp_start", "time_ns": 212051327346}
+{"attempt_id": 9, "role": "utility", "event": "tcp_connected", "time_ns": 212057983804}
+{"attempt_id": 9, "role": "utility", "event": "tls_start", "time_ns": 212059899929}
+{"attempt_id": 9, "role": "utility", "event": "tls_client_complete", "time_ns": 212060537679, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 9, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 212060945346}
+{"attempt_id": 9, "role": "utility", "event": "cache_save_returned", "time_ns": 212063592929}
+{"attempt_id": 9, "role": "utility", "event": "mqtt_connack", "time_ns": 212064221388}
+{"attempt_id": 9, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 212065837971, "retained": false}
+{"attempt_id": 10, "role": "device", "event": "tcp_start", "time_ns": 213328882472}
+{"attempt_id": 10, "role": "device", "event": "tcp_connected", "time_ns": 213335258638}
+{"attempt_id": 10, "role": "device", "event": "tls_start", "time_ns": 213335558888}
+{"attempt_id": 10, "role": "device", "event": "tls_client_complete", "time_ns": 213336217597, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 10, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 213336657305}
+{"attempt_id": 10, "role": "device", "event": "cache_save_returned", "time_ns": 213337945513}
+{"attempt_id": 10, "role": "device", "event": "mqtt_connack", "time_ns": 213338490930}
+{"attempt_id": 10, "role": "device", "event": "required_subscriptions_ready", "time_ns": 213338493722, "retained": true}
+{"attempt_id": 11, "role": "utility", "event": "tcp_start", "time_ns": 214218182555}
+{"attempt_id": 11, "role": "utility", "event": "tcp_connected", "time_ns": 214224592389}
+{"attempt_id": 11, "role": "utility", "event": "tls_start", "time_ns": 214224794680}
+{"attempt_id": 11, "role": "utility", "event": "tls_client_complete", "time_ns": 214225869639, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 11, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 214226290764}
+{"attempt_id": 11, "role": "utility", "event": "cache_save_returned", "time_ns": 214227859514}
+{"attempt_id": 11, "role": "utility", "event": "mqtt_connack", "time_ns": 214228439222}
+{"attempt_id": 11, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 214229873764, "retained": false}
+{"attempt_id": 12, "role": "device", "event": "tcp_start", "time_ns": 215425590973}
+{"attempt_id": 12, "role": "device", "event": "tcp_connected", "time_ns": 215432812848}
+{"attempt_id": 12, "role": "device", "event": "tls_start", "time_ns": 215433193973}
+{"attempt_id": 12, "role": "device", "event": "tls_client_complete", "time_ns": 215433885181, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 12, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 215434366014}
+{"attempt_id": 12, "role": "device", "event": "cache_save_returned", "time_ns": 215435656014}
+{"attempt_id": 12, "role": "device", "event": "mqtt_connack", "time_ns": 215436223764}
+{"attempt_id": 12, "role": "device", "event": "required_subscriptions_ready", "time_ns": 215436226681, "retained": true}
+{"attempt_id": 13, "role": "utility", "event": "tcp_start", "time_ns": 216316340306}
+{"attempt_id": 13, "role": "utility", "event": "tcp_connected", "time_ns": 216322698848}
+{"attempt_id": 13, "role": "utility", "event": "tls_start", "time_ns": 216322894223}
+{"attempt_id": 13, "role": "utility", "event": "tls_client_complete", "time_ns": 216323991056, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 13, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 216324413848}
+{"attempt_id": 13, "role": "utility", "event": "cache_save_returned", "time_ns": 216325720848}
+{"attempt_id": 13, "role": "utility", "event": "mqtt_connack", "time_ns": 216326290931}
+{"attempt_id": 13, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 216327774640, "retained": false}
+{"attempt_id": 14, "role": "device", "event": "tcp_start", "time_ns": 217399855849}
+{"attempt_id": 14, "role": "device", "event": "tcp_connected", "time_ns": 217406584932}
+{"attempt_id": 14, "role": "device", "event": "tls_start", "time_ns": 217406747432}
+{"attempt_id": 14, "role": "device", "event": "tls_client_complete", "time_ns": 217407970640, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 14, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 217408450765}
+{"attempt_id": 14, "role": "device", "event": "cache_save_returned", "time_ns": 217409678432}
+{"attempt_id": 14, "role": "device", "event": "mqtt_connack", "time_ns": 217410322307}
+{"attempt_id": 14, "role": "device", "event": "required_subscriptions_ready", "time_ns": 217411275682, "retained": false}
+{"attempt_id": 15, "role": "utility", "event": "tcp_start", "time_ns": 218690921141}
+{"attempt_id": 15, "role": "utility", "event": "tcp_connected", "time_ns": 218698360849}
+{"attempt_id": 15, "role": "utility", "event": "tls_start", "time_ns": 218700706099}
+{"attempt_id": 15, "role": "utility", "event": "tls_client_complete", "time_ns": 218701999932, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 15, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 218702787057}
+{"attempt_id": 15, "role": "utility", "event": "cache_save_returned", "time_ns": 218705473349}
+{"attempt_id": 15, "role": "utility", "event": "mqtt_connack", "time_ns": 218706927557}
+{"attempt_id": 15, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 218708812932, "retained": false}
+{"attempt_id": 16, "role": "utility", "event": "tcp_start", "time_ns": 219825184141}
+{"attempt_id": 16, "role": "utility", "event": "tcp_connected", "time_ns": 219832648016}
+{"attempt_id": 16, "role": "utility", "event": "tls_start", "time_ns": 219832938600}
+{"attempt_id": 16, "role": "utility", "event": "tls_client_complete", "time_ns": 219834163266, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 16, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 219834719141}
+{"attempt_id": 16, "role": "utility", "event": "cache_save_returned", "time_ns": 219837555225}
+{"attempt_id": 16, "role": "utility", "event": "mqtt_connack", "time_ns": 219838295058}
+{"attempt_id": 16, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 219839979558, "retained": false}
+{"attempt_id": 17, "role": "utility", "event": "tcp_start", "time_ns": 221007037975}
+{"attempt_id": 17, "role": "utility", "event": "tcp_connected", "time_ns": 221013348642}
+{"attempt_id": 17, "role": "utility", "event": "tls_start", "time_ns": 221014839850}
+{"attempt_id": 17, "role": "utility", "event": "tls_client_complete", "time_ns": 221015515392, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 17, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 221015924975}
+{"attempt_id": 17, "role": "utility", "event": "cache_save_returned", "time_ns": 221018477725}
+{"attempt_id": 17, "role": "utility", "event": "mqtt_connack", "time_ns": 221019056809}
+{"attempt_id": 17, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 221020526267, "retained": false}
+{"attempt_id": 18, "role": "device", "event": "tcp_start", "time_ns": 222172463684}
+{"attempt_id": 18, "role": "device", "event": "tcp_connected", "time_ns": 222178760767}
+{"attempt_id": 18, "role": "device", "event": "tls_start", "time_ns": 222179044809}
+{"attempt_id": 18, "role": "device", "event": "tls_client_complete", "time_ns": 222179649017, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 18, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 222180094809}
+{"attempt_id": 18, "role": "device", "event": "cache_save_returned", "time_ns": 222181340017}
+{"attempt_id": 18, "role": "device", "event": "mqtt_connack", "time_ns": 222181856642}
+{"attempt_id": 18, "role": "device", "event": "required_subscriptions_ready", "time_ns": 222181859684, "retained": true}
+{"attempt_id": 19, "role": "device", "event": "tcp_start", "time_ns": 223172841101}
+{"attempt_id": 19, "role": "device", "event": "tcp_connected", "time_ns": 223179443060}
+{"attempt_id": 19, "role": "device", "event": "tls_start", "time_ns": 223179616893}
+{"attempt_id": 19, "role": "device", "event": "tls_client_complete", "time_ns": 223180716768, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 19, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 223181190268}
+{"attempt_id": 19, "role": "device", "event": "cache_save_returned", "time_ns": 223182360268}
+{"attempt_id": 19, "role": "device", "event": "mqtt_connack", "time_ns": 223182870018}
+{"attempt_id": 19, "role": "device", "event": "required_subscriptions_ready", "time_ns": 223183576268, "retained": false}
+{"attempt_id": 20, "role": "utility", "event": "tcp_start", "time_ns": 224312181477}
+{"attempt_id": 20, "role": "utility", "event": "tcp_connected", "time_ns": 224318714269}
+{"attempt_id": 20, "role": "utility", "event": "tls_start", "time_ns": 224318927477}
+{"attempt_id": 20, "role": "utility", "event": "tls_client_complete", "time_ns": 224320276894, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 20, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 224320712685}
+{"attempt_id": 20, "role": "utility", "event": "cache_save_returned", "time_ns": 224322242602}
+{"attempt_id": 20, "role": "utility", "event": "mqtt_connack", "time_ns": 224322810852}
+{"attempt_id": 20, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 224324315019, "retained": false}
+{"attempt_id": 21, "role": "utility", "event": "tcp_start", "time_ns": 225581395186}
+{"attempt_id": 21, "role": "utility", "event": "tcp_connected", "time_ns": 225588044894}
+{"attempt_id": 21, "role": "utility", "event": "tls_start", "time_ns": 225589758436}
+{"attempt_id": 21, "role": "utility", "event": "tls_client_complete", "time_ns": 225590399311, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 21, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 225590801352}
+{"attempt_id": 21, "role": "utility", "event": "cache_save_returned", "time_ns": 225593248977}
+{"attempt_id": 21, "role": "utility", "event": "mqtt_connack", "time_ns": 225593815144}
+{"attempt_id": 21, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 225595497936, "retained": false}
+{"attempt_id": 22, "role": "device", "event": "tcp_start", "time_ns": 226620538395}
+{"attempt_id": 22, "role": "device", "event": "tcp_connected", "time_ns": 226626862353}
+{"attempt_id": 22, "role": "device", "event": "tls_start", "time_ns": 226627012936}
+{"attempt_id": 22, "role": "device", "event": "tls_client_complete", "time_ns": 226628138645, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 22, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 226628577978}
+{"attempt_id": 22, "role": "device", "event": "cache_save_returned", "time_ns": 226629723186}
+{"attempt_id": 22, "role": "device", "event": "mqtt_connack", "time_ns": 226630240520}
+{"attempt_id": 22, "role": "device", "event": "required_subscriptions_ready", "time_ns": 226630933645, "retained": false}
+{"attempt_id": 23, "role": "device", "event": "tcp_start", "time_ns": 227768526395}
+{"attempt_id": 23, "role": "device", "event": "tcp_connected", "time_ns": 227775116228}
+{"attempt_id": 23, "role": "device", "event": "tls_start", "time_ns": 227775499520}
+{"attempt_id": 23, "role": "device", "event": "tls_client_complete", "time_ns": 227776250520, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 23, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 227776734145}
+{"attempt_id": 23, "role": "device", "event": "cache_save_returned", "time_ns": 227777965270}
+{"attempt_id": 23, "role": "device", "event": "mqtt_connack", "time_ns": 227778469020}
+{"attempt_id": 23, "role": "device", "event": "required_subscriptions_ready", "time_ns": 227778471978, "retained": true}
+{"attempt_id": 24, "role": "device", "event": "tcp_start", "time_ns": 228698185021}
+{"attempt_id": 24, "role": "device", "event": "tcp_connected", "time_ns": 228705257854}
+{"attempt_id": 24, "role": "device", "event": "tls_start", "time_ns": 228705469271}
+{"attempt_id": 24, "role": "device", "event": "tls_client_complete", "time_ns": 228706696104, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 24, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 228707340979}
+{"attempt_id": 24, "role": "device", "event": "cache_save_returned", "time_ns": 228708732104}
+{"attempt_id": 24, "role": "device", "event": "mqtt_connack", "time_ns": 228709392562}
+{"attempt_id": 24, "role": "device", "event": "required_subscriptions_ready", "time_ns": 228710195646, "retained": false}
+{"attempt_id": 25, "role": "utility", "event": "tcp_start", "time_ns": 229777866771}
+{"attempt_id": 25, "role": "utility", "event": "tcp_connected", "time_ns": 229784947063}
+{"attempt_id": 25, "role": "utility", "event": "tls_start", "time_ns": 229787394938}
+{"attempt_id": 25, "role": "utility", "event": "tls_client_complete", "time_ns": 229788077063, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 25, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 229788535938}
+{"attempt_id": 25, "role": "utility", "event": "cache_save_returned", "time_ns": 229790007521}
+{"attempt_id": 25, "role": "utility", "event": "mqtt_connack", "time_ns": 229790612521}
+{"attempt_id": 25, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 229792085979, "retained": false}
+{"attempt_id": 26, "role": "utility", "event": "tcp_start", "time_ns": 230836582855}
+{"attempt_id": 26, "role": "utility", "event": "tcp_connected", "time_ns": 230843519980}
+{"attempt_id": 26, "role": "utility", "event": "tls_start", "time_ns": 230843720855}
+{"attempt_id": 26, "role": "utility", "event": "tls_client_complete", "time_ns": 230844844980, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 26, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 230845276063}
+{"attempt_id": 26, "role": "utility", "event": "cache_save_returned", "time_ns": 230846871647}
+{"attempt_id": 26, "role": "utility", "event": "mqtt_connack", "time_ns": 230847445063}
+{"attempt_id": 26, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 230848958355, "retained": false}
+{"attempt_id": 27, "role": "device", "event": "tcp_start", "time_ns": 232009191439}
+{"attempt_id": 27, "role": "device", "event": "tcp_connected", "time_ns": 232016515189}
+{"attempt_id": 27, "role": "device", "event": "tls_start", "time_ns": 232016957939}
+{"attempt_id": 27, "role": "device", "event": "tls_client_complete", "time_ns": 232017662522, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 27, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 232018164147}
+{"attempt_id": 27, "role": "device", "event": "cache_save_returned", "time_ns": 232019657564}
+{"attempt_id": 27, "role": "device", "event": "mqtt_connack", "time_ns": 232020519731}
+{"attempt_id": 27, "role": "device", "event": "required_subscriptions_ready", "time_ns": 232020523772, "retained": true}
+{"attempt_id": 28, "role": "utility", "event": "tcp_start", "time_ns": 233047003523}
+{"attempt_id": 28, "role": "utility", "event": "tcp_connected", "time_ns": 233053486856}
+{"attempt_id": 28, "role": "utility", "event": "tls_start", "time_ns": 233055259689}
+{"attempt_id": 28, "role": "utility", "event": "tls_client_complete", "time_ns": 233055912231, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 28, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 233056323773}
+{"attempt_id": 28, "role": "utility", "event": "cache_save_returned", "time_ns": 233059191898}
+{"attempt_id": 28, "role": "utility", "event": "mqtt_connack", "time_ns": 233059827273}
+{"attempt_id": 28, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 233061415273, "retained": false}
+{"attempt_id": 29, "role": "utility", "event": "tcp_start", "time_ns": 234107110648}
+{"attempt_id": 29, "role": "utility", "event": "tcp_connected", "time_ns": 234113761023}
+{"attempt_id": 29, "role": "utility", "event": "tls_start", "time_ns": 234113967023}
+{"attempt_id": 29, "role": "utility", "event": "tls_client_complete", "time_ns": 234115097273, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 29, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 234115555690}
+{"attempt_id": 29, "role": "utility", "event": "cache_save_returned", "time_ns": 234116951148}
+{"attempt_id": 29, "role": "utility", "event": "mqtt_connack", "time_ns": 234117541773}
+{"attempt_id": 29, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 234118977232, "retained": false}
+{"attempt_id": 30, "role": "device", "event": "tcp_start", "time_ns": 235340112190}
+{"attempt_id": 30, "role": "device", "event": "tcp_connected", "time_ns": 235347761732}
+{"attempt_id": 30, "role": "device", "event": "tls_start", "time_ns": 235348205732}
+{"attempt_id": 30, "role": "device", "event": "tls_client_complete", "time_ns": 235348942774, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 30, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 235349499024}
+{"attempt_id": 30, "role": "device", "event": "cache_save_returned", "time_ns": 235350833399}
+{"attempt_id": 30, "role": "device", "event": "mqtt_connack", "time_ns": 235351421107}
+{"attempt_id": 30, "role": "device", "event": "required_subscriptions_ready", "time_ns": 235351424399, "retained": true}
+{"attempt_id": 31, "role": "device", "event": "tcp_start", "time_ns": 236241458566}
+{"attempt_id": 31, "role": "device", "event": "tcp_connected", "time_ns": 236251011733}
+{"attempt_id": 31, "role": "device", "event": "tls_start", "time_ns": 236251223483}
+{"attempt_id": 31, "role": "device", "event": "tls_client_complete", "time_ns": 236252480733, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 31, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 236253013191}
+{"attempt_id": 31, "role": "device", "event": "cache_save_returned", "time_ns": 236254561191}
+{"attempt_id": 31, "role": "device", "event": "mqtt_connack", "time_ns": 236255326774}
+{"attempt_id": 31, "role": "device", "event": "required_subscriptions_ready", "time_ns": 236256471233, "retained": false}
+{"attempt_id": 32, "role": "device", "event": "tcp_start", "time_ns": 237521081275}
+{"attempt_id": 32, "role": "device", "event": "tcp_connected", "time_ns": 237527540066}
+{"attempt_id": 32, "role": "device", "event": "tls_start", "time_ns": 237527836483}
+{"attempt_id": 32, "role": "device", "event": "tls_client_complete", "time_ns": 237528579108, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 32, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 237529042525}
+{"attempt_id": 32, "role": "device", "event": "cache_save_returned", "time_ns": 237530304983}
+{"attempt_id": 32, "role": "device", "event": "mqtt_connack", "time_ns": 237530830358}
+{"attempt_id": 32, "role": "device", "event": "required_subscriptions_ready", "time_ns": 237530833191, "retained": true}
+{"attempt_id": 33, "role": "utility", "event": "tcp_start", "time_ns": 238756010859}
+{"attempt_id": 33, "role": "utility", "event": "tcp_connected", "time_ns": 238762697900}
+{"attempt_id": 33, "role": "utility", "event": "tls_start", "time_ns": 238765206609}
+{"attempt_id": 33, "role": "utility", "event": "tls_client_complete", "time_ns": 238765923984, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 33, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 238766374609}
+{"attempt_id": 33, "role": "utility", "event": "cache_save_returned", "time_ns": 238767872859}
+{"attempt_id": 33, "role": "utility", "event": "mqtt_connack", "time_ns": 238768486692}
+{"attempt_id": 33, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 238770027650, "retained": false}
+{"attempt_id": 34, "role": "utility", "event": "tcp_start", "time_ns": 239814081151}
+{"attempt_id": 34, "role": "utility", "event": "tcp_connected", "time_ns": 239821206401}
+{"attempt_id": 34, "role": "utility", "event": "tls_start", "time_ns": 239821507151}
+{"attempt_id": 34, "role": "utility", "event": "tls_client_complete", "time_ns": 239822699276, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 34, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 239823217401}
+{"attempt_id": 34, "role": "utility", "event": "cache_save_returned", "time_ns": 239825118984}
+{"attempt_id": 34, "role": "utility", "event": "mqtt_connack", "time_ns": 239825719151}
+{"attempt_id": 34, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 239827233568, "retained": false}
+{"attempt_id": 35, "role": "device", "event": "tcp_start", "time_ns": 240835042609}
+{"attempt_id": 35, "role": "device", "event": "tcp_connected", "time_ns": 240841900234}
+{"attempt_id": 35, "role": "device", "event": "tls_start", "time_ns": 240842078026}
+{"attempt_id": 35, "role": "device", "event": "tls_client_complete", "time_ns": 240843209776, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 35, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 240843707568}
+{"attempt_id": 35, "role": "device", "event": "cache_save_returned", "time_ns": 240844977651}
+{"attempt_id": 35, "role": "device", "event": "mqtt_connack", "time_ns": 240845527776}
+{"attempt_id": 35, "role": "device", "event": "required_subscriptions_ready", "time_ns": 240846313609, "retained": false}
+{"attempt_id": 36, "role": "utility", "event": "tcp_start", "time_ns": 241868956652}
+{"attempt_id": 36, "role": "utility", "event": "tcp_connected", "time_ns": 241875240193}
+{"attempt_id": 36, "role": "utility", "event": "tls_start", "time_ns": 241876888027}
+{"attempt_id": 36, "role": "utility", "event": "tls_client_complete", "time_ns": 241877517568, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 36, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 241877908360}
+{"attempt_id": 36, "role": "utility", "event": "cache_save_returned", "time_ns": 241880240068}
+{"attempt_id": 36, "role": "utility", "event": "mqtt_connack", "time_ns": 241880787277}
+{"attempt_id": 36, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 241882154277, "retained": false}
+{"attempt_id": 37, "role": "device", "event": "tcp_start", "time_ns": 242895548777}
+{"attempt_id": 37, "role": "device", "event": "tcp_connected", "time_ns": 242903571319}
+{"attempt_id": 37, "role": "device", "event": "tls_start", "time_ns": 242903816319}
+{"attempt_id": 37, "role": "device", "event": "tls_client_complete", "time_ns": 242905316860, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 37, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 242906587319}
+{"attempt_id": 37, "role": "device", "event": "cache_save_returned", "time_ns": 242907952444}
+{"attempt_id": 37, "role": "device", "event": "mqtt_connack", "time_ns": 242908604402}
+{"attempt_id": 37, "role": "device", "event": "required_subscriptions_ready", "time_ns": 242909382944, "retained": false}
+{"attempt_id": 38, "role": "device", "event": "tcp_start", "time_ns": 244100608403}
+{"attempt_id": 38, "role": "device", "event": "tcp_connected", "time_ns": 244108204944}
+{"attempt_id": 38, "role": "device", "event": "tls_start", "time_ns": 244108572278}
+{"attempt_id": 38, "role": "device", "event": "tls_client_complete", "time_ns": 244109245819, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 38, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 244109708194}
+{"attempt_id": 38, "role": "device", "event": "cache_save_returned", "time_ns": 244111075194}
+{"attempt_id": 38, "role": "device", "event": "mqtt_connack", "time_ns": 244111717528}
+{"attempt_id": 38, "role": "device", "event": "required_subscriptions_ready", "time_ns": 244111721236, "retained": true}
+{"attempt_id": 39, "role": "utility", "event": "tcp_start", "time_ns": 245237088362}
+{"attempt_id": 39, "role": "utility", "event": "tcp_connected", "time_ns": 245244079487}
+{"attempt_id": 39, "role": "utility", "event": "tls_start", "time_ns": 245244410737}
+{"attempt_id": 39, "role": "utility", "event": "tls_client_complete", "time_ns": 245245664570, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 39, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 245246172070}
+{"attempt_id": 39, "role": "utility", "event": "cache_save_returned", "time_ns": 245247868903}
+{"attempt_id": 39, "role": "utility", "event": "mqtt_connack", "time_ns": 245248479278}
+{"attempt_id": 39, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 245250214945, "retained": false}
+{"attempt_id": 40, "role": "device", "event": "tcp_start", "time_ns": 246237521195}
+{"attempt_id": 40, "role": "device", "event": "tcp_connected", "time_ns": 246243903904}
+{"attempt_id": 40, "role": "device", "event": "tls_start", "time_ns": 246244049487}
+{"attempt_id": 40, "role": "device", "event": "tls_client_complete", "time_ns": 246245148654, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 40, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 246245637154}
+{"attempt_id": 40, "role": "device", "event": "cache_save_returned", "time_ns": 246246828029}
+{"attempt_id": 40, "role": "device", "event": "mqtt_connack", "time_ns": 246247376695}
+{"attempt_id": 40, "role": "device", "event": "required_subscriptions_ready", "time_ns": 246248074195, "retained": false}
+{"attempt_id": 41, "role": "utility", "event": "tcp_start", "time_ns": 247426651238}
+{"attempt_id": 41, "role": "utility", "event": "tcp_connected", "time_ns": 247433412988}
+{"attempt_id": 41, "role": "utility", "event": "tls_start", "time_ns": 247433681821}
+{"attempt_id": 41, "role": "utility", "event": "tls_client_complete", "time_ns": 247434838613, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 41, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 247435291904}
+{"attempt_id": 41, "role": "utility", "event": "cache_save_returned", "time_ns": 247437201613}
+{"attempt_id": 41, "role": "utility", "event": "mqtt_connack", "time_ns": 247437881154}
+{"attempt_id": 41, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 247439527321, "retained": false}
+{"attempt_id": 42, "role": "utility", "event": "tcp_start", "time_ns": 248606363613}
+{"attempt_id": 42, "role": "utility", "event": "tcp_connected", "time_ns": 248613022405}
+{"attempt_id": 42, "role": "utility", "event": "tls_start", "time_ns": 248616158238}
+{"attempt_id": 42, "role": "utility", "event": "tls_client_complete", "time_ns": 248616866988, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 42, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 248617339696}
+{"attempt_id": 42, "role": "utility", "event": "cache_save_returned", "time_ns": 248618830071}
+{"attempt_id": 42, "role": "utility", "event": "mqtt_connack", "time_ns": 248619437571}
+{"attempt_id": 42, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 248621075488, "retained": false}
+{"attempt_id": 43, "role": "device", "event": "tcp_start", "time_ns": 249758576530}
+{"attempt_id": 43, "role": "device", "event": "tcp_connected", "time_ns": 249764935614}
+{"attempt_id": 43, "role": "device", "event": "tls_start", "time_ns": 249765212280}
+{"attempt_id": 43, "role": "device", "event": "tls_client_complete", "time_ns": 249765812697, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 43, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 249766257739}
+{"attempt_id": 43, "role": "device", "event": "cache_save_returned", "time_ns": 249767516155}
+{"attempt_id": 43, "role": "device", "event": "mqtt_connack", "time_ns": 249768052072}
+{"attempt_id": 43, "role": "device", "event": "required_subscriptions_ready", "time_ns": 249768054989, "retained": true}
+{"attempt_id": 44, "role": "device", "event": "tcp_start", "time_ns": 250918399114}
+{"attempt_id": 44, "role": "device", "event": "tcp_connected", "time_ns": 250925347989}
+{"attempt_id": 44, "role": "device", "event": "tls_start", "time_ns": 250925659531}
+{"attempt_id": 44, "role": "device", "event": "tls_client_complete", "time_ns": 250926396948, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 44, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 250926866448}
+{"attempt_id": 44, "role": "device", "event": "cache_save_returned", "time_ns": 250928146614}
+{"attempt_id": 44, "role": "device", "event": "mqtt_connack", "time_ns": 250928671281}
+{"attempt_id": 44, "role": "device", "event": "required_subscriptions_ready", "time_ns": 250928674323, "retained": true}
+{"attempt_id": 45, "role": "utility", "event": "tcp_start", "time_ns": 251965676531}
+{"attempt_id": 45, "role": "utility", "event": "tcp_connected", "time_ns": 251972052406}
+{"attempt_id": 45, "role": "utility", "event": "tls_start", "time_ns": 251972249323}
+{"attempt_id": 45, "role": "utility", "event": "tls_client_complete", "time_ns": 251973314823, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 45, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 251973725990}
+{"attempt_id": 45, "role": "utility", "event": "cache_save_returned", "time_ns": 251977432990}
+{"attempt_id": 45, "role": "utility", "event": "mqtt_connack", "time_ns": 251978008281}
+{"attempt_id": 45, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 251979463698, "retained": false}
+{"attempt_id": 46, "role": "device", "event": "tcp_start", "time_ns": 252959167199}
+{"attempt_id": 46, "role": "device", "event": "tcp_connected", "time_ns": 252965732907}
+{"attempt_id": 46, "role": "device", "event": "tls_start", "time_ns": 252965879032}
+{"attempt_id": 46, "role": "device", "event": "tls_client_complete", "time_ns": 252966940199, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 46, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 252967380782}
+{"attempt_id": 46, "role": "device", "event": "cache_save_returned", "time_ns": 252968622074}
+{"attempt_id": 46, "role": "device", "event": "mqtt_connack", "time_ns": 252969191699}
+{"attempt_id": 46, "role": "device", "event": "required_subscriptions_ready", "time_ns": 252969886407, "retained": false}
+{"attempt_id": 47, "role": "utility", "event": "tcp_start", "time_ns": 254273042741}
+{"attempt_id": 47, "role": "utility", "event": "tcp_connected", "time_ns": 254279741824}
+{"attempt_id": 47, "role": "utility", "event": "tls_start", "time_ns": 254281689657}
+{"attempt_id": 47, "role": "utility", "event": "tls_client_complete", "time_ns": 254282416949, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 47, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 254282886991}
+{"attempt_id": 47, "role": "utility", "event": "cache_save_returned", "time_ns": 254284710074}
+{"attempt_id": 47, "role": "utility", "event": "mqtt_connack", "time_ns": 254285329449}
+{"attempt_id": 47, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 254286886741, "retained": false}
+{"attempt_id": 48, "role": "device", "event": "tcp_start", "time_ns": 255339025950}
+{"attempt_id": 48, "role": "device", "event": "tcp_connected", "time_ns": 255345678075}
+{"attempt_id": 48, "role": "device", "event": "tls_start", "time_ns": 255345841991}
+{"attempt_id": 48, "role": "device", "event": "tls_client_complete", "time_ns": 255346966741, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 48, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 255347456075}
+{"attempt_id": 48, "role": "device", "event": "cache_save_returned", "time_ns": 255348683408}
+{"attempt_id": 48, "role": "device", "event": "mqtt_connack", "time_ns": 255349249700}
+{"attempt_id": 48, "role": "device", "event": "required_subscriptions_ready", "time_ns": 255350099200, "retained": false}
+{"attempt_id": 49, "role": "utility", "event": "tcp_start", "time_ns": 256376341533}
+{"attempt_id": 49, "role": "utility", "event": "tcp_connected", "time_ns": 256383274158}
+{"attempt_id": 49, "role": "utility", "event": "tls_start", "time_ns": 256383515075}
+{"attempt_id": 49, "role": "utility", "event": "tls_client_complete", "time_ns": 256384628325, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 49, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 256385071325}
+{"attempt_id": 49, "role": "utility", "event": "cache_save_returned", "time_ns": 256386448242}
+{"attempt_id": 49, "role": "utility", "event": "mqtt_connack", "time_ns": 256387077825}
+{"attempt_id": 49, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 256388729408, "retained": false}
+{"attempt_id": 50, "role": "utility", "event": "tcp_start", "time_ns": 257575383784}
+{"attempt_id": 50, "role": "utility", "event": "tcp_connected", "time_ns": 257581721826}
+{"attempt_id": 50, "role": "utility", "event": "tls_start", "time_ns": 257583224617}
+{"attempt_id": 50, "role": "utility", "event": "tls_client_complete", "time_ns": 257583821201, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 50, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 257584200492}
+{"attempt_id": 50, "role": "utility", "event": "cache_save_returned", "time_ns": 257585518659}
+{"attempt_id": 50, "role": "utility", "event": "mqtt_connack", "time_ns": 257586090409}
+{"attempt_id": 50, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 257587551909, "retained": false}
+{"attempt_id": 51, "role": "device", "event": "tcp_start", "time_ns": 258828949618}
+{"attempt_id": 51, "role": "device", "event": "tcp_connected", "time_ns": 258836087160}
+{"attempt_id": 51, "role": "device", "event": "tls_start", "time_ns": 258836499660}
+{"attempt_id": 51, "role": "device", "event": "tls_client_complete", "time_ns": 258837214493, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 51, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 258837786160}
+{"attempt_id": 51, "role": "device", "event": "cache_save_returned", "time_ns": 258839129951}
+{"attempt_id": 51, "role": "device", "event": "mqtt_connack", "time_ns": 258839715868}
+{"attempt_id": 51, "role": "device", "event": "required_subscriptions_ready", "time_ns": 258839719368, "retained": true}
+{"attempt_id": 52, "role": "device", "event": "tcp_start", "time_ns": 259867931118}
+{"attempt_id": 52, "role": "device", "event": "tcp_connected", "time_ns": 259874454993}
+{"attempt_id": 52, "role": "device", "event": "tls_start", "time_ns": 259874808410}
+{"attempt_id": 52, "role": "device", "event": "tls_client_complete", "time_ns": 259875485285, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 52, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 259875968660}
+{"attempt_id": 52, "role": "device", "event": "cache_save_returned", "time_ns": 259877298327}
+{"attempt_id": 52, "role": "device", "event": "mqtt_connack", "time_ns": 259877869660}
+{"attempt_id": 52, "role": "device", "event": "required_subscriptions_ready", "time_ns": 259877872993, "retained": true}
+{"attempt_id": 53, "role": "device", "event": "tcp_start", "time_ns": 260813794869}
+{"attempt_id": 53, "role": "device", "event": "tcp_connected", "time_ns": 260820354161}
+{"attempt_id": 53, "role": "device", "event": "tls_start", "time_ns": 260820537411}
+{"attempt_id": 53, "role": "device", "event": "tls_client_complete", "time_ns": 260821911952, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 53, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 260822430369}
+{"attempt_id": 53, "role": "device", "event": "cache_save_returned", "time_ns": 260823675452}
+{"attempt_id": 53, "role": "device", "event": "mqtt_connack", "time_ns": 260824279744}
+{"attempt_id": 53, "role": "device", "event": "required_subscriptions_ready", "time_ns": 260825020619, "retained": false}
+{"attempt_id": 54, "role": "utility", "event": "tcp_start", "time_ns": 261715758661}
+{"attempt_id": 54, "role": "utility", "event": "tcp_connected", "time_ns": 261722251953}
+{"attempt_id": 54, "role": "utility", "event": "tls_start", "time_ns": 261722489203}
+{"attempt_id": 54, "role": "utility", "event": "tls_client_complete", "time_ns": 261723640578, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 54, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 261724090661}
+{"attempt_id": 54, "role": "utility", "event": "cache_save_returned", "time_ns": 261725692119}
+{"attempt_id": 54, "role": "utility", "event": "mqtt_connack", "time_ns": 261726305786}
+{"attempt_id": 54, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 261727901578, "retained": false}
+{"attempt_id": 55, "role": "utility", "event": "tcp_start", "time_ns": 262943607662}
+{"attempt_id": 55, "role": "utility", "event": "tcp_connected", "time_ns": 262950186328}
+{"attempt_id": 55, "role": "utility", "event": "tls_start", "time_ns": 262952180078}
+{"attempt_id": 55, "role": "utility", "event": "tls_client_complete", "time_ns": 262952886245, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 55, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 262953362037}
+{"attempt_id": 55, "role": "utility", "event": "cache_save_returned", "time_ns": 262954651245}
+{"attempt_id": 55, "role": "utility", "event": "mqtt_connack", "time_ns": 262955266037}
+{"attempt_id": 55, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 262956800037, "retained": false}
+{"attempt_id": 56, "role": "device", "event": "tcp_start", "time_ns": 263956969454}
+{"attempt_id": 56, "role": "device", "event": "tcp_connected", "time_ns": 263963712745}
+{"attempt_id": 56, "role": "device", "event": "tls_start", "time_ns": 263963961412}
+{"attempt_id": 56, "role": "device", "event": "tls_client_complete", "time_ns": 263965156412, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 56, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 263965673620}
+{"attempt_id": 56, "role": "device", "event": "cache_save_returned", "time_ns": 263966801287}
+{"attempt_id": 56, "role": "device", "event": "mqtt_connack", "time_ns": 263967344162}
+{"attempt_id": 56, "role": "device", "event": "required_subscriptions_ready", "time_ns": 263968068870, "retained": false}
+{"attempt_id": 57, "role": "utility", "event": "tcp_start", "time_ns": 265016254079}
+{"attempt_id": 57, "role": "utility", "event": "tcp_connected", "time_ns": 265022611663}
+{"attempt_id": 57, "role": "utility", "event": "tls_start", "time_ns": 265024255663}
+{"attempt_id": 57, "role": "utility", "event": "tls_client_complete", "time_ns": 265024919329, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 57, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 265025340038}
+{"attempt_id": 57, "role": "utility", "event": "cache_save_returned", "time_ns": 265026774829}
+{"attempt_id": 57, "role": "utility", "event": "mqtt_connack", "time_ns": 265027353871}
+{"attempt_id": 57, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 265028756038, "retained": false}
+{"attempt_id": 58, "role": "utility", "event": "tcp_start", "time_ns": 266090532538}
+{"attempt_id": 58, "role": "utility", "event": "tcp_connected", "time_ns": 266096999205}
+{"attempt_id": 58, "role": "utility", "event": "tls_start", "time_ns": 266097186996}
+{"attempt_id": 58, "role": "utility", "event": "tls_client_complete", "time_ns": 266098151080, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 58, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 266098540038}
+{"attempt_id": 58, "role": "utility", "event": "cache_save_returned", "time_ns": 266101126788}
+{"attempt_id": 58, "role": "utility", "event": "mqtt_connack", "time_ns": 266101693830}
+{"attempt_id": 58, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 266103134205, "retained": false}
+{"attempt_id": 59, "role": "device", "event": "tcp_start", "time_ns": 267238914955}
+{"attempt_id": 59, "role": "device", "event": "tcp_connected", "time_ns": 267245519247}
+{"attempt_id": 59, "role": "device", "event": "tls_start", "time_ns": 267245789372}
+{"attempt_id": 59, "role": "device", "event": "tls_client_complete", "time_ns": 267246416247, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 59, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 267246870914}
+{"attempt_id": 59, "role": "device", "event": "cache_save_returned", "time_ns": 267248146997}
+{"attempt_id": 59, "role": "device", "event": "mqtt_connack", "time_ns": 267248672164}
+{"attempt_id": 59, "role": "device", "event": "required_subscriptions_ready", "time_ns": 267248674997, "retained": true}
+{"attempt_id": 60, "role": "device", "event": "tcp_start", "time_ns": 268353422289}
+{"attempt_id": 60, "role": "device", "event": "tcp_connected", "time_ns": 268359745914}
+{"attempt_id": 60, "role": "device", "event": "tls_start", "time_ns": 268360042581}
+{"attempt_id": 60, "role": "device", "event": "tls_client_complete", "time_ns": 268360660998, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 60, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 268361100873}
+{"attempt_id": 60, "role": "device", "event": "cache_save_returned", "time_ns": 268362361831}
+{"attempt_id": 60, "role": "device", "event": "mqtt_connack", "time_ns": 268362882248}
+{"attempt_id": 60, "role": "device", "event": "required_subscriptions_ready", "time_ns": 268362885206, "retained": true}
+{"attempt_id": 61, "role": "device", "event": "tcp_start", "time_ns": 269355813498}
+{"attempt_id": 61, "role": "device", "event": "tcp_connected", "time_ns": 269362236456}
+{"attempt_id": 61, "role": "device", "event": "tls_start", "time_ns": 269362383248}
+{"attempt_id": 61, "role": "device", "event": "tls_client_complete", "time_ns": 269363455873, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 61, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 269363908956}
+{"attempt_id": 61, "role": "device", "event": "cache_save_returned", "time_ns": 269365124873}
+{"attempt_id": 61, "role": "device", "event": "mqtt_connack", "time_ns": 269365648373}
+{"attempt_id": 61, "role": "device", "event": "required_subscriptions_ready", "time_ns": 269366387456, "retained": false}
+{"attempt_id": 62, "role": "utility", "event": "tcp_start", "time_ns": 270633048289}
+{"attempt_id": 62, "role": "utility", "event": "tcp_connected", "time_ns": 270639479289}
+{"attempt_id": 62, "role": "utility", "event": "tls_start", "time_ns": 270642574706}
+{"attempt_id": 62, "role": "utility", "event": "tls_client_complete", "time_ns": 270643229998, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 62, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 270643606998}
+{"attempt_id": 62, "role": "utility", "event": "cache_save_returned", "time_ns": 270645042331}
+{"attempt_id": 62, "role": "utility", "event": "mqtt_connack", "time_ns": 270645577289}
+{"attempt_id": 62, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 270647005039, "retained": false}
+{"attempt_id": 63, "role": "utility", "event": "tcp_start", "time_ns": 271683602956}
+{"attempt_id": 63, "role": "utility", "event": "tcp_connected", "time_ns": 271690122331}
+{"attempt_id": 63, "role": "utility", "event": "tls_start", "time_ns": 271690338040}
+{"attempt_id": 63, "role": "utility", "event": "tls_client_complete", "time_ns": 271691380873, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 63, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 271691796873}
+{"attempt_id": 63, "role": "utility", "event": "cache_save_returned", "time_ns": 271693198373}
+{"attempt_id": 63, "role": "utility", "event": "mqtt_connack", "time_ns": 271693776665}
+{"attempt_id": 63, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 271695233373, "retained": false}
+{"attempt_id": 64, "role": "device", "event": "tcp_start", "time_ns": 272566960999}
+{"attempt_id": 64, "role": "device", "event": "tcp_connected", "time_ns": 272573563624}
+{"attempt_id": 64, "role": "device", "event": "tls_start", "time_ns": 272573743790}
+{"attempt_id": 64, "role": "device", "event": "tls_client_complete", "time_ns": 272574906249, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 64, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 272575464374}
+{"attempt_id": 64, "role": "device", "event": "cache_save_returned", "time_ns": 272576702790}
+{"attempt_id": 64, "role": "device", "event": "mqtt_connack", "time_ns": 272577270499}
+{"attempt_id": 64, "role": "device", "event": "required_subscriptions_ready", "time_ns": 272578027415, "retained": false}
+{"attempt_id": 65, "role": "device", "event": "tcp_start", "time_ns": 273709183666}
+{"attempt_id": 65, "role": "device", "event": "tcp_connected", "time_ns": 273715524624}
+{"attempt_id": 65, "role": "device", "event": "tls_start", "time_ns": 273715800582}
+{"attempt_id": 65, "role": "device", "event": "tls_client_complete", "time_ns": 273716430832, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 65, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 273716863874}
+{"attempt_id": 65, "role": "device", "event": "cache_save_returned", "time_ns": 273718131707}
+{"attempt_id": 65, "role": "device", "event": "mqtt_connack", "time_ns": 273718673166}
+{"attempt_id": 65, "role": "device", "event": "required_subscriptions_ready", "time_ns": 273718675957, "retained": true}
+{"attempt_id": 66, "role": "utility", "event": "tcp_start", "time_ns": 274586295916}
+{"attempt_id": 66, "role": "utility", "event": "tcp_connected", "time_ns": 274592667291}
+{"attempt_id": 66, "role": "utility", "event": "tls_start", "time_ns": 274592861083}
+{"attempt_id": 66, "role": "utility", "event": "tls_client_complete", "time_ns": 274593861958, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 66, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 274594255541}
+{"attempt_id": 66, "role": "utility", "event": "cache_save_returned", "time_ns": 274595616875}
+{"attempt_id": 66, "role": "utility", "event": "mqtt_connack", "time_ns": 274596198875}
+{"attempt_id": 66, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 274597623833, "retained": false}
+{"attempt_id": 67, "role": "utility", "event": "tcp_start", "time_ns": 275779443833}
+{"attempt_id": 67, "role": "utility", "event": "tcp_connected", "time_ns": 275786027417}
+{"attempt_id": 67, "role": "utility", "event": "tls_start", "time_ns": 275788112333}
+{"attempt_id": 67, "role": "utility", "event": "tls_client_complete", "time_ns": 275788820083, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 67, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 275789309500}
+{"attempt_id": 67, "role": "utility", "event": "cache_save_returned", "time_ns": 275791699500}
+{"attempt_id": 67, "role": "utility", "event": "mqtt_connack", "time_ns": 275792396750}
+{"attempt_id": 67, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 275794319917, "retained": false}
+{"attempt_id": 68, "role": "device", "event": "tcp_start", "time_ns": 276788730251}
+{"attempt_id": 68, "role": "device", "event": "tcp_connected", "time_ns": 276795156751}
+{"attempt_id": 68, "role": "device", "event": "tls_start", "time_ns": 276795303751}
+{"attempt_id": 68, "role": "device", "event": "tls_client_complete", "time_ns": 276796406167, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 68, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 276796857667}
+{"attempt_id": 68, "role": "device", "event": "cache_save_returned", "time_ns": 276798072751}
+{"attempt_id": 68, "role": "device", "event": "mqtt_connack", "time_ns": 276798628042}
+{"attempt_id": 68, "role": "device", "event": "required_subscriptions_ready", "time_ns": 276799551292, "retained": false}
+{"attempt_id": 69, "role": "device", "event": "tcp_start", "time_ns": 277945482168}
+{"attempt_id": 69, "role": "device", "event": "tcp_connected", "time_ns": 277952387709}
+{"attempt_id": 69, "role": "device", "event": "tls_start", "time_ns": 277952866501}
+{"attempt_id": 69, "role": "device", "event": "tls_client_complete", "time_ns": 277953732626, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 69, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 277954305209}
+{"attempt_id": 69, "role": "device", "event": "cache_save_returned", "time_ns": 277955623043}
+{"attempt_id": 69, "role": "device", "event": "mqtt_connack", "time_ns": 277956247709}
+{"attempt_id": 69, "role": "device", "event": "required_subscriptions_ready", "time_ns": 277956251084, "retained": true}
+{"attempt_id": 70, "role": "utility", "event": "tcp_start", "time_ns": 278997508377}
+{"attempt_id": 70, "role": "utility", "event": "tcp_connected", "time_ns": 279004010710}
+{"attempt_id": 70, "role": "utility", "event": "tls_start", "time_ns": 279010370085}
+{"attempt_id": 70, "role": "utility", "event": "tls_client_complete", "time_ns": 279011005377, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 70, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 279011414752}
+{"attempt_id": 70, "role": "utility", "event": "cache_save_returned", "time_ns": 279012861627}
+{"attempt_id": 70, "role": "utility", "event": "mqtt_connack", "time_ns": 279013430710}
+{"attempt_id": 70, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 279014839002, "retained": false}
+{"attempt_id": 71, "role": "utility", "event": "tcp_start", "time_ns": 280081544919}
+{"attempt_id": 71, "role": "utility", "event": "tcp_connected", "time_ns": 280088850835}
+{"attempt_id": 71, "role": "utility", "event": "tls_start", "time_ns": 280089122794}
+{"attempt_id": 71, "role": "utility", "event": "tls_client_complete", "time_ns": 280090242877, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 71, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 280090906002}
+{"attempt_id": 71, "role": "utility", "event": "cache_save_returned", "time_ns": 280092634335}
+{"attempt_id": 71, "role": "utility", "event": "mqtt_connack", "time_ns": 280093918960}
+{"attempt_id": 71, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 280096350627, "retained": false}
+{"attempt_id": 72, "role": "device", "event": "tcp_start", "time_ns": 281290385544}
+{"attempt_id": 72, "role": "device", "event": "tcp_connected", "time_ns": 281296968003}
+{"attempt_id": 72, "role": "device", "event": "tls_start", "time_ns": 281297282336}
+{"attempt_id": 72, "role": "device", "event": "tls_client_complete", "time_ns": 281297964961, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 72, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 281298449461}
+{"attempt_id": 72, "role": "device", "event": "cache_save_returned", "time_ns": 281299736419}
+{"attempt_id": 72, "role": "device", "event": "mqtt_connack", "time_ns": 281300285211}
+{"attempt_id": 72, "role": "device", "event": "required_subscriptions_ready", "time_ns": 281300288294, "retained": true}
+{"attempt_id": 73, "role": "device", "event": "tcp_start", "time_ns": 282145224961}
+{"attempt_id": 73, "role": "device", "event": "tcp_connected", "time_ns": 282151643253}
+{"attempt_id": 73, "role": "device", "event": "tls_start", "time_ns": 282151783336}
+{"attempt_id": 73, "role": "device", "event": "tls_client_complete", "time_ns": 282152853545, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 73, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 282153274753}
+{"attempt_id": 73, "role": "device", "event": "cache_save_returned", "time_ns": 282154487378}
+{"attempt_id": 73, "role": "device", "event": "mqtt_connack", "time_ns": 282155020336}
+{"attempt_id": 73, "role": "device", "event": "required_subscriptions_ready", "time_ns": 282155725586, "retained": false}
+{"attempt_id": 74, "role": "utility", "event": "tcp_start", "time_ns": 283009145004}
+{"attempt_id": 74, "role": "utility", "event": "tcp_connected", "time_ns": 283015690129}
+{"attempt_id": 74, "role": "utility", "event": "tls_start", "time_ns": 283015898462}
+{"attempt_id": 74, "role": "utility", "event": "tls_client_complete", "time_ns": 283017016420, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 74, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 283017443712}
+{"attempt_id": 74, "role": "utility", "event": "cache_save_returned", "time_ns": 283018760254}
+{"attempt_id": 74, "role": "utility", "event": "mqtt_connack", "time_ns": 283019355087}
+{"attempt_id": 74, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 283020901629, "retained": false}
+{"attempt_id": 75, "role": "utility", "event": "tcp_start", "time_ns": 284185901796}
+{"attempt_id": 75, "role": "utility", "event": "tcp_connected", "time_ns": 284192628921}
+{"attempt_id": 75, "role": "utility", "event": "tls_start", "time_ns": 284194430712}
+{"attempt_id": 75, "role": "utility", "event": "tls_client_complete", "time_ns": 284195061004, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 75, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 284195458712}
+{"attempt_id": 75, "role": "utility", "event": "cache_save_returned", "time_ns": 284196819796}
+{"attempt_id": 75, "role": "utility", "event": "mqtt_connack", "time_ns": 284197411296}
+{"attempt_id": 75, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 284198929712, "retained": false}
+{"attempt_id": 76, "role": "device", "event": "tcp_start", "time_ns": 285306035838}
+{"attempt_id": 76, "role": "device", "event": "tcp_connected", "time_ns": 285312398671}
+{"attempt_id": 76, "role": "device", "event": "tls_start", "time_ns": 285312690880}
+{"attempt_id": 76, "role": "device", "event": "tls_client_complete", "time_ns": 285313356296, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 76, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 285313806005}
+{"attempt_id": 76, "role": "device", "event": "cache_save_returned", "time_ns": 285315077838}
+{"attempt_id": 76, "role": "device", "event": "mqtt_connack", "time_ns": 285315612546}
+{"attempt_id": 76, "role": "device", "event": "required_subscriptions_ready", "time_ns": 285315615671, "retained": true}
+{"attempt_id": 77, "role": "utility", "event": "tcp_start", "time_ns": 286614789047}
+{"attempt_id": 77, "role": "utility", "event": "tcp_connected", "time_ns": 286621239839}
+{"attempt_id": 77, "role": "utility", "event": "tls_start", "time_ns": 286621434172}
+{"attempt_id": 77, "role": "utility", "event": "tls_client_complete", "time_ns": 286622538880, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 77, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 286622955547}
+{"attempt_id": 77, "role": "utility", "event": "cache_save_returned", "time_ns": 286624317547}
+{"attempt_id": 77, "role": "utility", "event": "mqtt_connack", "time_ns": 286624891255}
+{"attempt_id": 77, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 286626377839, "retained": false}
+{"attempt_id": 78, "role": "utility", "event": "tcp_start", "time_ns": 287906044089}
+{"attempt_id": 78, "role": "utility", "event": "tcp_connected", "time_ns": 287913187673}
+{"attempt_id": 78, "role": "utility", "event": "tls_start", "time_ns": 287916268381}
+{"attempt_id": 78, "role": "utility", "event": "tls_client_complete", "time_ns": 287916898714, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 78, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 287917301881}
+{"attempt_id": 78, "role": "utility", "event": "cache_save_returned", "time_ns": 287918654714}
+{"attempt_id": 78, "role": "utility", "event": "mqtt_connack", "time_ns": 287919380881}
+{"attempt_id": 78, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 287921185339, "retained": false}
+{"attempt_id": 79, "role": "device", "event": "tcp_start", "time_ns": 288957252590}
+{"attempt_id": 79, "role": "device", "event": "tcp_connected", "time_ns": 288963622673}
+{"attempt_id": 79, "role": "device", "event": "tls_start", "time_ns": 288963768840}
+{"attempt_id": 79, "role": "device", "event": "tls_client_complete", "time_ns": 288964845131, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 79, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 288965325840}
+{"attempt_id": 79, "role": "device", "event": "cache_save_returned", "time_ns": 288966507298}
+{"attempt_id": 79, "role": "device", "event": "mqtt_connack", "time_ns": 288967056590}
+{"attempt_id": 79, "role": "device", "event": "required_subscriptions_ready", "time_ns": 288967749965, "retained": false}
+{"attempt_id": 80, "role": "utility", "event": "tcp_start", "time_ns": 290129732590}
+{"attempt_id": 80, "role": "utility", "event": "tcp_connected", "time_ns": 290136153090}
+{"attempt_id": 80, "role": "utility", "event": "tls_start", "time_ns": 290137808215}
+{"attempt_id": 80, "role": "utility", "event": "tls_client_complete", "time_ns": 290138458257, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 80, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 290138874257}
+{"attempt_id": 80, "role": "utility", "event": "cache_save_returned", "time_ns": 290141278882}
+{"attempt_id": 80, "role": "utility", "event": "mqtt_connack", "time_ns": 290141837174}
+{"attempt_id": 80, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 290143230674, "retained": false}
+{"attempt_id": 81, "role": "device", "event": "tcp_start", "time_ns": 291160604007}
+{"attempt_id": 81, "role": "device", "event": "tcp_connected", "time_ns": 291168139549}
+{"attempt_id": 81, "role": "device", "event": "tls_start", "time_ns": 291168336257}
+{"attempt_id": 81, "role": "device", "event": "tls_client_complete", "time_ns": 291169508674, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 81, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 291170130049}
+{"attempt_id": 81, "role": "device", "event": "cache_save_returned", "time_ns": 291171602007}
+{"attempt_id": 81, "role": "device", "event": "mqtt_connack", "time_ns": 291172243049}
+{"attempt_id": 81, "role": "device", "event": "required_subscriptions_ready", "time_ns": 291173498632, "retained": false}
+{"attempt_id": 82, "role": "device", "event": "tcp_start", "time_ns": 292419759258}
+{"attempt_id": 82, "role": "device", "event": "tcp_connected", "time_ns": 292426200925}
+{"attempt_id": 82, "role": "device", "event": "tls_start", "time_ns": 292426509341}
+{"attempt_id": 82, "role": "device", "event": "tls_client_complete", "time_ns": 292427165300, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 82, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 292427617758}
+{"attempt_id": 82, "role": "device", "event": "cache_save_returned", "time_ns": 292428874758}
+{"attempt_id": 82, "role": "device", "event": "mqtt_connack", "time_ns": 292429406925}
+{"attempt_id": 82, "role": "device", "event": "required_subscriptions_ready", "time_ns": 292429409716, "retained": true}
+{"attempt_id": 83, "role": "utility", "event": "tcp_start", "time_ns": 293443827425}
+{"attempt_id": 83, "role": "utility", "event": "tcp_connected", "time_ns": 293450574009}
+{"attempt_id": 83, "role": "utility", "event": "tls_start", "time_ns": 293450772592}
+{"attempt_id": 83, "role": "utility", "event": "tls_client_complete", "time_ns": 293451866092, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 83, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 293452289467}
+{"attempt_id": 83, "role": "utility", "event": "cache_save_returned", "time_ns": 293453639967}
+{"attempt_id": 83, "role": "utility", "event": "mqtt_connack", "time_ns": 293454225217}
+{"attempt_id": 83, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 293455786884, "retained": false}
+{"attempt_id": 84, "role": "device", "event": "tcp_start", "time_ns": 294625696759}
+{"attempt_id": 84, "role": "device", "event": "tcp_connected", "time_ns": 294632432801}
+{"attempt_id": 84, "role": "device", "event": "tls_start", "time_ns": 294632612634}
+{"attempt_id": 84, "role": "device", "event": "tls_client_complete", "time_ns": 294633784342, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 84, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 294634360134}
+{"attempt_id": 84, "role": "device", "event": "cache_save_returned", "time_ns": 294635593967}
+{"attempt_id": 84, "role": "device", "event": "mqtt_connack", "time_ns": 294636168634}
+{"attempt_id": 84, "role": "device", "event": "required_subscriptions_ready", "time_ns": 294636977467, "retained": false}
+{"attempt_id": 85, "role": "device", "event": "tcp_start", "time_ns": 295661790718}
+{"attempt_id": 85, "role": "device", "event": "tcp_connected", "time_ns": 295668489301}
+{"attempt_id": 85, "role": "device", "event": "tls_start", "time_ns": 295668797176}
+{"attempt_id": 85, "role": "device", "event": "tls_client_complete", "time_ns": 295669496301, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 85, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 295669999801}
+{"attempt_id": 85, "role": "device", "event": "cache_save_returned", "time_ns": 295671288426}
+{"attempt_id": 85, "role": "device", "event": "mqtt_connack", "time_ns": 295671829968}
+{"attempt_id": 85, "role": "device", "event": "required_subscriptions_ready", "time_ns": 295671833093, "retained": true}
+{"attempt_id": 86, "role": "utility", "event": "tcp_start", "time_ns": 296580186052}
+{"attempt_id": 86, "role": "utility", "event": "tcp_connected", "time_ns": 296631091177}
+{"attempt_id": 86, "role": "utility", "event": "tls_start", "time_ns": 296636487885}
+{"attempt_id": 86, "role": "utility", "event": "tls_client_complete", "time_ns": 296638705135, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 86, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 296640960052}
+{"attempt_id": 86, "role": "utility", "event": "cache_save_returned", "time_ns": 296645215427}
+{"attempt_id": 86, "role": "utility", "event": "mqtt_connack", "time_ns": 296645961510}
+{"attempt_id": 86, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 296647775260, "retained": false}
+{"attempt_id": 87, "role": "utility", "event": "tcp_start", "time_ns": 297869287761}
+{"attempt_id": 87, "role": "utility", "event": "tcp_connected", "time_ns": 297875900636}
+{"attempt_id": 87, "role": "utility", "event": "tls_start", "time_ns": 297877479136}
+{"attempt_id": 87, "role": "utility", "event": "tls_client_complete", "time_ns": 297878101719, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 87, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 297878478802}
+{"attempt_id": 87, "role": "utility", "event": "cache_save_returned", "time_ns": 297881166344}
+{"attempt_id": 87, "role": "utility", "event": "mqtt_connack", "time_ns": 297881738344}
+{"attempt_id": 87, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 297883229427, "retained": false}
+{"attempt_id": 88, "role": "utility", "event": "tcp_start", "time_ns": 299047504428}
+{"attempt_id": 88, "role": "utility", "event": "tcp_connected", "time_ns": 299054025761}
+{"attempt_id": 88, "role": "utility", "event": "tls_start", "time_ns": 299055682553}
+{"attempt_id": 88, "role": "utility", "event": "tls_client_complete", "time_ns": 299056337886, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 88, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 299056730428}
+{"attempt_id": 88, "role": "utility", "event": "cache_save_returned", "time_ns": 299058190386}
+{"attempt_id": 88, "role": "utility", "event": "mqtt_connack", "time_ns": 299058795970}
+{"attempt_id": 88, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 299060358678, "retained": false}
+{"attempt_id": 89, "role": "utility", "event": "tcp_start", "time_ns": 300143054137}
+{"attempt_id": 89, "role": "utility", "event": "tcp_connected", "time_ns": 300150515220}
+{"attempt_id": 89, "role": "utility", "event": "tls_start", "time_ns": 300150806137}
+{"attempt_id": 89, "role": "utility", "event": "tls_client_complete", "time_ns": 300151907970, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 89, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 300152578678}
+{"attempt_id": 89, "role": "utility", "event": "cache_save_returned", "time_ns": 300154632720}
+{"attempt_id": 89, "role": "utility", "event": "mqtt_connack", "time_ns": 300155326720}
+{"attempt_id": 89, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 300157247095, "retained": false}
+{"attempt_id": 90, "role": "device", "event": "tcp_start", "time_ns": 301266532054}
+{"attempt_id": 90, "role": "device", "event": "tcp_connected", "time_ns": 301272976012}
+{"attempt_id": 90, "role": "device", "event": "tls_start", "time_ns": 301273256095}
+{"attempt_id": 90, "role": "device", "event": "tls_client_complete", "time_ns": 301273897345, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 90, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 301274350012}
+{"attempt_id": 90, "role": "device", "event": "cache_save_returned", "time_ns": 301275604637}
+{"attempt_id": 90, "role": "device", "event": "mqtt_connack", "time_ns": 301276145720}
+{"attempt_id": 90, "role": "device", "event": "required_subscriptions_ready", "time_ns": 301276148762, "retained": true}
+{"attempt_id": 91, "role": "device", "event": "tcp_start", "time_ns": 302265723846}
+{"attempt_id": 91, "role": "device", "event": "tcp_connected", "time_ns": 302272640137}
+{"attempt_id": 91, "role": "device", "event": "tls_start", "time_ns": 302272859596}
+{"attempt_id": 91, "role": "device", "event": "tls_client_complete", "time_ns": 302274105887, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 91, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 302274619512}
+{"attempt_id": 91, "role": "device", "event": "cache_save_returned", "time_ns": 302275835762}
+{"attempt_id": 91, "role": "device", "event": "mqtt_connack", "time_ns": 302276384221}
+{"attempt_id": 91, "role": "device", "event": "required_subscriptions_ready", "time_ns": 302277146304, "retained": false}
+{"attempt_id": 92, "role": "utility", "event": "tcp_start", "time_ns": 303456287805}
+{"attempt_id": 92, "role": "utility", "event": "tcp_connected", "time_ns": 303463385763}
+{"attempt_id": 92, "role": "utility", "event": "tls_start", "time_ns": 303465534388}
+{"attempt_id": 92, "role": "utility", "event": "tls_client_complete", "time_ns": 303466309888, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 92, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 303466847138}
+{"attempt_id": 92, "role": "utility", "event": "cache_save_returned", "time_ns": 303468462971}
+{"attempt_id": 92, "role": "utility", "event": "mqtt_connack", "time_ns": 303469059180}
+{"attempt_id": 92, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 303470614430, "retained": false}
+{"attempt_id": 93, "role": "utility", "event": "tcp_start", "time_ns": 304522508222}
+{"attempt_id": 93, "role": "utility", "event": "tcp_connected", "time_ns": 304529311889}
+{"attempt_id": 93, "role": "utility", "event": "tls_start", "time_ns": 304529560097}
+{"attempt_id": 93, "role": "utility", "event": "tls_client_complete", "time_ns": 304530704139, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 93, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 304531150805}
+{"attempt_id": 93, "role": "utility", "event": "cache_save_returned", "time_ns": 304532699139}
+{"attempt_id": 93, "role": "utility", "event": "mqtt_connack", "time_ns": 304533324680}
+{"attempt_id": 93, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 304534897222, "retained": false}
+{"attempt_id": 94, "role": "device", "event": "tcp_start", "time_ns": 305623266889}
+{"attempt_id": 94, "role": "device", "event": "tcp_connected", "time_ns": 305631258931}
+{"attempt_id": 94, "role": "device", "event": "tls_start", "time_ns": 305631574722}
+{"attempt_id": 94, "role": "device", "event": "tls_client_complete", "time_ns": 305633182264, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 94, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 305633901681}
+{"attempt_id": 94, "role": "device", "event": "cache_save_returned", "time_ns": 305635184014}
+{"attempt_id": 94, "role": "device", "event": "mqtt_connack", "time_ns": 305636147972}
+{"attempt_id": 94, "role": "device", "event": "required_subscriptions_ready", "time_ns": 305637552472, "retained": false}
+{"attempt_id": 95, "role": "device", "event": "tcp_start", "time_ns": 306691364056}
+{"attempt_id": 95, "role": "device", "event": "tcp_connected", "time_ns": 306698477348}
+{"attempt_id": 95, "role": "device", "event": "tls_start", "time_ns": 306698843890}
+{"attempt_id": 95, "role": "device", "event": "tls_client_complete", "time_ns": 306699486390, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 95, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 306699967265}
+{"attempt_id": 95, "role": "device", "event": "cache_save_returned", "time_ns": 306701286556}
+{"attempt_id": 95, "role": "device", "event": "mqtt_connack", "time_ns": 306701818348}
+{"attempt_id": 95, "role": "device", "event": "required_subscriptions_ready", "time_ns": 306701821390, "retained": true}
+{"attempt_id": 96, "role": "device", "event": "tcp_start", "time_ns": 307877213932}
+{"attempt_id": 96, "role": "device", "event": "tcp_connected", "time_ns": 307883651557}
+{"attempt_id": 96, "role": "device", "event": "tls_start", "time_ns": 307883930140}
+{"attempt_id": 96, "role": "device", "event": "tls_client_complete", "time_ns": 307884602640, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 96, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 307885074223}
+{"attempt_id": 96, "role": "device", "event": "cache_save_returned", "time_ns": 307886400973}
+{"attempt_id": 96, "role": "device", "event": "mqtt_connack", "time_ns": 307886993557}
+{"attempt_id": 96, "role": "device", "event": "required_subscriptions_ready", "time_ns": 307886997432, "retained": true}
+{"attempt_id": 97, "role": "utility", "event": "tcp_start", "time_ns": 308789733849}
+{"attempt_id": 97, "role": "utility", "event": "tcp_connected", "time_ns": 308797231807}
+{"attempt_id": 97, "role": "utility", "event": "tls_start", "time_ns": 308797509849}
+{"attempt_id": 97, "role": "utility", "event": "tls_client_complete", "time_ns": 308799057724, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 97, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 308799635891}
+{"attempt_id": 97, "role": "utility", "event": "cache_save_returned", "time_ns": 308801564599}
+{"attempt_id": 97, "role": "utility", "event": "mqtt_connack", "time_ns": 308802349349}
+{"attempt_id": 97, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 308804814432, "retained": false}
+{"attempt_id": 98, "role": "device", "event": "tcp_start", "time_ns": 309797566933}
+{"attempt_id": 98, "role": "device", "event": "tcp_connected", "time_ns": 309804143933}
+{"attempt_id": 98, "role": "device", "event": "tls_start", "time_ns": 309804302683}
+{"attempt_id": 98, "role": "device", "event": "tls_client_complete", "time_ns": 309805421183, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 98, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 309805879974}
+{"attempt_id": 98, "role": "device", "event": "cache_save_returned", "time_ns": 309807177891}
+{"attempt_id": 98, "role": "device", "event": "mqtt_connack", "time_ns": 309807740641}
+{"attempt_id": 98, "role": "device", "event": "required_subscriptions_ready", "time_ns": 309808461349, "retained": false}
+{"attempt_id": 99, "role": "utility", "event": "tcp_start", "time_ns": 311109664058}
+{"attempt_id": 99, "role": "utility", "event": "tcp_connected", "time_ns": 311116070058}
+{"attempt_id": 99, "role": "utility", "event": "tls_start", "time_ns": 311118963142}
+{"attempt_id": 99, "role": "utility", "event": "tls_client_complete", "time_ns": 311119768267, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 99, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 311120150808}
+{"attempt_id": 99, "role": "utility", "event": "cache_save_returned", "time_ns": 311121510975}
+{"attempt_id": 99, "role": "utility", "event": "mqtt_connack", "time_ns": 311122071725}
+{"attempt_id": 99, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 311123571558, "retained": false}
+{"attempt_id": 100, "role": "utility", "event": "tcp_start", "time_ns": 312337174559}
+{"attempt_id": 100, "role": "utility", "event": "tcp_connected", "time_ns": 312343926309}
+{"attempt_id": 100, "role": "utility", "event": "tls_start", "time_ns": 312345884892}
+{"attempt_id": 100, "role": "utility", "event": "tls_client_complete", "time_ns": 312346567101, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 100, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 312346995226}
+{"attempt_id": 100, "role": "utility", "event": "cache_save_returned", "time_ns": 312349893767}
+{"attempt_id": 100, "role": "utility", "event": "mqtt_connack", "time_ns": 312350620142}
+{"attempt_id": 100, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 312352251726, "retained": false}
+{"attempt_id": 101, "role": "device", "event": "tcp_start", "time_ns": 313490244601}
+{"attempt_id": 101, "role": "device", "event": "tcp_connected", "time_ns": 313497760268}
+{"attempt_id": 101, "role": "device", "event": "tls_start", "time_ns": 313498238393}
+{"attempt_id": 101, "role": "device", "event": "tls_client_complete", "time_ns": 313499012309, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 101, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 313499504309}
+{"attempt_id": 101, "role": "device", "event": "cache_save_returned", "time_ns": 313500808018}
+{"attempt_id": 101, "role": "device", "event": "mqtt_connack", "time_ns": 313501382934}
+{"attempt_id": 101, "role": "device", "event": "required_subscriptions_ready", "time_ns": 313501386143, "retained": true}
+{"attempt_id": 102, "role": "utility", "event": "tcp_start", "time_ns": 314393729268}
+{"attempt_id": 102, "role": "utility", "event": "tcp_connected", "time_ns": 314400611810}
+{"attempt_id": 102, "role": "utility", "event": "tls_start", "time_ns": 314400869560}
+{"attempt_id": 102, "role": "utility", "event": "tls_client_complete", "time_ns": 314401940935, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 102, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 314402371477}
+{"attempt_id": 102, "role": "utility", "event": "cache_save_returned", "time_ns": 314404086393}
+{"attempt_id": 102, "role": "utility", "event": "mqtt_connack", "time_ns": 314404741268}
+{"attempt_id": 102, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 314406423685, "retained": false}
+{"attempt_id": 103, "role": "device", "event": "tcp_start", "time_ns": 315394415769}
+{"attempt_id": 103, "role": "device", "event": "tcp_connected", "time_ns": 315401326394}
+{"attempt_id": 103, "role": "device", "event": "tls_start", "time_ns": 315401520519}
+{"attempt_id": 103, "role": "device", "event": "tls_client_complete", "time_ns": 315402796394, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 103, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 315403400227}
+{"attempt_id": 103, "role": "device", "event": "cache_save_returned", "time_ns": 315404776394}
+{"attempt_id": 103, "role": "device", "event": "mqtt_connack", "time_ns": 315405405394}
+{"attempt_id": 103, "role": "device", "event": "required_subscriptions_ready", "time_ns": 315406288435, "retained": false}
+{"attempt_id": 104, "role": "device", "event": "tcp_start", "time_ns": 316380565269}
+{"attempt_id": 104, "role": "device", "event": "tcp_connected", "time_ns": 316387184061}
+{"attempt_id": 104, "role": "device", "event": "tls_start", "time_ns": 316387375311}
+{"attempt_id": 104, "role": "device", "event": "tls_client_complete", "time_ns": 316388636602, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 104, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 316389199894}
+{"attempt_id": 104, "role": "device", "event": "cache_save_returned", "time_ns": 316390416102}
+{"attempt_id": 104, "role": "device", "event": "mqtt_connack", "time_ns": 316390984102}
+{"attempt_id": 104, "role": "device", "event": "required_subscriptions_ready", "time_ns": 316391790269, "retained": false}
+{"attempt_id": 105, "role": "utility", "event": "tcp_start", "time_ns": 317439170520}
+{"attempt_id": 105, "role": "utility", "event": "tcp_connected", "time_ns": 317446338853}
+{"attempt_id": 105, "role": "utility", "event": "tls_start", "time_ns": 317450487061}
+{"attempt_id": 105, "role": "utility", "event": "tls_client_complete", "time_ns": 317451196561, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 105, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 317451666978}
+{"attempt_id": 105, "role": "utility", "event": "cache_save_returned", "time_ns": 317453397103}
+{"attempt_id": 105, "role": "utility", "event": "mqtt_connack", "time_ns": 317454036728}
+{"attempt_id": 105, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 317455650853, "retained": false}
+{"attempt_id": 106, "role": "device", "event": "tcp_start", "time_ns": 318608603479}
+{"attempt_id": 106, "role": "device", "event": "tcp_connected", "time_ns": 318614991229}
+{"attempt_id": 106, "role": "device", "event": "tls_start", "time_ns": 318615280229}
+{"attempt_id": 106, "role": "device", "event": "tls_client_complete", "time_ns": 318615961770, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 106, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 318616405395}
+{"attempt_id": 106, "role": "device", "event": "cache_save_returned", "time_ns": 318617678770}
+{"attempt_id": 106, "role": "device", "event": "mqtt_connack", "time_ns": 318618222645}
+{"attempt_id": 106, "role": "device", "event": "required_subscriptions_ready", "time_ns": 318618225645, "retained": true}
+{"attempt_id": 107, "role": "utility", "event": "tcp_start", "time_ns": 319747594271}
+{"attempt_id": 107, "role": "utility", "event": "tcp_connected", "time_ns": 319754464271}
+{"attempt_id": 107, "role": "utility", "event": "tls_start", "time_ns": 319754658771}
+{"attempt_id": 107, "role": "utility", "event": "tls_client_complete", "time_ns": 319755729979, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 107, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 319756139979}
+{"attempt_id": 107, "role": "utility", "event": "cache_save_returned", "time_ns": 319758417687}
+{"attempt_id": 107, "role": "utility", "event": "mqtt_connack", "time_ns": 319759058812}
+{"attempt_id": 107, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 319760639354, "retained": false}
+{"attempt_id": 108, "role": "utility", "event": "tcp_start", "time_ns": 320647963271}
+{"attempt_id": 108, "role": "utility", "event": "tcp_connected", "time_ns": 320654790271}
+{"attempt_id": 108, "role": "utility", "event": "tls_start", "time_ns": 320655046146}
+{"attempt_id": 108, "role": "utility", "event": "tls_client_complete", "time_ns": 320656224980, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 108, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 320656698480}
+{"attempt_id": 108, "role": "utility", "event": "cache_save_returned", "time_ns": 320658226980}
+{"attempt_id": 108, "role": "utility", "event": "mqtt_connack", "time_ns": 320658801063}
+{"attempt_id": 108, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 320660293188, "retained": false}
+{"attempt_id": 109, "role": "device", "event": "tcp_start", "time_ns": 321517818105}
+{"attempt_id": 109, "role": "device", "event": "tcp_connected", "time_ns": 321524207480}
+{"attempt_id": 109, "role": "device", "event": "tls_start", "time_ns": 321524354397}
+{"attempt_id": 109, "role": "device", "event": "tls_client_complete", "time_ns": 321525543022, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 109, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 321526063855}
+{"attempt_id": 109, "role": "device", "event": "cache_save_returned", "time_ns": 321527298438}
+{"attempt_id": 109, "role": "device", "event": "mqtt_connack", "time_ns": 321527839480}
+{"attempt_id": 109, "role": "device", "event": "required_subscriptions_ready", "time_ns": 321528569397, "retained": false}
+{"attempt_id": 110, "role": "utility", "event": "tcp_start", "time_ns": 322686377522}
+{"attempt_id": 110, "role": "utility", "event": "tcp_connected", "time_ns": 322693271814}
+{"attempt_id": 110, "role": "utility", "event": "tls_start", "time_ns": 322695409689}
+{"attempt_id": 110, "role": "utility", "event": "tls_client_complete", "time_ns": 322696136855, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 110, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 322696568772}
+{"attempt_id": 110, "role": "utility", "event": "cache_save_returned", "time_ns": 322699114939}
+{"attempt_id": 110, "role": "utility", "event": "mqtt_connack", "time_ns": 322699680772}
+{"attempt_id": 110, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 322701152522, "retained": false}
+{"attempt_id": 111, "role": "device", "event": "tcp_start", "time_ns": 323864544398}
+{"attempt_id": 111, "role": "device", "event": "tcp_connected", "time_ns": 323870923481}
+{"attempt_id": 111, "role": "device", "event": "tls_start", "time_ns": 323871204231}
+{"attempt_id": 111, "role": "device", "event": "tls_client_complete", "time_ns": 323871813064, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 111, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 323872247648}
+{"attempt_id": 111, "role": "device", "event": "cache_save_returned", "time_ns": 323873585148}
+{"attempt_id": 111, "role": "device", "event": "mqtt_connack", "time_ns": 323874148939}
+{"attempt_id": 111, "role": "device", "event": "required_subscriptions_ready", "time_ns": 323874152273, "retained": true}
+{"attempt_id": 112, "role": "device", "event": "tcp_start", "time_ns": 324855795648}
+{"attempt_id": 112, "role": "device", "event": "tcp_connected", "time_ns": 324862364940}
+{"attempt_id": 112, "role": "device", "event": "tls_start", "time_ns": 324862683273}
+{"attempt_id": 112, "role": "device", "event": "tls_client_complete", "time_ns": 324863333690, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 112, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 324863765482}
+{"attempt_id": 112, "role": "device", "event": "cache_save_returned", "time_ns": 324864977065}
+{"attempt_id": 112, "role": "device", "event": "mqtt_connack", "time_ns": 324865517232}
+{"attempt_id": 112, "role": "device", "event": "required_subscriptions_ready", "time_ns": 324865520190, "retained": true}
+{"attempt_id": 113, "role": "utility", "event": "tcp_start", "time_ns": 325994956940}
+{"attempt_id": 113, "role": "utility", "event": "tcp_connected", "time_ns": 326001693357}
+{"attempt_id": 113, "role": "utility", "event": "tls_start", "time_ns": 326001902399}
+{"attempt_id": 113, "role": "utility", "event": "tls_client_complete", "time_ns": 326003042315, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 113, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 326003479440}
+{"attempt_id": 113, "role": "utility", "event": "cache_save_returned", "time_ns": 326004906482}
+{"attempt_id": 113, "role": "utility", "event": "mqtt_connack", "time_ns": 326005507399}
+{"attempt_id": 113, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 326006970065, "retained": false}
+{"attempt_id": 114, "role": "device", "event": "tcp_start", "time_ns": 327002081774}
+{"attempt_id": 114, "role": "device", "event": "tcp_connected", "time_ns": 327008493816}
+{"attempt_id": 114, "role": "device", "event": "tls_start", "time_ns": 327008632149}
+{"attempt_id": 114, "role": "device", "event": "tls_client_complete", "time_ns": 327009697441, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 114, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 327010126941}
+{"attempt_id": 114, "role": "device", "event": "cache_save_returned", "time_ns": 327011318649}
+{"attempt_id": 114, "role": "device", "event": "mqtt_connack", "time_ns": 327011841649}
+{"attempt_id": 114, "role": "device", "event": "required_subscriptions_ready", "time_ns": 327012584399, "retained": false}
+{"attempt_id": 115, "role": "utility", "event": "tcp_start", "time_ns": 328032223233}
+{"attempt_id": 115, "role": "utility", "event": "tcp_connected", "time_ns": 328038636525}
+{"attempt_id": 115, "role": "utility", "event": "tls_start", "time_ns": 328040628191}
+{"attempt_id": 115, "role": "utility", "event": "tls_client_complete", "time_ns": 328041266441, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 115, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 328041656691}
+{"attempt_id": 115, "role": "utility", "event": "cache_save_returned", "time_ns": 328044403108}
+{"attempt_id": 115, "role": "utility", "event": "mqtt_connack", "time_ns": 328044928941}
+{"attempt_id": 115, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 328046350691, "retained": false}
+{"attempt_id": 116, "role": "utility", "event": "tcp_start", "time_ns": 329065085067}
+{"attempt_id": 116, "role": "utility", "event": "tcp_connected", "time_ns": 329071606859}
+{"attempt_id": 116, "role": "utility", "event": "tls_start", "time_ns": 329071790400}
+{"attempt_id": 116, "role": "utility", "event": "tls_client_complete", "time_ns": 329072808484, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 116, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 329073183775}
+{"attempt_id": 116, "role": "utility", "event": "cache_save_returned", "time_ns": 329074426900}
+{"attempt_id": 116, "role": "utility", "event": "mqtt_connack", "time_ns": 329074990442}
+{"attempt_id": 116, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 329076432859, "retained": false}
+{"attempt_id": 117, "role": "device", "event": "tcp_start", "time_ns": 330073528942}
+{"attempt_id": 117, "role": "device", "event": "tcp_connected", "time_ns": 330080890484}
+{"attempt_id": 117, "role": "device", "event": "tls_start", "time_ns": 330081055401}
+{"attempt_id": 117, "role": "device", "event": "tls_client_complete", "time_ns": 330082182859, "reused": false, "group": "X25519MLKEM768"}
+{"attempt_id": 117, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 330082636817}
+{"attempt_id": 117, "role": "device", "event": "cache_save_returned", "time_ns": 330083799776}
+{"attempt_id": 117, "role": "device", "event": "mqtt_connack", "time_ns": 330084320942}
+{"attempt_id": 117, "role": "device", "event": "required_subscriptions_ready", "time_ns": 330084983026, "retained": false}
+{"attempt_id": 118, "role": "device", "event": "tcp_start", "time_ns": 331208620859}
+{"attempt_id": 118, "role": "device", "event": "tcp_connected", "time_ns": 331214926234}
+{"attempt_id": 118, "role": "device", "event": "tls_start", "time_ns": 331215204734}
+{"attempt_id": 118, "role": "device", "event": "tls_client_complete", "time_ns": 331215823359, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 118, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 331216287901}
+{"attempt_id": 118, "role": "device", "event": "cache_save_returned", "time_ns": 331217555401}
+{"attempt_id": 118, "role": "device", "event": "mqtt_connack", "time_ns": 331218092276}
+{"attempt_id": 118, "role": "device", "event": "required_subscriptions_ready", "time_ns": 331218095234, "retained": true}
+{"attempt_id": 119, "role": "utility", "event": "tcp_start", "time_ns": 332236212026}
+{"attempt_id": 119, "role": "utility", "event": "tcp_connected", "time_ns": 332242623276}
+{"attempt_id": 119, "role": "utility", "event": "tls_start", "time_ns": 332245456860}
+{"attempt_id": 119, "role": "utility", "event": "tls_client_complete", "time_ns": 332246056610, "reused": true, "group": "X25519MLKEM768"}
+{"attempt_id": 119, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 332246423318}
+{"attempt_id": 119, "role": "utility", "event": "cache_save_returned", "time_ns": 332247787568}
+{"attempt_id": 119, "role": "utility", "event": "mqtt_connack", "time_ns": 332248341360}
+{"attempt_id": 119, "role": "utility", "event": "required_subscriptions_ready", "time_ns": 332249771318, "retained": false}
