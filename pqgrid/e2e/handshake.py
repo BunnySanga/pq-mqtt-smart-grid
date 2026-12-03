@@ -1,4 +1,4 @@
-"""The v2.2 KEM-MQTT handshake and PASR resume, device ↔ utility (Master §9.4, §14; DR-007, DR-008, DR-023,
+"""The v3 KEM-MQTT handshake and stateful PASR resume, device ↔ utility (Master §9.4, §14; DR-007, DR-008, DR-023,
 DR-044).
 
 Full handshake:
@@ -20,8 +20,8 @@ Rules enforced here:
   * at most one half-open handshake per device, forgotten after the class PENDING TTL;
   * one live session per device (DR-036);
   * device_time is informational only; the device's clock comes from authenticated utility_time (I-17);
-  * resume: the 9 ticket checks, consumption after the binder and before RS (I-8), identical RH resent (S5),
-    the ticket dropped at RS and replaced at NT (single use, §14.7).
+  * resume: RH validates without consuming; credential CAS follows verified DF, before acceptance/NT.
+    The device keeps its current credential until NT. Lost final state uses independent full authentication.
 """
 from __future__ import annotations
 
@@ -62,11 +62,12 @@ class StoredTicket:
     mode: ResumeMode
     policy_info: bytes
     fw_version: int
+    policy_digest: bytes = b""
 
 
 class DeviceEndpoint:
     """Device side. Full: IDLE → SENT_CH → UNCONFIRMED (after SH; data only inside DF) → CONFIRMED (after NT/FIN).
-    Resume: HAS_TICKET → SENT_RH → UNCONFIRMED (after RS; ticket dropped) → CONFIRMED (after NT; new ticket)."""
+    Resume: HAS_CREDENTIAL → SENT_RH → UNCONFIRMED → CONFIRMED (after verified NT replaces the credential)."""
 
     RESYNC_INTERVAL_S = 30                                  # DR-041: at most one resume per hint per 30 s
 
@@ -95,18 +96,10 @@ class DeviceEndpoint:
                 self.offset = floor - self.clock()
             flash.bind_clock(self.now)                      # DR-049 ages on authenticated device time (M3)
             self.ticket = flash.load_ticket(StoredTicket)
-            stored = flash.load_rh()
-            if stored is not None:
-                rh, built_at = stored
-                age = self.now() - built_at if built_at is not None else -1
-                if (self.ticket is not None and self.ticket.mode is ResumeMode.PSK and rh is not None
-                        and 0 <= age <= self.attempt_lifetime()):
-                    self._rh = rh                           # S5: resend the identical RH after the reboot, while
-                    self._attempt_started = self.clock() - age   # the utility can still answer it (DR-053)
-                else:                                       # C8: a PSK_KEM RH cannot be resent, and a PSK RH of
-                    flash.clear_ticket()                    # unknown or too great an age could only be answered
-                    flash.clear_rh()                        # stale; the ticket may already be consumed, so drop it
-                    self.ticket = None                      # (no false clone alarm): a full handshake
+            # Pending cryptographic state is volatile. A reboot creates a fresh RH.
+            # The current credential survives until NT; if NT was lost after commit,
+            # the utility rejects the stale handle and transport falls back to full auth.
+            flash.clear_rh()
 
     def now(self) -> int:
         return int(self.clock() + self.offset)
@@ -129,14 +122,8 @@ class DeviceEndpoint:
         return True
 
     def _abandon_attempt(self) -> None:
-        """For an RH the ticket goes too: the first copy may have consumed it, and a resend now would be refused as
-        "already used" (a false clone alarm)."""
-        dropped_resume = self._rh is not None
+        """Drop volatile state; RH/RS alone never consumed the durable credential."""
         self._new_attempt()
-        if dropped_resume and self.ticket is not None:
-            self.ticket = None
-            if self.flash is not None:
-                self.flash.clear_ticket()
 
     def _refuse_if_stale(self, what: str) -> None:
         if not self._attempt_fresh():
@@ -194,7 +181,7 @@ class DeviceEndpoint:
             ss_d = hkem.decaps(self.static, ct_d)
         except CryptoError as e:
             raise HandshakeError("server hello failed authentication") from e
-        th2 = h(self._ch, b"SH", ct_e, n_u, nonce, ct_inner)
+        th2 = h(self._ch, b"SH", ct_e, n_u, nonce, ct_inner, self.policy.digest())
         mk = keys.derive_master(th2, ss_e + self._ss_u + ss_d)
         if not ct_eq(keys.mac_u(mk.kc_u, th2), mu):
             raise HandshakeError("utility key confirmation failed")
@@ -203,7 +190,7 @@ class DeviceEndpoint:
             self.flash.update_time_floor(self.now())
             self.flash.maintenance()                     # DR-049 on the new authenticated time (M3)
         self.session = Session(self.id, self.dclass, self.policy.info(), self.fw, self.profile.aead,
-                               mk.k_master, mk.sid, self.profile.resume, chain)
+                               mk.k_master, mk.sid, self.profile.resume, chain, policy_digest=self.policy.digest())
         self._confirm = (mk.kc_d, th2, mu)
         self._ch = self._eph = self._ss_u = None          # the handshake secrets are no longer needed
         return self.session
@@ -214,11 +201,11 @@ class DeviceEndpoint:
         Expiry is not checked here: device time never gates a connection (Master §8.8); the utility decides."""
         t = self.ticket
         return (t is not None and t.mode is not ResumeMode.NONE and t.mode is self.profile.resume
-                and ct_eq(t.policy_info, self.policy.info()) and t.fw_version == self.fw)
+                and ct_eq(t.policy_info, self.policy.info()) and ct_eq(t.policy_digest, self.policy.digest())
+                and t.fw_version == self.fw)
 
     def resume_hello(self) -> bytes:
-        """Build RH, or return the identical RH while it is outstanding and can still be answered (S5: a rebuilt
-        RH would be refused as "already used" once the first copy has been processed; DR-053)."""
+        """Build RH, or retry identical bytes within the attempt window. RH does not consume the credential."""
         self.expire_stale_attempt()
         if self._rh is not None:
             return self._rh
@@ -230,7 +217,7 @@ class DeviceEndpoint:
         self._reph = HybridKeyPair.generate() if t.mode is ResumeMode.PSK_KEM else None
         fields = [b"RH", t.blob, random_bytes(N_LEN), t.mode.value.encode(), self._reph.pk if self._reph else b"",
                   self.id, self.policy.info(), u64(self.fw), u64(self.now())]
-        rh = enc(fields + [mac(keys.binder_key(t.psk), h(*fields))])
+        rh = enc(fields + [mac(keys.binder_key(t.psk), h(keys.SALT, *fields, self.policy.digest()))])
         if self.flash is not None:
             self.flash.save_rh(rh, t.mode, self.now())      # durable before it is sent (§9.8, C8), with its age
         self._rh = rh
@@ -257,7 +244,7 @@ class DeviceEndpoint:
                 ss_e = b""
         except CryptoError as e:
             raise HandshakeError("resume reply failed authentication") from e
-        th = h(self._rh, b"RS", n_u, ct_e, utime_b, chain_b)
+        th = h(self._rh, b"RS", n_u, ct_e, utime_b, chain_b, self.policy.digest())
         mk = keys.derive_master(th, t.psk + ss_e)
         if not ct_eq(keys.mac_u(mk.kc_u, th), mu):
             raise HandshakeError("utility key confirmation failed")
@@ -266,13 +253,12 @@ class DeviceEndpoint:
             self.flash.update_time_floor(self.now())
             self.flash.maintenance()                     # DR-049 on the new authenticated time (M3)
         self.session = Session(self.id, self.dclass, self.policy.info(), self.fw, self.profile.aead,
-                               mk.k_master, mk.sid, t.mode, chain)
+                               mk.k_master, mk.sid, t.mode, chain, policy_digest=self.policy.digest())
         self._confirm = (mk.kc_d, th, mu)
-        if self.flash is not None:                       # C9: cleared at RS, so a reboot before NT cannot
-            self.flash.clear_ticket()                    # present a consumed ticket
+        if self.flash is not None:
             self.flash.clear_rh()
-        self._rh = self._reph = None                     # a duplicate RS is now refused (no counter restart)
-        self.ticket = None                               # single use: the replacement arrives in NT (§14.7)
+        self._rh = self._reph = None
+        # Keep current credential until a completely verified NT replaces it.
         return self.session
 
     def finished(self, queued_alerts: list[tuple[str, bytes, bytes]] = ()) -> bytes:
@@ -314,10 +300,10 @@ class DeviceEndpoint:
                 exp = r64(exp_b)
             except (CryptoError, WireError) as e:
                 raise HandshakeError("final message failed authentication") from e
-            if len(tid) != TICKET_ID_LEN:
+            if len(tid) != TICKET_ID_LEN or blob != b"\x02" + tid:
                 raise HandshakeError("final message failed authentication")
             ticket = StoredTicket(tid, blob, keys.resumption_psk(s.k_master, tid), exp, s.resume_mode,
-                                  s.policy_info, s.fw_version)
+                                  s.policy_info, s.fw_version, s.policy_digest)
         elif tag != b"FIN" or not ct_eq(m, mac(keys.fin_key(s.k_master), s.sid)):
             raise HandshakeError("final message failed authentication")
         try:
@@ -399,6 +385,7 @@ class _Pending:
     th2: bytes
     mu: bytes
     expires: int
+    request_hash: bytes = b""
 
 
 @dataclass
@@ -444,8 +431,9 @@ class UnknownSessionError(EnvelopeError):
 
 class UtilityEndpoint:
     def __init__(self, policy: Policy, static: HybridKeyPair, registry: Registry,
-                 clock: Callable[[], float] = time.time, tickets: Optional["TicketIssuer"] = None):
+                 clock: Callable[[], float] = time.time, tickets: Optional["TicketIssuer"] = None, state_guard=None):
         self.policy, self.static, self.registry, self.clock = policy, static, registry, clock
+        self.state_guard = state_guard or (lambda: None)
         self.tickets = tickets                                              # None: FIN only, no resumption
         self.retired: list[HybridKeyPair] = []                              # older E2E keys: recognise only (DR-051)
         self.sessions: dict[bytes, Session] = {}
@@ -463,6 +451,8 @@ class UtilityEndpoint:
         takes effect), then every live session and half-open handshake of the device is invalidated, so nothing
         it sends afterwards is accepted, whatever the broker ACL says. Returns the number of sessions closed."""
         self.registry.revoke(device_id)
+        if self.tickets is not None:
+            self.tickets.invalidate(device_id)
         return self._drop_device(device_id)
 
     def _reprovision_device(self, rec) -> int:
@@ -470,6 +460,8 @@ class UtilityEndpoint:
         (registry._reprovision: durable, and every ticket issued until now is refused). Then every live session and
         half-open handshake of the old record is dropped, as at revocation. Returns the sessions closed."""
         self.registry._reprovision(rec, self.now())
+        if self.tickets is not None:
+            self.tickets.invalidate(rec.device_id)
         return self._drop_device(rec.device_id)
 
     def _drop_device(self, device_id: bytes) -> int:
@@ -484,6 +476,7 @@ class UtilityEndpoint:
         return closed
 
     def active(self, device_id: bytes) -> bool:
+        self.state_guard()
         rec = self.registry.get(device_id)
         return rec is not None and rec.active
 
@@ -499,7 +492,7 @@ class UtilityEndpoint:
             self.static = static
         self.policy, info, closed = policy, policy.info(), 0
         for s in self.sessions.values():
-            if s.k_master and not ct_eq(s.policy_info, info):
+            if s.k_master and (not ct_eq(s.policy_info, info) or s.policy_digest != policy.digest()):
                 s.close()
                 closed += 1
         return closed
@@ -508,10 +501,12 @@ class UtilityEndpoint:
         """The device's live session, only if the device is active, the session belongs to the current policy and
         its chain has not ended: what the utility may seal commands and zone keys under, and accept status ACKs
         from."""
+        self.state_guard()
         s, rec = self.session_for(device_id), self.registry.get(device_id)
         if (s is None or rec is None or not rec.active or s.dclass != rec.dclass       # P1-1: the record's class
                 or s.provisioned_at != rec.provisioned_at                              # … and its provisioning
-                or not ct_eq(s.policy_info, self.policy.info()) or self.end_expired_chain(s)):
+                or not ct_eq(s.policy_info, self.policy.info()) or s.policy_digest != self.policy.digest()
+                or self.end_expired_chain(s)):
             return None
         return s
 
@@ -546,6 +541,7 @@ class UtilityEndpoint:
         return self.sessions.get(sid) if sid is not None else None
 
     def _profile_for(self, topic_id: bytes):
+        self.state_guard()
         rec = self.registry.get(topic_id)
         if rec is None or not rec.active:
             raise HandshakeError("unknown or revoked device")
@@ -559,7 +555,7 @@ class UtilityEndpoint:
         rec, prof = self._profile_for(topic_id)
         key = h(b"CH", topic_id, ch)
         cached = self._dup.get(key, now)
-        if cached is not None:
+        if cached is not None and topic_id in self._pending and self._pending[topic_id].request_hash == key:
             return cached
         try:
             tag, pk_e, ct_u, n_d, nonce, ct_body = dec(ch, 6)
@@ -589,14 +585,14 @@ class UtilityEndpoint:
         chain = now + prof.max_chain_age_s
         inner = enc([ct_d, self.policy.info(), prof.resume.value.encode(), u64(chain), u64(now)])
         ct_inner = aead.seal(prof.aead, k1, nonce2, inner, h(b"SH", ct_e, n_u))
-        th2 = h(ch, b"SH", ct_e, n_u, nonce2, ct_inner)
+        th2 = h(ch, b"SH", ct_e, n_u, nonce2, ct_inner, self.policy.digest())
         mk = keys.derive_master(th2, ss_e + ss_u + ss_d)
         mu = keys.mac_u(mk.kc_u, th2)
         self._expire_pending(now)
         session = Session(did, rec.dclass, pinfo, fw, prof.aead, mk.k_master, mk.sid, prof.resume, chain,
-                          provisioned_at=rec.provisioned_at)
+                          provisioned_at=rec.provisioned_at, policy_digest=self.policy.digest())
         self._pending.pop(did, None)                                         # one half-open per device
-        self._pending[did] = _Pending(session, mk.kc_d, th2, mu, now + prof.pending_ttl_s)
+        self._pending[did] = _Pending(session, mk.kc_d, th2, mu, now + prof.pending_ttl_s, key)
         sh = enc([b"SH", ct_e, n_u, nonce2, ct_inner, mu])
         self._dup.put(key, sh, now, prof.dup_window_s)
         return sh
@@ -622,13 +618,11 @@ class UtilityEndpoint:
             return
 
     def on_resume_hello(self, topic_id: bytes, rh: bytes) -> bytes:
-        """RH → RS. The 9 checks run in TicketIssuer.redeem; the ticket is consumed there, before RS exists (I-8)."""
+        """RH → RS. Validate current credential and binder without consuming; commit follows DF."""
         now = self.now()
         self._profile_for(topic_id)                                          # unknown/revoked: cheapest refusal
         key = h(b"RH", topic_id, rh)
         cached = self._dup.get(key, now)
-        if cached is not None:                                               # QoS 1 duplicate: identical RS
-            return cached
         if self.tickets is None:
             raise HandshakeError("resumption is not offered")
         try:
@@ -640,23 +634,25 @@ class UtilityEndpoint:
         if tag != b"RH" or len(n_d) != N_LEN:
             raise HandshakeError("unexpected message")
         t = self.tickets.redeem(blob=blob, topic_id=topic_id, claimed_id=did, policy_info=pinfo, fw_version=fw,
-                                mode=mode_b, pk_e=pk_e, binder=binder, binder_input=h(*f[:9]),
+                                mode=mode_b, pk_e=pk_e, binder=binder, binder_input=h(keys.SALT, *f[:9], self.policy.digest()),
                                 registry=self.registry, policy=self.policy, now=now)
+        if cached is not None and topic_id in self._pending and self._pending[topic_id].request_hash == key:
+            return cached
         try:
             ss_e, ct_e = hkem.encaps(pk_e) if t.resume_mode is ResumeMode.PSK_KEM else (b"", b"")
         except CryptoError as e:
             raise HandshakeError("resume hello carries an invalid ephemeral key") from e
         prof = self.policy.profile(t.dclass)
         n_u, utime_b, chain_b = random_bytes(N_LEN), u64(now), u64(t.chain_expires_at)
-        th = h(rh, b"RS", n_u, ct_e, utime_b, chain_b)
+        th = h(rh, b"RS", n_u, ct_e, utime_b, chain_b, self.policy.digest())
         mk = keys.derive_master(th, t.psk + ss_e)
         mu = keys.mac_u(mk.kc_u, th)
         session = Session(t.device_id, t.dclass, t.policy_info, t.fw_version, prof.aead, mk.k_master, mk.sid,
                           t.resume_mode, t.chain_expires_at,
-                          provisioned_at=self.registry.get(t.device_id).provisioned_at)
+                          provisioned_at=t.provisioned_at, policy_digest=t.policy_digest, resume_parent=t.blob)
         self._expire_pending(now)
         self._pending.pop(t.device_id, None)                                 # one half-open per device (CH or RH)
-        self._pending[t.device_id] = _Pending(session, mk.kc_d, th, mu, now + prof.pending_ttl_s)
+        self._pending[t.device_id] = _Pending(session, mk.kc_d, th, mu, now + prof.pending_ttl_s, key)
         rs = enc([b"RS", n_u, ct_e, utime_b, chain_b, mu])
         self._dup.put(key, rs, now, prof.dup_window_s)
         return rs
@@ -668,6 +664,10 @@ class UtilityEndpoint:
         cached = self._dup.get(key, now)
         if cached is not None:                       # identical DF: identical FIN, data not delivered twice
             session, final = cached
+            if (self.current_session(topic_id) is not session
+                    or (session.credential_handle and (self.tickets is None
+                        or self.tickets.store.get(session.credential_handle) is None))):
+                raise HandshakeError("completed handshake was superseded")
             return FinishedResult(session, final, replayed=True)
         self._expire_pending(now)
         pend = self._pending.get(topic_id)
@@ -682,7 +682,7 @@ class UtilityEndpoint:
             raise HandshakeError("device key confirmation failed")          # nothing in the bundle is touched
         del self._pending[topic_id]
         s = pend.session
-        if not ct_eq(s.policy_info, self.policy.info()):                    # M1: activated between SH and DF
+        if not ct_eq(s.policy_info, self.policy.info()) or s.policy_digest != self.policy.digest():                    # M1: activated between SH and DF
             s.close()
             raise HandshakeError("policy changed during the handshake: not installed, bundle not opened, "
                                  "no ticket; the device must handshake under the current policy")
@@ -692,12 +692,6 @@ class UtilityEndpoint:
         if s.provisioned_at != rec.provisioned_at:                           # re-provisioned since CH/RH
             s.close()
             raise HandshakeError("the device was re-provisioned during the handshake")
-        old = self._by_device.get(s.device_id)
-        if old is not None:                                                  # one live session per device
-            prev = self.sessions.pop(old, None)
-            if prev is not None:
-                prev.close()
-        self.sessions[s.sid], self._by_device[s.device_id] = s, s.sid
         result = FinishedResult(s, b"")
         acks = []
         try:
@@ -713,7 +707,13 @@ class UtilityEndpoint:
                 continue
             opened.append((aid, payload))
             acks.append(alert_ack(s, seq))
-        result.final = self._final(s, prof, acks, now)       # may fail (e.g. storing a new STEK): then nothing
+        result.final = self._final(s, prof, acks, now)       # may fail (credential/fence persistence): then nothing
+        old = self._by_device.get(s.device_id)
+        if old is not None:                                                  # one live session per device
+            prev = self.sessions.pop(old, None)
+            if prev is not None:
+                prev.close()
+        self.sessions[s.sid], self._by_device[s.device_id] = s, s.sid
         result.alerts = [(aid, p, self._dedup(s.device_id, aid)) for aid, p in opened]   # is recorded as seen
         self._dup.put(key, (s, result.final), now, prof.dup_window_s)
         return result
@@ -722,6 +722,8 @@ class UtilityEndpoint:
         """NT (new ticket, same chain expiry) for resumable classes; FIN otherwise (Master §9.4)."""
         ack_bundle = encode_bundle(acks)
         if self.tickets is None or prof.resume is ResumeMode.NONE:
+            if self.tickets is not None:
+                self.tickets.invalidate(s.device_id)
             return enc([b"FIN", mac(keys.fin_key(s.k_master), s.sid), ack_bundle])
         tid, blob, expires = self.tickets.issue(s, prof.ticket_lifetime_s, now)
         nonce = random_bytes(NONCE_LEN)
@@ -749,7 +751,7 @@ class UtilityEndpoint:
                 raise EnvelopeError(f"{reason} (resync hint already sent)")
             self._last_hint[who] = now
             raise UnknownSessionError(sid, reason)
-        if not ct_eq(s.policy_info, self.policy.info()):
+        if not ct_eq(s.policy_info, self.policy.info()) or s.policy_digest != self.policy.digest():
             raise EnvelopeError("session belongs to an old policy")
         aid, payload, seq = open_alert(self.policy, s, topic, env)
         return payload, alert_ack(s, seq), self._dedup(s.device_id, aid)

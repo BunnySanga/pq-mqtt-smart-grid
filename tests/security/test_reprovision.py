@@ -78,7 +78,7 @@ def test_a_key_change_ends_the_old_keys_session_ticket_and_commands(tmp_path):
     p.node.reprovision(replace(p.u.registry.get(D1), e2e_pk=kp.pk))      # same class: a replaced key
     assert p.u.current_session(D1) is None
     assert (svc.outcome(D1, sent), svc.outcome(D1, unsent)) == (b"UNKNOWN", b"CANCELLED")
-    with pytest.raises(TicketError, match="re-provisioned"):
+    with pytest.raises(TicketError, match="superseded|earlier provisioning|re-provisioned"):
         p.resume(old)                                                      # only the provisioning floor stops it
     sh = p.u.on_client_hello(D1, old.d.client_hello())                     # answered (encapsulated to the NEW key) …
     with pytest.raises((HandshakeError, CryptoError)):
@@ -242,7 +242,7 @@ def test_adding_a_registered_device_again_never_resets_its_provisioning(tmp_path
     p.u.registry.add(replace(p.u.registry.get(D1), max_packet=65536, provisioned_at=0))   # a max_packet update
     rec = p.u.registry.get(D1)
     assert (rec.provisioned_at, rec.max_packet) == (gen, 65536)
-    with pytest.raises(TicketError, match="re-provisioned"):
+    with pytest.raises(TicketError, match="superseded|earlier provisioning|re-provisioned"):
         p.resume(old)                                                      # before the fix: it resumed
     p.restart()
     assert p.u.registry.get(D1).provisioned_at == gen                     # durable

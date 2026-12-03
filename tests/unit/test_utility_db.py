@@ -8,8 +8,7 @@ import pytest
 from pqgrid.commands.codec import Command
 from pqgrid.commands.utility import QueuedCommand
 from pqgrid.persistence.atomic import atomic_write
-from pqgrid.persistence.utility_db import (SqlCommandStore, SqlRegistry, SqlStekTable, SqlUsedTickets, UtilityDB)
-from pqgrid.pasr.stek import ROTATION_S
+from pqgrid.persistence.utility_db import (SqlCommandStore, SqlRegistry, SqlCredentials, UtilityDB)
 from pqgrid.registry import DeviceRecord
 from pqgrid.suite.hkem import HybridKeyPair
 
@@ -28,28 +27,21 @@ def test_wal_full_sync_and_owner_only_file(path):
     assert stat.S_IMODE(os.stat(path).st_mode) == 0o600                    # it holds the STEK
 
 
-def test_stek_is_durable_before_use_and_retires(path):
+def test_no_stek_or_spent_ticket_table(path):
     db = UtilityDB(path)
-    st = SqlStekTable(db)
-    k0 = st.current(T0)
+    tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    assert "pasr_credentials" in tables and not {"stek", "used_tickets"} & tables
+
+
+
+def test_fence_survives_restart(path):
+    db = UtilityDB(path)
+    value = db._read_fence()
     db.close()
-    again = SqlStekTable(UtilityDB(path))                                  # restart
-    assert again.key(0, T0 + 1) == k0.key and again.current(T0 + 1).kid == 0
-    again.current(T0 + ROTATION_S)                                         # rotation persists kid 1
-    for day in range(2, 10):
-        again.current(T0 + day * ROTATION_S)                               # kid 0 retires and is deleted
-    kids = [r[0] for r in again.db.c.execute("SELECT kid FROM stek ORDER BY kid")]
-    assert 0 not in kids and kids == again.live_kids()
+    again = UtilityDB(path)
+    assert again._read_fence() > value
+    again.check_fence()
 
-
-def test_used_tickets_survive_restart_and_are_pruned(path):
-    used = SqlUsedTickets(UtilityDB(path))
-    assert used.consume(b"a" * 16, T0 + 10, T0) and not used.consume(b"a" * 16, T0 + 10, T0)
-    used.db.close()
-    again = SqlUsedTickets(UtilityDB(path))
-    assert not again.consume(b"a" * 16, T0 + 10, T0 + 1)                  # E-P4 at the store
-    assert again.consume(b"b" * 16, T0 + 999, T0 + 100)                    # prune ran: "a" expired
-    assert len(again) == 1
 
 
 def _q(did, seq, topic="t"):
@@ -118,11 +110,6 @@ def test_atomic_write_replaces_and_never_tears(tmp_path, monkeypatch):
 
 
 def test_an_empty_persistent_store_is_used_not_replaced(path):
-    """Regression (found by E-P4, slice 4): `used or UsedTickets()` replaced an EMPTY SQLite set (len 0) with an
-    in-memory one, so consumed tickets were forgotten at the next restart."""
     from pqgrid.pasr.tickets import TicketIssuer
-    db = UtilityDB(path)
-    used, stek = SqlUsedTickets(db), SqlStekTable(db)
-    assert len(used) == 0
-    issuer = TicketIssuer(stek, used)
-    assert issuer.used is used and issuer.stek is stek
+    store = SqlCredentials(UtilityDB(path))
+    assert len(store) == 0 and TicketIssuer(store).store is store

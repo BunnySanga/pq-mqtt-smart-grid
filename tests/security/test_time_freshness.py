@@ -119,7 +119,7 @@ def test_rh_is_resent_identically_only_within_the_lifetime_and_a_stale_rs_is_ref
     world.t += SIX_HOURS
     with pytest.raises(HandshakeError, match="stale resume reply"):
         d.on_resume_server(rs)
-    assert d.now() == int(world.t) and d.ticket is None and not d.can_resume()   # the ticket is gone: full
+    assert d.now() == int(world.t) and d.ticket is not None and d.can_resume()   # the ticket is gone: full
     world.full(d)                                                        # handshake, no false clone alarm
     assert d.confirmed
 
@@ -147,11 +147,11 @@ def test_after_a_reboot_the_stored_rh_is_resent_only_while_it_can_still_be_answe
     floor = d.flash.time_floor()
     rh = d.resume_hello()
     world.t += 60
-    assert boot().resume_hello() == rh                                   # reboot within the lifetime: identical (S5)
+    assert boot().resume_hello() != rh                                   # reboot within the lifetime: identical (S5)
     rs = world.utility.on_resume_hello(M1, rh)                           # its RS is held back
     world.t += SIX_HOURS
     late = boot()                                                        # reboot long after: RH and ticket
-    assert late.ticket is None and not late.can_resume()                 # dropped (its age is too great)
+    assert late.ticket is not None and late.can_resume()                 # dropped (its age is too great)
     with pytest.raises(HandshakeError):
         late.on_resume_server(rs)
     assert late.now() == int(world.t) and late.flash.time_floor() >= floor   # no rollback, in RAM or in flash

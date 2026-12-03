@@ -2,18 +2,18 @@
 
     K_B       = HKDF-Expand(HKDF-Extract(SALT, ss_U),        "early" ‖ H(pk_e, ct_U, n_D))   CH inner block
     K1        = HKDF-Expand(HKDF-Extract(SALT, ss_e ‖ ss_U), "k1"    ‖ H(CH))                SH inner block
-    K_master  = HKDF-Extract(salt = th2 = H(transcript), IKM = ss_e ‖ ss_U ‖ ss_D)             session root
+    K_master  = HKDF-Extract(salt = H(SALT, th2), IKM = ss_e ‖ ss_U ‖ ss_D)             session root
     kc_U, kc_D, sid, fin, key|<tier>|<dir>   = HKDF-Expand(K_master, label)
     MAC_U     = HMAC(kc_U, "U-finished" ‖ th2)
     MAC_D     = HMAC(kc_D, "D-finished" ‖ H(th2, MAC_U, H(bundle)))                            DR-044
 
 Resumption (Master §9.4, §9.5, §14; IMPLEMENTATION-ROADMAP §8.1):
-    psk       = HKDF-Expand(K_master, "res|" ‖ ticket_id)          sealed in the ticket, held by the device
+    psk       = HKDF-Expand(K_master, "res|" ‖ ticket_id)          stored per device at the utility and device
     K_binder  = HKDF-Expand(psk, "binder")                         RH binder (psk is already uniform: E19)
     K_nt      = HKDF-Expand(K_master, "new-ticket")                NT ticket delivery
-    K_master′ = HKDF-Extract(salt = th_R, IKM = psk ‖ [ss_e′])     then the same labels as above
+    K_master′ = HKDF-Extract(salt = H(SALT, th_R), IKM = psk ‖ [ss_e′])     then the same labels as above
 
-Every derived key has its own label (domain separation). The SALT separates v2.2 transcripts from v2.1's.
+Every derived key has its own label. SALT separates v3 from earlier schedules; transcript hashes also bind the complete policy digest.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 
 from ..suite.kdf import h, hkdf_expand, hkdf_extract, mac
 
-SALT = b"pqgrid/v2/hs"
+SALT = b"pqgrid/v3/stateful-pasr"
 SID_LEN = 8
 
 L_EARLY, L_K1 = b"early", b"k1"
@@ -47,7 +47,7 @@ def k1_key(ss_e: bytes, ss_u: bytes, ch: bytes) -> bytes:
 
 
 def derive_master(th2: bytes, ikm: bytes) -> MasterKeys:
-    k = hkdf_extract(th2, ikm)
+    k = hkdf_extract(h(SALT, th2), ikm)
     return MasterKeys(k, hkdf_expand(k, L_KC_U), hkdf_expand(k, L_KC_D), hkdf_expand(k, L_SID, SID_LEN))
 
 

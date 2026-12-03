@@ -1,5 +1,11 @@
 # Chapter 2: The Smart Grid and Its Messages
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can describe the world our project lives in:
 
 - which devices are in a smart grid, and how small their computers are;
@@ -17,9 +23,9 @@ collected in the word list at the end.
 
 - the design document, BalaMP-Master.md: §2.3 (constraints), §4.2 (gateway), §5 (device classes), §11 (tiers),
   §13.3 (set-point rates) and §22 (bandwidth, airtime, energy);
-- the Objective 1 results ([OBJECTIVE1-REPORT.md](<../objective 1/results/OBJECTIVE1-REPORT.md>), §5 and §6);
+- the Objective 1 results ([OBJECTIVE1-REPORT.md](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/results/OBJECTIVE1-REPORT.md>), §5 and §6);
 - the three policy classes of our build, used by both the live demo and the automated tests
-  ([tests/conftest.py](<../objective 1/tests/conftest.py>)).
+  ([tests/conftest.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/conftest.py>)).
 
 ---
 
@@ -136,8 +142,8 @@ is three post-quantum objects: one signature and two public keys.
 | **Total** | **12,194** | | | |
 
 The total is measured: the version-2 policy of the live run, scenario S8 [DOCKER]. The split is worked out from the
-policy's format in the code ([pqgrid/policy/codec.py](<../objective 1/pqgrid/policy/codec.py>) and
-[pqgrid/policy/signed.py](<../objective 1/pqgrid/policy/signed.py>)) [ANALYTICAL]. The CA certificate's size is what remains after
+policy's format in the code ([pqgrid/policy/codec.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/codec.py>) and
+[pqgrid/policy/signed.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/signed.py>)) [ANALYTICAL]. The CA certificate's size is what remains after
 the other parts, and every part adds up exactly to the measured total.
 
 So **the signature and the two public keys are 90% of the policy (11,024 B). The rulebook itself, its rules and
@@ -209,7 +215,7 @@ How a policy class is used, step by step:
 ### The policy classes in our build
 
 Our policy defines three policy classes. The live demo and the automated tests both use this same policy. It is built
-in one place, `DEFAULT_CLASSES` in [tests/conftest.py](<../objective 1/tests/conftest.py>).
+in one place, `DEFAULT_CLASSES` in [tests/conftest.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/conftest.py>).
 
 | Policy class | Plays the part of | Profile | Cipher for its messages | Takes commands? | Largest MQTT packet it accepts | How it reconnects |
 |---|---|---|---|---|---|---|
@@ -220,7 +226,7 @@ in one place, `DEFAULT_CLASSES` in [tests/conftest.py](<../objective 1/tests/con
 The live scenarios use `meter-0001` as a `smart_meter` and `der-0001` as a `der_ctrl`. `c2_meter` is used in the
 automated tests. The three were chosen so that both ciphers and both profiles get tested; they are examples.
 
-Each class has 21 settings ([pqgrid/policy/model.py](<../objective 1/pqgrid/policy/model.py>), `ClassProfile`). The main ones, in
+Each class has 21 settings ([pqgrid/policy/model.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/model.py>), `ClassProfile`). The main ones, in
 plain words:
 
 | Setting | What it means | In our classes |
@@ -317,7 +323,7 @@ bytes and radio time, not processor energy.**
 ## 2.6 The messages: what, how often, which tier
 
 Here is every kind of message in Objective 1. The examples are the ones from our live run
-([OBJECTIVE1-REPORT.md §5](<../objective 1/results/OBJECTIVE1-REPORT.md>)).
+([OBJECTIVE1-REPORT.md §5](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/results/OBJECTIVE1-REPORT.md>)).
 
 | Message | Direction | Example | How often | Tier |
 |---|---|---|---|---|
@@ -383,7 +389,7 @@ protection costs little in total.
 ### A reading: 64 bytes become a 108-byte MQTT packet
 
 Take a 64-byte reading on the topic `grid/smart_meter/meter-0001/telemetry`. The MQTT packet that carries it
-(a **PUBLISH**) is exactly 108 bytes [DOCKER]. The formula is in [pqgrid/mqtt/topics.py](<../objective 1/pqgrid/mqtt/topics.py>),
+(a **PUBLISH**) is exactly 108 bytes [DOCKER]. The formula is in [pqgrid/mqtt/topics.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/topics.py>),
 `publish_size`:
 
 | Bytes | Field | Why it is there |
@@ -421,7 +427,7 @@ Every tier pays this MQTT and TLS wrapping. The "+0 / +73 / +3,402" numbers from
 | CONTROL: command | 3,466 B | 3,504 B | 3,402 B, of which 3,309 B is the signature | Status ACK, 83 B, end to end from the device |
 | CONTROL: SETPOINT (within a GRANT) | 97 B | 135 B | — | A combined ACK for many set-points |
 
-All sizes are measured [DOCKER] ([OBJECTIVE1-REPORT.md §6](<../objective 1/results/OBJECTIVE1-REPORT.md>)). The same thing as a
+All sizes are measured [DOCKER] ([OBJECTIVE1-REPORT.md §6](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/results/OBJECTIVE1-REPORT.md>)). The same thing as a
 picture, MQTT packet sizes with one block per 100 bytes:
 
 ```
@@ -485,15 +491,15 @@ So post-quantum protection adds roughly 7 KB to a cold start [ANALYTICAL]: about
 ### When each part is paid
 
 - **TLS: at every connection.**
-  - If the device reconnects within 2 hours, it **resumes** with its session ticket: 3,613 B (4,438 B with CONNECT and
+  - In the historical two-hour-ticket experiment, an eligible reconnect **resumes** with its TLS credential: 3,613 B (4,438 B with CONNECT and
     new tickets) [DOCKER T5]. A resumed connection still runs the hybrid key exchange, so it is still post-quantum.
-  - After 2 hours the ticket has expired, and the device pays the full 6,262 B again (design document §10.5).
+  - After that experiment's ticket expires, it needs full TLS. Current eligibility also depends on authorization, context and server policy.
 - **End-to-end: only when the device has no session.**
   - That happens at the first start, after a reboot or power cut (the session keys live only in RAM), after a policy
     change, after the utility restarts, and when the session reaches its maximum age (7 days for our classes,
     `max_chain_age_s` in the policy).
   - A network drop alone does **not** need a new end-to-end handshake. The device keeps its session in RAM and
-    reconnects with TLS only ([pqgrid/mqtt/device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>)).
+    reconnects with TLS only ([pqgrid/mqtt/device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>)).
 
 **Careful with one phrase.** The report (Chapter 4) and Chapter 1 say "every reconnection is a full handshake". The
 precise version, for the viva: *every time the end-to-end session has to be set up again, it is a full 4,998-byte
@@ -601,7 +607,7 @@ signatures.
 | TLS record | One wrapped chunk of TLS data: 5-byte header + content-type byte + 16-byte tamper seal |
 | Connection cost | Bytes and time spent getting online, paid once per connection |
 | Per-message cost | Bytes each message adds |
-| Session ticket | A token from the broker for a cheaper TLS reconnect (valid 2 hours here) |
+| TLS session ticket | Broker credential for a cheaper reconnect; the old experiment observed a two-hour lifetime |
 | BATCH / PERSISTENT | Wake every few hours and send everything / stay connected |
 | Demand response (DR) | The utility asking a whole area to change its power use for a while |
 | Zone key | A key shared by the members of a demand-response zone |
@@ -655,7 +661,7 @@ Try to answer each one out loud before you read the answers below.
 9. About 11.3 KB: 6,262 B for TLS with the MQTT login and session tickets, plus 4,998 B for the end-to-end handshake.
    It is large because of the hybrid post-quantum key shares: 2,336 B in TLS and 4,576 B (92%) in the end-to-end
    handshake.
-10. No. The end-to-end session stays in RAM; the meter reconnects with TLS only (resumed if within 2 hours). The
+10. No. The end-to-end session stays in RAM; the meter reconnects with TLS only (resumed if its credential remains eligible). The
     end-to-end handshake repeats only after a reboot or power cut, a policy change, a utility restart, or when the
     session reaches its 7-day maximum age.
 11. 97–98% (about 0.44–0.62 MB a day against 15 KB of readings) [ANALYTICAL]. The fixes: BATCH (wake only a few

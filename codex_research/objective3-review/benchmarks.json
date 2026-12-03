@@ -1,0 +1,5772 @@
+{
+  "source_sha256": "2f79db33321aa7791238ca76e346286c2b3fb1a97a664fe91ca0e88803af873d",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "cryptography": "51.0.0",
+  "pyopenssl": "26.5.1",
+  "openssl_client": "OpenSSL 4.1.1 1 Dec 2026",
+  "openssl_system": "OpenSSL 3.5.9 29 Sep 2026",
+  "cpu_count": 9,
+  "method": "same-build NONE/full control versus PSK_KEM/full, PSK_KEM/resume and PSK-only comparison; no existing reports changed",
+  "limitations": [
+    "Python tracemalloc excludes native crypto and OS allocations; not MCU RAM",
+    "FlashSim writes/erases are modeled counts, not hardware time or endurance",
+    "Loopback relay measures TLS stream bytes; no WAN, IP/TCP headers or radio energy",
+    "Broker CPU, fleet concurrency, percentiles beyond sample support and outage recovery unmeasured",
+    "No probabilistic security score or proof inferred from testing"
+  ],
+  "local": [
+    {
+      "mode": "NONE",
+      "resume": false,
+      "samples": {
+        "boot_and_e2e_ms": {
+          "n": 100,
+          "median": 2.292262,
+          "mean": 2.4547448,
+          "p95": 3.653965,
+          "min": 1.774404,
+          "max": 4.7021
+        },
+        "e2e_only_ms": {
+          "n": 100,
+          "median": 2.2149725,
+          "mean": 2.36475344,
+          "p95": 3.557104,
+          "min": 1.721035,
+          "max": 4.599769
+        },
+        "boot_ms": {
+          "n": 100,
+          "median": 0.08672250000000001,
+          "mean": 0.08999135999999999,
+          "p95": 0.1978,
+          "min": 0.050835,
+          "max": 0.387254
+        },
+        "process_cpu_ms": {
+          "n": 100,
+          "median": 2.294125,
+          "mean": 2.4565042200000002,
+          "p95": 3.656149,
+          "min": 1.776097,
+          "max": 4.704074
+        },
+        "programmed_flash_bytes": {
+          "n": 100,
+          "median": 0.0,
+          "mean": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "erased_pages": {
+          "n": 100,
+          "median": 0.0,
+          "mean": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "utility_fenced_transactions": {
+          "n": 100,
+          "median": 1.0,
+          "mean": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "raw_samples": [
+        {
+          "boot_and_e2e_ms": 1.842031,
+          "e2e_only_ms": 1.789072,
+          "boot_ms": 0.052959,
+          "process_cpu_ms": 1.843633,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.821542,
+          "e2e_only_ms": 1.770076,
+          "boot_ms": 0.051466,
+          "process_cpu_ms": 1.823285,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.325244,
+          "e2e_only_ms": 2.272836,
+          "boot_ms": 0.052408,
+          "process_cpu_ms": 2.327146,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.993344,
+          "e2e_only_ms": 1.940555,
+          "boot_ms": 0.052789,
+          "process_cpu_ms": 1.995006,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.90667,
+          "e2e_only_ms": 2.853651,
+          "boot_ms": 0.053019,
+          "process_cpu_ms": 2.908302,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.310115,
+          "e2e_only_ms": 2.254842,
+          "boot_ms": 0.055273,
+          "process_cpu_ms": 2.311809,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.03422,
+          "e2e_only_ms": 1.982213,
+          "boot_ms": 0.052007,
+          "process_cpu_ms": 2.035853,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.151669,
+          "e2e_only_ms": 2.09884,
+          "boot_ms": 0.052829,
+          "process_cpu_ms": 2.153412,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.774404,
+          "e2e_only_ms": 1.721035,
+          "boot_ms": 0.053369,
+          "process_cpu_ms": 1.776097,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.877337,
+          "e2e_only_ms": 1.748336,
+          "boot_ms": 0.129001,
+          "process_cpu_ms": 1.87891,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.240786,
+          "e2e_only_ms": 2.189951,
+          "boot_ms": 0.050835,
+          "process_cpu_ms": 2.242238,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.785896,
+          "e2e_only_ms": 1.733638,
+          "boot_ms": 0.052258,
+          "process_cpu_ms": 1.787388,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.358164,
+          "e2e_only_ms": 2.306938,
+          "boot_ms": 0.051226,
+          "process_cpu_ms": 2.359918,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.620751,
+          "e2e_only_ms": 4.56658,
+          "boot_ms": 0.054171,
+          "process_cpu_ms": 4.623075,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.223464,
+          "e2e_only_ms": 2.133175,
+          "boot_ms": 0.090289,
+          "process_cpu_ms": 2.225236,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.961865,
+          "e2e_only_ms": 1.903616,
+          "boot_ms": 0.058249,
+          "process_cpu_ms": 1.963687,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.473941,
+          "e2e_only_ms": 2.415612,
+          "boot_ms": 0.058329,
+          "process_cpu_ms": 2.475934,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.965742,
+          "e2e_only_ms": 1.907283,
+          "boot_ms": 0.058459,
+          "process_cpu_ms": 1.967625,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.091266,
+          "e2e_only_ms": 2.00247,
+          "boot_ms": 0.088796,
+          "process_cpu_ms": 2.09308,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.983686,
+          "e2e_only_ms": 1.9268,
+          "boot_ms": 0.056886,
+          "process_cpu_ms": 1.985368,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.021175,
+          "e2e_only_ms": 1.967565,
+          "boot_ms": 0.05361,
+          "process_cpu_ms": 2.022828,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.025113,
+          "e2e_only_ms": 1.971082,
+          "boot_ms": 0.054031,
+          "process_cpu_ms": 2.026796,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.191674,
+          "e2e_only_ms": 2.138625,
+          "boot_ms": 0.053049,
+          "process_cpu_ms": 2.193447,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.890582,
+          "e2e_only_ms": 1.837142,
+          "boot_ms": 0.05344,
+          "process_cpu_ms": 1.892275,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.310146,
+          "e2e_only_ms": 2.257227,
+          "boot_ms": 0.052919,
+          "process_cpu_ms": 2.312028,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.13047,
+          "e2e_only_ms": 2.075607,
+          "boot_ms": 0.054863,
+          "process_cpu_ms": 2.132463,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.595809,
+          "e2e_only_ms": 2.541627,
+          "boot_ms": 0.054182,
+          "process_cpu_ms": 2.597501,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.076828,
+          "e2e_only_ms": 2.990326,
+          "boot_ms": 0.086502,
+          "process_cpu_ms": 3.079282,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.334471,
+          "e2e_only_ms": 2.280159,
+          "boot_ms": 0.054312,
+          "process_cpu_ms": 2.336203,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.165846,
+          "e2e_only_ms": 2.111033,
+          "boot_ms": 0.054813,
+          "process_cpu_ms": 2.153973,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.147271,
+          "e2e_only_ms": 2.060248,
+          "boot_ms": 0.087023,
+          "process_cpu_ms": 2.148894,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.282864,
+          "e2e_only_ms": 2.225047,
+          "boot_ms": 0.057817,
+          "process_cpu_ms": 2.285138,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.996359,
+          "e2e_only_ms": 2.881064,
+          "boot_ms": 0.115295,
+          "process_cpu_ms": 2.998072,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.496664,
+          "e2e_only_ms": 2.437694,
+          "boot_ms": 0.05897,
+          "process_cpu_ms": 2.498366,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.071399,
+          "e2e_only_ms": 1.981621,
+          "boot_ms": 0.089778,
+          "process_cpu_ms": 2.073563,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.300427,
+          "e2e_only_ms": 2.212563,
+          "boot_ms": 0.087864,
+          "process_cpu_ms": 2.3025,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.386207,
+          "e2e_only_ms": 2.330032,
+          "boot_ms": 0.056175,
+          "process_cpu_ms": 2.388392,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.110253,
+          "e2e_only_ms": 2.020435,
+          "boot_ms": 0.089818,
+          "process_cpu_ms": 2.112095,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.284097,
+          "e2e_only_ms": 2.228403,
+          "boot_ms": 0.055694,
+          "process_cpu_ms": 2.28575,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.047004,
+          "e2e_only_ms": 1.954601,
+          "boot_ms": 0.092403,
+          "process_cpu_ms": 2.049428,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.518905,
+          "e2e_only_ms": 2.401876,
+          "boot_ms": 0.117029,
+          "process_cpu_ms": 2.520659,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.508036,
+          "e2e_only_ms": 2.45175,
+          "boot_ms": 0.056286,
+          "process_cpu_ms": 2.509788,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.659668,
+          "e2e_only_ms": 2.497766,
+          "boot_ms": 0.161902,
+          "process_cpu_ms": 2.661481,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.236508,
+          "e2e_only_ms": 2.180443,
+          "boot_ms": 0.056065,
+          "process_cpu_ms": 2.238231,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.491783,
+          "e2e_only_ms": 3.310584,
+          "boot_ms": 0.181199,
+          "process_cpu_ms": 3.493885,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.185242,
+          "e2e_only_ms": 2.085786,
+          "boot_ms": 0.099456,
+          "process_cpu_ms": 2.187065,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.208085,
+          "e2e_only_ms": 2.010285,
+          "boot_ms": 0.1978,
+          "process_cpu_ms": 2.210389,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.277644,
+          "e2e_only_ms": 2.184621,
+          "boot_ms": 0.093023,
+          "process_cpu_ms": 2.279377,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.94497,
+          "e2e_only_ms": 2.888184,
+          "boot_ms": 0.056786,
+          "process_cpu_ms": 2.946574,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.068384,
+          "e2e_only_ms": 1.969529,
+          "boot_ms": 0.098855,
+          "process_cpu_ms": 2.070056,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.226118,
+          "e2e_only_ms": 1.99159,
+          "boot_ms": 0.234528,
+          "process_cpu_ms": 2.228593,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.416664,
+          "e2e_only_ms": 2.319222,
+          "boot_ms": 0.097442,
+          "process_cpu_ms": 2.418367,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.406634,
+          "e2e_only_ms": 3.316566,
+          "boot_ms": 0.090068,
+          "process_cpu_ms": 3.408556,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.817644,
+          "e2e_only_ms": 2.721744,
+          "boot_ms": 0.0959,
+          "process_cpu_ms": 2.819777,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.817082,
+          "e2e_only_ms": 2.717416,
+          "boot_ms": 0.099666,
+          "process_cpu_ms": 2.818735,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.118257,
+          "e2e_only_ms": 2.023971,
+          "boot_ms": 0.094286,
+          "process_cpu_ms": 2.119869,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.380988,
+          "e2e_only_ms": 2.294045,
+          "boot_ms": 0.086943,
+          "process_cpu_ms": 2.383001,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.37704,
+          "e2e_only_ms": 2.3182,
+          "boot_ms": 0.05884,
+          "process_cpu_ms": 2.379114,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.086988,
+          "e2e_only_ms": 1.992552,
+          "boot_ms": 0.094436,
+          "process_cpu_ms": 2.089193,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.163709,
+          "e2e_only_ms": 3.106783,
+          "boot_ms": 0.056926,
+          "process_cpu_ms": 3.165743,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.39827,
+          "e2e_only_ms": 2.30698,
+          "boot_ms": 0.09129,
+          "process_cpu_ms": 2.400243,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.255273,
+          "e2e_only_ms": 2.196804,
+          "boot_ms": 0.058469,
+          "process_cpu_ms": 2.257016,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.725872,
+          "e2e_only_ms": 2.616718,
+          "boot_ms": 0.109154,
+          "process_cpu_ms": 2.727514,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.361892,
+          "e2e_only_ms": 2.266954,
+          "boot_ms": 0.094938,
+          "process_cpu_ms": 2.364616,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.550584,
+          "e2e_only_ms": 2.31834,
+          "boot_ms": 0.232244,
+          "process_cpu_ms": 2.552678,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.82125,
+          "e2e_only_ms": 2.590399,
+          "boot_ms": 0.230851,
+          "process_cpu_ms": 2.822932,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.474302,
+          "e2e_only_ms": 2.417155,
+          "boot_ms": 0.057147,
+          "process_cpu_ms": 2.476275,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.218975,
+          "e2e_only_ms": 2.11425,
+          "boot_ms": 0.104725,
+          "process_cpu_ms": 2.220648,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.090916,
+          "e2e_only_ms": 1.994085,
+          "boot_ms": 0.096831,
+          "process_cpu_ms": 2.092698,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.475585,
+          "e2e_only_ms": 2.404392,
+          "boot_ms": 0.071193,
+          "process_cpu_ms": 2.479,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.347675,
+          "e2e_only_ms": 2.217382,
+          "boot_ms": 0.130293,
+          "process_cpu_ms": 2.349508,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.517552,
+          "e2e_only_ms": 2.460786,
+          "boot_ms": 0.056766,
+          "process_cpu_ms": 2.519956,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.301649,
+          "e2e_only_ms": 2.113237,
+          "boot_ms": 0.188412,
+          "process_cpu_ms": 2.303673,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.057423,
+          "e2e_only_ms": 1.96467,
+          "boot_ms": 0.092753,
+          "process_cpu_ms": 2.059337,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.15737,
+          "e2e_only_ms": 2.101416,
+          "boot_ms": 0.055954,
+          "process_cpu_ms": 2.159103,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.972365,
+          "e2e_only_ms": 1.886204,
+          "boot_ms": 0.086161,
+          "process_cpu_ms": 1.974217,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.358135,
+          "e2e_only_ms": 2.270742,
+          "boot_ms": 0.087393,
+          "process_cpu_ms": 2.360439,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.279498,
+          "e2e_only_ms": 2.222211,
+          "boot_ms": 0.057287,
+          "process_cpu_ms": 2.281331,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.153673,
+          "e2e_only_ms": 2.062843,
+          "boot_ms": 0.09083,
+          "process_cpu_ms": 2.155577,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.078843,
+          "e2e_only_ms": 2.02342,
+          "boot_ms": 0.055423,
+          "process_cpu_ms": 2.080405,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.337467,
+          "e2e_only_ms": 2.049158,
+          "boot_ms": 0.288309,
+          "process_cpu_ms": 2.33927,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.172027,
+          "e2e_only_ms": 2.080416,
+          "boot_ms": 0.091611,
+          "process_cpu_ms": 2.173821,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.903435,
+          "e2e_only_ms": 1.848041,
+          "boot_ms": 0.055394,
+          "process_cpu_ms": 1.905198,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.251936,
+          "e2e_only_ms": 2.164212,
+          "boot_ms": 0.087724,
+          "process_cpu_ms": 2.253609,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.368985,
+          "e2e_only_ms": 2.313731,
+          "boot_ms": 0.055254,
+          "process_cpu_ms": 2.370798,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.99757,
+          "e2e_only_ms": 2.902783,
+          "boot_ms": 0.094787,
+          "process_cpu_ms": 2.999272,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.957507,
+          "e2e_only_ms": 1.865776,
+          "boot_ms": 0.091731,
+          "process_cpu_ms": 1.95916,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.922712,
+          "e2e_only_ms": 1.865515,
+          "boot_ms": 0.057197,
+          "process_cpu_ms": 1.924415,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.10417,
+          "e2e_only_ms": 2.016316,
+          "boot_ms": 0.087854,
+          "process_cpu_ms": 2.106054,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.347946,
+          "e2e_only_ms": 2.250614,
+          "boot_ms": 0.097332,
+          "process_cpu_ms": 2.349878,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.571524,
+          "e2e_only_ms": 2.474342,
+          "boot_ms": 0.097182,
+          "process_cpu_ms": 2.573297,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.846214,
+          "e2e_only_ms": 3.740497,
+          "boot_ms": 0.105717,
+          "process_cpu_ms": 3.84951,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.568944,
+          "e2e_only_ms": 4.499745,
+          "boot_ms": 0.069199,
+          "process_cpu_ms": 4.571428,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.7021,
+          "e2e_only_ms": 4.599769,
+          "boot_ms": 0.102331,
+          "process_cpu_ms": 4.704074,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.850262,
+          "e2e_only_ms": 3.777677,
+          "boot_ms": 0.072585,
+          "process_cpu_ms": 3.852294,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.144236,
+          "e2e_only_ms": 2.014313,
+          "boot_ms": 0.129923,
+          "process_cpu_ms": 2.146059,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.379764,
+          "e2e_only_ms": 3.275749,
+          "boot_ms": 0.104015,
+          "process_cpu_ms": 3.381376,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.764373,
+          "e2e_only_ms": 2.700223,
+          "boot_ms": 0.06415,
+          "process_cpu_ms": 2.766257,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.653965,
+          "e2e_only_ms": 3.557104,
+          "boot_ms": 0.096861,
+          "process_cpu_ms": 3.656149,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.515096,
+          "e2e_only_ms": 3.127842,
+          "boot_ms": 0.387254,
+          "process_cpu_ms": 3.516888,
+          "programmed_flash_bytes": 0,
+          "erased_pages": 0,
+          "utility_fenced_transactions": 1
+        }
+      ],
+      "python_allocations": {
+        "peak_increment_bytes": {
+          "n": 5,
+          "median": 20560,
+          "mean": 20571.2,
+          "p95": 20616,
+          "min": 20560,
+          "max": 20616
+        },
+        "retained_increment_bytes": {
+          "n": 5,
+          "median": 6738,
+          "mean": 7037.2,
+          "p95": 7954,
+          "min": 6354,
+          "max": 7954
+        }
+      },
+      "e2e_message_bytes": [
+        2493,
+        2412,
+        46,
+        47
+      ],
+      "e2e_total_bytes": 4998,
+      "e2e_messages": 4,
+      "e2e_round_trips_until_final_confirmation": 2,
+      "flash_live_bytes": 24,
+      "device_e2e_credential_record_bytes": 0,
+      "utility_credential_encoded_bytes": 0,
+      "utility_current_credential_rows": 0,
+      "utility_credential_table_and_index_pages_bytes": {
+        "pasr_credentials": 4096,
+        "sqlite_autoindex_pasr_credentials_1": 4096,
+        "sqlite_autoindex_pasr_credentials_2": 4096
+      },
+      "flash_reserved_bytes": 32768
+    },
+    {
+      "mode": "PSK_KEM",
+      "resume": false,
+      "samples": {
+        "boot_and_e2e_ms": {
+          "n": 100,
+          "median": 2.6820500000000003,
+          "mean": 2.97378964,
+          "p95": 4.335559,
+          "min": 2.107206,
+          "max": 7.333368
+        },
+        "e2e_only_ms": {
+          "n": 100,
+          "median": 2.4518695,
+          "mean": 2.72972277,
+          "p95": 4.17557,
+          "min": 1.958198,
+          "max": 7.188337
+        },
+        "boot_ms": {
+          "n": 100,
+          "median": 0.1798505,
+          "mean": 0.24406687,
+          "p95": 0.495876,
+          "min": 0.141504,
+          "max": 2.689344
+        },
+        "process_cpu_ms": {
+          "n": 100,
+          "median": 2.6838375,
+          "mean": 2.97511041,
+          "p95": 4.337923,
+          "min": 2.108859,
+          "max": 7.336102
+        },
+        "programmed_flash_bytes": {
+          "n": 100,
+          "median": 422.0,
+          "mean": 422,
+          "p95": 422,
+          "min": 422,
+          "max": 422
+        },
+        "erased_pages": {
+          "n": 100,
+          "median": 4.0,
+          "mean": 4,
+          "p95": 4,
+          "min": 4,
+          "max": 4
+        },
+        "utility_fenced_transactions": {
+          "n": 100,
+          "median": 1.0,
+          "mean": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "raw_samples": [
+        {
+          "boot_and_e2e_ms": 2.204097,
+          "e2e_only_ms": 2.012339,
+          "boot_ms": 0.191758,
+          "process_cpu_ms": 2.20575,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.673212,
+          "e2e_only_ms": 3.51664,
+          "boot_ms": 0.156572,
+          "process_cpu_ms": 3.675434,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 7.261343,
+          "e2e_only_ms": 4.571999,
+          "boot_ms": 2.689344,
+          "process_cpu_ms": 7.263937,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 6.176602,
+          "e2e_only_ms": 5.995344,
+          "boot_ms": 0.181258,
+          "process_cpu_ms": 6.179216,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.737179,
+          "e2e_only_ms": 4.211417,
+          "boot_ms": 0.525762,
+          "process_cpu_ms": 4.739763,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.761659,
+          "e2e_only_ms": 2.588355,
+          "boot_ms": 0.173304,
+          "process_cpu_ms": 2.763302,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.472258,
+          "e2e_only_ms": 2.240134,
+          "boot_ms": 0.232124,
+          "process_cpu_ms": 2.474722,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.335559,
+          "e2e_only_ms": 4.17557,
+          "boot_ms": 0.159989,
+          "process_cpu_ms": 4.337923,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.039277,
+          "e2e_only_ms": 2.62863,
+          "boot_ms": 0.410647,
+          "process_cpu_ms": 3.04149,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.660515,
+          "e2e_only_ms": 4.4915,
+          "boot_ms": 0.169015,
+          "process_cpu_ms": 4.662208,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.269846,
+          "e2e_only_ms": 4.112231,
+          "boot_ms": 0.157615,
+          "process_cpu_ms": 4.272249,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.093927,
+          "e2e_only_ms": 3.930191,
+          "boot_ms": 0.163736,
+          "process_cpu_ms": 4.096151,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.665118,
+          "e2e_only_ms": 2.510319,
+          "boot_ms": 0.154799,
+          "process_cpu_ms": 2.667202,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.628758,
+          "e2e_only_ms": 3.373251,
+          "boot_ms": 0.255507,
+          "process_cpu_ms": 3.630721,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.996928,
+          "e2e_only_ms": 2.665599,
+          "boot_ms": 0.331329,
+          "process_cpu_ms": 2.998631,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.753643,
+          "e2e_only_ms": 2.487186,
+          "boot_ms": 0.266457,
+          "process_cpu_ms": 2.756539,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.179048,
+          "e2e_only_ms": 2.395465,
+          "boot_ms": 0.783583,
+          "process_cpu_ms": 3.181071,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.890217,
+          "e2e_only_ms": 3.196511,
+          "boot_ms": 0.693706,
+          "process_cpu_ms": 3.893401,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.500127,
+          "e2e_only_ms": 2.3465,
+          "boot_ms": 0.153627,
+          "process_cpu_ms": 2.487974,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.297942,
+          "e2e_only_ms": 2.132083,
+          "boot_ms": 0.165859,
+          "process_cpu_ms": 2.299806,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.546357,
+          "e2e_only_ms": 2.26954,
+          "boot_ms": 0.276817,
+          "process_cpu_ms": 2.54823,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.750748,
+          "e2e_only_ms": 2.599105,
+          "boot_ms": 0.151643,
+          "process_cpu_ms": 2.752431,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.37144,
+          "e2e_only_ms": 2.223323,
+          "boot_ms": 0.148117,
+          "process_cpu_ms": 2.373433,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.727282,
+          "e2e_only_ms": 3.503204,
+          "boot_ms": 0.224078,
+          "process_cpu_ms": 3.729876,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.491775,
+          "e2e_only_ms": 2.331666,
+          "boot_ms": 0.160109,
+          "process_cpu_ms": 2.493457,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.030461,
+          "e2e_only_ms": 2.714731,
+          "boot_ms": 0.31573,
+          "process_cpu_ms": 3.032494,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.98846,
+          "e2e_only_ms": 3.718395,
+          "boot_ms": 0.270065,
+          "process_cpu_ms": 3.994611,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.848571,
+          "e2e_only_ms": 2.693993,
+          "boot_ms": 0.154578,
+          "process_cpu_ms": 2.850364,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.739788,
+          "e2e_only_ms": 2.594347,
+          "boot_ms": 0.145441,
+          "process_cpu_ms": 2.741931,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.577324,
+          "e2e_only_ms": 2.422335,
+          "boot_ms": 0.154989,
+          "process_cpu_ms": 2.579128,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.129397,
+          "e2e_only_ms": 1.982673,
+          "boot_ms": 0.146724,
+          "process_cpu_ms": 2.131251,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.653948,
+          "e2e_only_ms": 2.394864,
+          "boot_ms": 0.259084,
+          "process_cpu_ms": 2.655991,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.680908,
+          "e2e_only_ms": 2.438475,
+          "boot_ms": 0.242433,
+          "process_cpu_ms": 2.68262,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.107206,
+          "e2e_only_ms": 1.958198,
+          "boot_ms": 0.149008,
+          "process_cpu_ms": 2.108859,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.585149,
+          "e2e_only_ms": 2.443645,
+          "boot_ms": 0.141504,
+          "process_cpu_ms": 2.586752,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.644159,
+          "e2e_only_ms": 2.497044,
+          "boot_ms": 0.147115,
+          "process_cpu_ms": 2.645892,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.620565,
+          "e2e_only_ms": 2.427314,
+          "boot_ms": 0.193251,
+          "process_cpu_ms": 2.622859,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.476323,
+          "e2e_only_ms": 3.195539,
+          "boot_ms": 0.280784,
+          "process_cpu_ms": 3.478417,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.863388,
+          "e2e_only_ms": 2.718147,
+          "boot_ms": 0.145241,
+          "process_cpu_ms": 2.865352,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.499609,
+          "e2e_only_ms": 2.342997,
+          "boot_ms": 0.156612,
+          "process_cpu_ms": 2.501884,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.84352,
+          "e2e_only_ms": 3.640801,
+          "boot_ms": 0.202719,
+          "process_cpu_ms": 3.845593,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.246917,
+          "e2e_only_ms": 2.093581,
+          "boot_ms": 0.153336,
+          "process_cpu_ms": 2.24859,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.391919,
+          "e2e_only_ms": 2.248981,
+          "boot_ms": 0.142938,
+          "process_cpu_ms": 2.3938,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.617479,
+          "e2e_only_ms": 2.470014,
+          "boot_ms": 0.147465,
+          "process_cpu_ms": 2.619342,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.561745,
+          "e2e_only_ms": 2.415262,
+          "boot_ms": 0.146483,
+          "process_cpu_ms": 2.563538,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.970958,
+          "e2e_only_ms": 3.821018,
+          "boot_ms": 0.14994,
+          "process_cpu_ms": 3.97272,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.690385,
+          "e2e_only_ms": 2.334641,
+          "boot_ms": 0.355744,
+          "process_cpu_ms": 2.692059,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.333629,
+          "e2e_only_ms": 2.183609,
+          "boot_ms": 0.15002,
+          "process_cpu_ms": 2.335302,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.900669,
+          "e2e_only_ms": 2.690176,
+          "boot_ms": 0.210493,
+          "process_cpu_ms": 2.902842,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.272756,
+          "e2e_only_ms": 2.114851,
+          "boot_ms": 0.157905,
+          "process_cpu_ms": 2.27528,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.300166,
+          "e2e_only_ms": 2.156709,
+          "boot_ms": 0.143457,
+          "process_cpu_ms": 2.301709,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.637417,
+          "e2e_only_ms": 2.487437,
+          "boot_ms": 0.14998,
+          "process_cpu_ms": 2.616207,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.375277,
+          "e2e_only_ms": 2.231198,
+          "boot_ms": 0.144079,
+          "process_cpu_ms": 2.376999,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.008409,
+          "e2e_only_ms": 2.802294,
+          "boot_ms": 0.206115,
+          "process_cpu_ms": 3.010052,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.825178,
+          "e2e_only_ms": 2.676721,
+          "boot_ms": 0.148457,
+          "process_cpu_ms": 2.827151,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.328768,
+          "e2e_only_ms": 3.112584,
+          "boot_ms": 0.216184,
+          "process_cpu_ms": 3.330592,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.309393,
+          "e2e_only_ms": 2.165705,
+          "boot_ms": 0.143688,
+          "process_cpu_ms": 2.311097,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.262557,
+          "e2e_only_ms": 2.111144,
+          "boot_ms": 0.151413,
+          "process_cpu_ms": 2.264309,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.429238,
+          "e2e_only_ms": 2.281572,
+          "boot_ms": 0.147666,
+          "process_cpu_ms": 2.431271,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.125971,
+          "e2e_only_ms": 1.978446,
+          "boot_ms": 0.147525,
+          "process_cpu_ms": 2.127663,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.763542,
+          "e2e_only_ms": 2.559982,
+          "boot_ms": 0.20356,
+          "process_cpu_ms": 2.765515,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.034899,
+          "e2e_only_ms": 2.863349,
+          "boot_ms": 0.17155,
+          "process_cpu_ms": 3.037453,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.251892,
+          "e2e_only_ms": 3.756016,
+          "boot_ms": 0.495876,
+          "process_cpu_ms": 4.253766,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.590419,
+          "e2e_only_ms": 2.437142,
+          "boot_ms": 0.153277,
+          "process_cpu_ms": 2.592382,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.459624,
+          "e2e_only_ms": 2.257306,
+          "boot_ms": 0.202318,
+          "process_cpu_ms": 2.461647,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.282602,
+          "e2e_only_ms": 2.994454,
+          "boot_ms": 0.288148,
+          "process_cpu_ms": 3.284405,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.042654,
+          "e2e_only_ms": 2.160326,
+          "boot_ms": 0.882328,
+          "process_cpu_ms": 3.044536,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.562784,
+          "e2e_only_ms": 3.411612,
+          "boot_ms": 0.151172,
+          "process_cpu_ms": 3.564607,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 7.333368,
+          "e2e_only_ms": 7.188337,
+          "boot_ms": 0.145031,
+          "process_cpu_ms": 7.336102,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.645852,
+          "e2e_only_ms": 2.402467,
+          "boot_ms": 0.243385,
+          "process_cpu_ms": 2.648046,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.964718,
+          "e2e_only_ms": 2.806292,
+          "boot_ms": 0.158426,
+          "process_cpu_ms": 2.966621,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.509848,
+          "e2e_only_ms": 2.326416,
+          "boot_ms": 0.183432,
+          "process_cpu_ms": 2.491372,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.070706,
+          "e2e_only_ms": 2.918432,
+          "boot_ms": 0.152274,
+          "process_cpu_ms": 3.072299,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.615135,
+          "e2e_only_ms": 2.45231,
+          "boot_ms": 0.162825,
+          "process_cpu_ms": 2.617449,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.683192,
+          "e2e_only_ms": 2.452601,
+          "boot_ms": 0.230591,
+          "process_cpu_ms": 2.685055,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.796143,
+          "e2e_only_ms": 2.52153,
+          "boot_ms": 0.274613,
+          "process_cpu_ms": 2.798326,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.097005,
+          "e2e_only_ms": 2.904195,
+          "boot_ms": 0.19281,
+          "process_cpu_ms": 3.098647,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.493648,
+          "e2e_only_ms": 2.287413,
+          "boot_ms": 0.206235,
+          "process_cpu_ms": 2.495311,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.652666,
+          "e2e_only_ms": 2.400805,
+          "boot_ms": 0.251861,
+          "process_cpu_ms": 2.646723,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.70358,
+          "e2e_only_ms": 2.451429,
+          "boot_ms": 0.252151,
+          "process_cpu_ms": 2.705353,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.321728,
+          "e2e_only_ms": 2.175504,
+          "boot_ms": 0.146224,
+          "process_cpu_ms": 2.323911,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.553439,
+          "e2e_only_ms": 2.277274,
+          "boot_ms": 0.276165,
+          "process_cpu_ms": 2.549191,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.356771,
+          "e2e_only_ms": 2.162489,
+          "boot_ms": 0.194282,
+          "process_cpu_ms": 2.358996,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.406214,
+          "e2e_only_ms": 2.257076,
+          "boot_ms": 0.149138,
+          "process_cpu_ms": 2.407908,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.345552,
+          "e2e_only_ms": 2.132784,
+          "boot_ms": 0.212768,
+          "process_cpu_ms": 2.348005,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.525577,
+          "e2e_only_ms": 2.374445,
+          "boot_ms": 0.151132,
+          "process_cpu_ms": 2.527431,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.181673,
+          "e2e_only_ms": 2.998621,
+          "boot_ms": 0.183052,
+          "process_cpu_ms": 3.183666,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.414871,
+          "e2e_only_ms": 2.183209,
+          "boot_ms": 0.231662,
+          "process_cpu_ms": 2.416994,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.366821,
+          "e2e_only_ms": 2.216981,
+          "boot_ms": 0.14984,
+          "process_cpu_ms": 2.368864,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.030451,
+          "e2e_only_ms": 2.780114,
+          "boot_ms": 0.250337,
+          "process_cpu_ms": 3.032484,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.351951,
+          "e2e_only_ms": 3.20109,
+          "boot_ms": 0.150861,
+          "process_cpu_ms": 3.354164,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.785353,
+          "e2e_only_ms": 2.599986,
+          "boot_ms": 0.185367,
+          "process_cpu_ms": 2.787226,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.87019,
+          "e2e_only_ms": 2.681498,
+          "boot_ms": 0.188692,
+          "process_cpu_ms": 2.871984,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.286411,
+          "e2e_only_ms": 2.102137,
+          "boot_ms": 0.184274,
+          "process_cpu_ms": 2.288324,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.266171,
+          "e2e_only_ms": 3.015994,
+          "boot_ms": 0.250177,
+          "process_cpu_ms": 3.268135,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.531959,
+          "e2e_only_ms": 2.330984,
+          "boot_ms": 0.200975,
+          "process_cpu_ms": 2.533783,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.174502,
+          "e2e_only_ms": 1.996059,
+          "boot_ms": 0.178443,
+          "process_cpu_ms": 2.176314,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.710994,
+          "e2e_only_ms": 2.29701,
+          "boot_ms": 0.413984,
+          "process_cpu_ms": 2.712927,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.330102,
+          "e2e_only_ms": 2.18415,
+          "boot_ms": 0.145952,
+          "process_cpu_ms": 2.331975,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.651493,
+          "e2e_only_ms": 2.384915,
+          "boot_ms": 0.266578,
+          "process_cpu_ms": 2.653706,
+          "programmed_flash_bytes": 422,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        }
+      ],
+      "python_allocations": {
+        "peak_increment_bytes": {
+          "n": 5,
+          "median": 21307,
+          "mean": 21318.2,
+          "p95": 21363,
+          "min": 21307,
+          "max": 21363
+        },
+        "retained_increment_bytes": {
+          "n": 5,
+          "median": 7118,
+          "mean": 7442.8,
+          "p95": 8774,
+          "min": 6510,
+          "max": 8774
+        }
+      },
+      "e2e_message_bytes": [
+        2493,
+        2415,
+        46,
+        99
+      ],
+      "e2e_total_bytes": 5053,
+      "e2e_messages": 4,
+      "e2e_round_trips_until_final_confirmation": 2,
+      "flash_live_bytes": 206,
+      "device_e2e_credential_record_bytes": 182,
+      "utility_credential_encoded_bytes": 242,
+      "utility_current_credential_rows": 1,
+      "utility_credential_table_and_index_pages_bytes": {
+        "pasr_credentials": 4096,
+        "sqlite_autoindex_pasr_credentials_1": 4096,
+        "sqlite_autoindex_pasr_credentials_2": 4096
+      },
+      "flash_reserved_bytes": 32768
+    },
+    {
+      "mode": "PSK_KEM",
+      "resume": true,
+      "samples": {
+        "boot_and_e2e_ms": {
+          "n": 100,
+          "median": 2.3836019999999998,
+          "mean": 2.77666253,
+          "p95": 4.804073,
+          "min": 1.722207,
+          "max": 6.216352
+        },
+        "e2e_only_ms": {
+          "n": 100,
+          "median": 2.096322,
+          "mean": 2.54054754,
+          "p95": 4.604997,
+          "min": 1.565634,
+          "max": 6.048598
+        },
+        "boot_ms": {
+          "n": 100,
+          "median": 0.16072999999999998,
+          "mean": 0.23611499,
+          "p95": 0.61061,
+          "min": 0.147446,
+          "max": 2.260533
+        },
+        "process_cpu_ms": {
+          "n": 100,
+          "median": 2.3854509999999998,
+          "mean": 2.77860711,
+          "p95": 4.806016,
+          "min": 1.723889,
+          "max": 6.218666
+        },
+        "programmed_flash_bytes": {
+          "n": 100,
+          "median": 455.0,
+          "mean": 455,
+          "p95": 455,
+          "min": 455,
+          "max": 455
+        },
+        "erased_pages": {
+          "n": 100,
+          "median": 4.0,
+          "mean": 4,
+          "p95": 4,
+          "min": 4,
+          "max": 4
+        },
+        "utility_fenced_transactions": {
+          "n": 100,
+          "median": 1.0,
+          "mean": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "raw_samples": [
+        {
+          "boot_and_e2e_ms": 2.795502,
+          "e2e_only_ms": 2.641935,
+          "boot_ms": 0.153567,
+          "process_cpu_ms": 2.797675,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.610066,
+          "e2e_only_ms": 2.205691,
+          "boot_ms": 0.404375,
+          "process_cpu_ms": 2.612149,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.522252,
+          "e2e_only_ms": 2.351122,
+          "boot_ms": 0.17113,
+          "process_cpu_ms": 2.524416,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.422665,
+          "e2e_only_ms": 2.267695,
+          "boot_ms": 0.15497,
+          "process_cpu_ms": 2.424559,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.431502,
+          "e2e_only_ms": 2.279207,
+          "boot_ms": 0.152295,
+          "process_cpu_ms": 2.433434,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.984928,
+          "e2e_only_ms": 1.829017,
+          "boot_ms": 0.155911,
+          "process_cpu_ms": 1.986701,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.459584,
+          "e2e_only_ms": 2.305837,
+          "boot_ms": 0.153747,
+          "process_cpu_ms": 2.461637,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 6.085037,
+          "e2e_only_ms": 5.93129,
+          "boot_ms": 0.153747,
+          "process_cpu_ms": 6.087099,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.907311,
+          "e2e_only_ms": 2.753343,
+          "boot_ms": 0.153968,
+          "process_cpu_ms": 2.909144,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.121883,
+          "e2e_only_ms": 1.962315,
+          "boot_ms": 0.159568,
+          "process_cpu_ms": 2.123646,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.294486,
+          "e2e_only_ms": 2.144425,
+          "boot_ms": 0.150061,
+          "process_cpu_ms": 2.29652,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.155234,
+          "e2e_only_ms": 2.936065,
+          "boot_ms": 0.219169,
+          "process_cpu_ms": 3.146055,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.836339,
+          "e2e_only_ms": 2.683043,
+          "boot_ms": 0.153296,
+          "process_cpu_ms": 2.838111,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.143834,
+          "e2e_only_ms": 1.987412,
+          "boot_ms": 0.156422,
+          "process_cpu_ms": 2.146038,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.184211,
+          "e2e_only_ms": 4.032256,
+          "boot_ms": 0.151955,
+          "process_cpu_ms": 4.185822,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.195471,
+          "e2e_only_ms": 2.035362,
+          "boot_ms": 0.160109,
+          "process_cpu_ms": 2.197204,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.469142,
+          "e2e_only_ms": 2.160836,
+          "boot_ms": 0.308306,
+          "process_cpu_ms": 2.471005,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.272703,
+          "e2e_only_ms": 3.0036,
+          "boot_ms": 0.269103,
+          "process_cpu_ms": 3.274947,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.195531,
+          "e2e_only_ms": 2.040471,
+          "boot_ms": 0.15506,
+          "process_cpu_ms": 2.150086,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.315351,
+          "e2e_only_ms": 4.097925,
+          "boot_ms": 0.217426,
+          "process_cpu_ms": 4.317354,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.799728,
+          "e2e_only_ms": 3.640771,
+          "boot_ms": 0.158957,
+          "process_cpu_ms": 3.802062,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.327112,
+          "e2e_only_ms": 4.164759,
+          "boot_ms": 0.162353,
+          "process_cpu_ms": 4.329487,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.633619,
+          "e2e_only_ms": 2.474151,
+          "boot_ms": 0.159468,
+          "process_cpu_ms": 2.635743,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.137212,
+          "e2e_only_ms": 1.956345,
+          "boot_ms": 0.180867,
+          "process_cpu_ms": 2.138945,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.264681,
+          "e2e_only_ms": 2.0876,
+          "boot_ms": 0.177081,
+          "process_cpu_ms": 2.266554,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.110974,
+          "e2e_only_ms": 1.950294,
+          "boot_ms": 0.16068,
+          "process_cpu_ms": 2.113107,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.804073,
+          "e2e_only_ms": 4.44403,
+          "boot_ms": 0.360043,
+          "process_cpu_ms": 4.806016,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.921723,
+          "e2e_only_ms": 4.744222,
+          "boot_ms": 0.177501,
+          "process_cpu_ms": 4.923406,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.812686,
+          "e2e_only_ms": 1.661393,
+          "boot_ms": 0.151293,
+          "process_cpu_ms": 1.814459,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.259962,
+          "e2e_only_ms": 2.107267,
+          "boot_ms": 0.152695,
+          "process_cpu_ms": 2.249822,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.837518,
+          "e2e_only_ms": 3.634389,
+          "boot_ms": 0.203129,
+          "process_cpu_ms": 3.839161,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.902891,
+          "e2e_only_ms": 1.642358,
+          "boot_ms": 2.260533,
+          "process_cpu_ms": 3.904683,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.101841,
+          "e2e_only_ms": 3.952873,
+          "boot_ms": 0.148968,
+          "process_cpu_ms": 4.104306,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.376819,
+          "e2e_only_ms": 2.157289,
+          "boot_ms": 0.21953,
+          "process_cpu_ms": 2.378613,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.129688,
+          "e2e_only_ms": 1.851498,
+          "boot_ms": 0.27819,
+          "process_cpu_ms": 2.131562,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.390385,
+          "e2e_only_ms": 2.191594,
+          "boot_ms": 0.198791,
+          "process_cpu_ms": 2.392289,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.096837,
+          "e2e_only_ms": 1.84661,
+          "boot_ms": 0.250227,
+          "process_cpu_ms": 2.099011,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.192525,
+          "e2e_only_ms": 2.04007,
+          "boot_ms": 0.152455,
+          "process_cpu_ms": 2.194409,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.396997,
+          "e2e_only_ms": 2.246255,
+          "boot_ms": 0.150742,
+          "process_cpu_ms": 2.399501,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.937529,
+          "e2e_only_ms": 1.622421,
+          "boot_ms": 0.315108,
+          "process_cpu_ms": 1.939312,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.254942,
+          "e2e_only_ms": 1.964549,
+          "boot_ms": 0.290393,
+          "process_cpu_ms": 2.247978,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.167659,
+          "e2e_only_ms": 2.012389,
+          "boot_ms": 0.15527,
+          "process_cpu_ms": 2.169312,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.090616,
+          "e2e_only_ms": 1.864954,
+          "boot_ms": 0.225662,
+          "process_cpu_ms": 2.092778,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.459563,
+          "e2e_only_ms": 2.210077,
+          "boot_ms": 0.249486,
+          "process_cpu_ms": 2.461637,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.189806,
+          "e2e_only_ms": 4.032432,
+          "boot_ms": 0.157374,
+          "process_cpu_ms": 4.18222,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.947388,
+          "e2e_only_ms": 1.784193,
+          "boot_ms": 0.163195,
+          "process_cpu_ms": 1.949271,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 6.163113,
+          "e2e_only_ms": 6.01128,
+          "boot_ms": 0.151833,
+          "process_cpu_ms": 6.165455,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 6.216352,
+          "e2e_only_ms": 6.048598,
+          "boot_ms": 0.167754,
+          "process_cpu_ms": 6.218666,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.65,
+          "e2e_only_ms": 2.03939,
+          "boot_ms": 0.61061,
+          "process_cpu_ms": 2.652114,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.928392,
+          "e2e_only_ms": 1.769144,
+          "boot_ms": 0.159248,
+          "process_cpu_ms": 1.930125,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.815719,
+          "e2e_only_ms": 2.627918,
+          "boot_ms": 0.187801,
+          "process_cpu_ms": 2.817513,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.023039,
+          "e2e_only_ms": 1.772641,
+          "boot_ms": 0.250398,
+          "process_cpu_ms": 2.024662,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.052574,
+          "e2e_only_ms": 1.902223,
+          "boot_ms": 0.150351,
+          "process_cpu_ms": 2.054277,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.748426,
+          "e2e_only_ms": 1.596983,
+          "boot_ms": 0.151443,
+          "process_cpu_ms": 1.75012,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.834035,
+          "e2e_only_ms": 1.685959,
+          "boot_ms": 0.148076,
+          "process_cpu_ms": 1.835608,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.950323,
+          "e2e_only_ms": 1.799201,
+          "boot_ms": 0.151122,
+          "process_cpu_ms": 1.952056,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.667182,
+          "e2e_only_ms": 2.518915,
+          "boot_ms": 0.148267,
+          "process_cpu_ms": 2.669226,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.753516,
+          "e2e_only_ms": 1.60041,
+          "boot_ms": 0.153106,
+          "process_cpu_ms": 1.755429,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.981992,
+          "e2e_only_ms": 1.792207,
+          "boot_ms": 0.189785,
+          "process_cpu_ms": 1.984055,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.131241,
+          "e2e_only_ms": 1.974198,
+          "boot_ms": 0.157043,
+          "process_cpu_ms": 2.132924,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.24945,
+          "e2e_only_ms": 1.982944,
+          "boot_ms": 1.266506,
+          "process_cpu_ms": 3.251102,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.209257,
+          "e2e_only_ms": 2.050351,
+          "boot_ms": 0.158906,
+          "process_cpu_ms": 2.211,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.873698,
+          "e2e_only_ms": 2.722336,
+          "boot_ms": 0.151362,
+          "process_cpu_ms": 2.87576,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.649008,
+          "e2e_only_ms": 2.485382,
+          "boot_ms": 0.163626,
+          "process_cpu_ms": 2.651031,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.722207,
+          "e2e_only_ms": 1.565634,
+          "boot_ms": 0.156573,
+          "process_cpu_ms": 1.723889,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.494549,
+          "e2e_only_ms": 2.279017,
+          "boot_ms": 0.215532,
+          "process_cpu_ms": 2.496293,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.068634,
+          "e2e_only_ms": 1.919746,
+          "boot_ms": 0.148888,
+          "process_cpu_ms": 2.191113,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.230878,
+          "e2e_only_ms": 2.067663,
+          "boot_ms": 0.163215,
+          "process_cpu_ms": 2.23263,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.390646,
+          "e2e_only_ms": 2.240516,
+          "boot_ms": 0.15013,
+          "process_cpu_ms": 2.392789,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.08213,
+          "e2e_only_ms": 1.82542,
+          "boot_ms": 0.25671,
+          "process_cpu_ms": 2.083932,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.840668,
+          "e2e_only_ms": 1.692211,
+          "boot_ms": 0.148457,
+          "process_cpu_ms": 1.842472,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.016056,
+          "e2e_only_ms": 1.864142,
+          "boot_ms": 0.151914,
+          "process_cpu_ms": 2.017809,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.25249,
+          "e2e_only_ms": 2.105044,
+          "boot_ms": 0.147446,
+          "process_cpu_ms": 2.254573,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.453699,
+          "e2e_only_ms": 4.233949,
+          "boot_ms": 0.21975,
+          "process_cpu_ms": 4.455562,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.456929,
+          "e2e_only_ms": 2.305145,
+          "boot_ms": 0.151784,
+          "process_cpu_ms": 2.458792,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.232147,
+          "e2e_only_ms": 2.581451,
+          "boot_ms": 0.650696,
+          "process_cpu_ms": 3.223831,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.488334,
+          "e2e_only_ms": 4.333785,
+          "boot_ms": 0.154549,
+          "process_cpu_ms": 4.490286,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.872008,
+          "e2e_only_ms": 1.709404,
+          "boot_ms": 0.162604,
+          "process_cpu_ms": 1.873969,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.014489,
+          "e2e_only_ms": 3.863337,
+          "boot_ms": 0.151152,
+          "process_cpu_ms": 4.016392,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.872147,
+          "e2e_only_ms": 1.712759,
+          "boot_ms": 0.159388,
+          "process_cpu_ms": 1.8746,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.200877,
+          "e2e_only_ms": 4.044865,
+          "boot_ms": 0.156012,
+          "process_cpu_ms": 4.203662,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.744377,
+          "e2e_only_ms": 2.064026,
+          "boot_ms": 0.680351,
+          "process_cpu_ms": 2.746199,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.789082,
+          "e2e_only_ms": 1.603356,
+          "boot_ms": 0.185726,
+          "process_cpu_ms": 1.790985,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.202664,
+          "e2e_only_ms": 2.041634,
+          "boot_ms": 0.16103,
+          "process_cpu_ms": 2.204527,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.013782,
+          "e2e_only_ms": 1.781488,
+          "boot_ms": 0.232294,
+          "process_cpu_ms": 2.015835,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.613879,
+          "e2e_only_ms": 2.35242,
+          "boot_ms": 0.261459,
+          "process_cpu_ms": 2.607676,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.206541,
+          "e2e_only_ms": 2.006528,
+          "boot_ms": 0.200013,
+          "process_cpu_ms": 2.208545,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.063735,
+          "e2e_only_ms": 1.840879,
+          "boot_ms": 0.222856,
+          "process_cpu_ms": 2.066319,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.801475,
+          "e2e_only_ms": 1.64392,
+          "boot_ms": 0.157555,
+          "process_cpu_ms": 1.803739,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.951395,
+          "e2e_only_ms": 1.790615,
+          "boot_ms": 0.16078,
+          "process_cpu_ms": 1.953619,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.767911,
+          "e2e_only_ms": 4.604997,
+          "boot_ms": 0.162914,
+          "process_cpu_ms": 4.755267,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 5.905331,
+          "e2e_only_ms": 5.681813,
+          "boot_ms": 0.223518,
+          "process_cpu_ms": 5.907554,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.442941,
+          "e2e_only_ms": 2.728256,
+          "boot_ms": 0.714685,
+          "process_cpu_ms": 3.445075,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.032106,
+          "e2e_only_ms": 1.865164,
+          "boot_ms": 0.166942,
+          "process_cpu_ms": 2.033989,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 4.38451,
+          "e2e_only_ms": 4.137839,
+          "boot_ms": 0.246671,
+          "process_cpu_ms": 4.386452,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.932651,
+          "e2e_only_ms": 1.703893,
+          "boot_ms": 0.228758,
+          "process_cpu_ms": 1.934563,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.887045,
+          "e2e_only_ms": 1.624554,
+          "boot_ms": 0.262491,
+          "process_cpu_ms": 1.888728,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.677592,
+          "e2e_only_ms": 2.52127,
+          "boot_ms": 0.156322,
+          "process_cpu_ms": 2.679514,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.99173,
+          "e2e_only_ms": 1.836981,
+          "boot_ms": 0.154749,
+          "process_cpu_ms": 1.993493,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 3.723495,
+          "e2e_only_ms": 3.567323,
+          "boot_ms": 0.156172,
+          "process_cpu_ms": 3.725669,
+          "programmed_flash_bytes": 455,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        }
+      ],
+      "python_allocations": {
+        "peak_increment_bytes": {
+          "n": 5,
+          "median": 16536,
+          "mean": 16548.8,
+          "p95": 16672,
+          "min": 16448,
+          "max": 16672
+        },
+        "retained_increment_bytes": {
+          "n": 5,
+          "median": 6851,
+          "mean": 6907,
+          "p95": 7427,
+          "min": 6619,
+          "max": 7427
+        }
+      },
+      "e2e_message_bytes": [
+        1386,
+        1226,
+        46,
+        99
+      ],
+      "e2e_total_bytes": 2757,
+      "e2e_messages": 4,
+      "e2e_round_trips_until_final_confirmation": 2,
+      "flash_live_bytes": 206,
+      "device_e2e_credential_record_bytes": 182,
+      "utility_credential_encoded_bytes": 242,
+      "utility_current_credential_rows": 1,
+      "utility_credential_table_and_index_pages_bytes": {
+        "pasr_credentials": 4096,
+        "sqlite_autoindex_pasr_credentials_1": 4096,
+        "sqlite_autoindex_pasr_credentials_2": 4096
+      },
+      "flash_reserved_bytes": 32768
+    },
+    {
+      "mode": "PSK",
+      "resume": true,
+      "samples": {
+        "boot_and_e2e_ms": {
+          "n": 100,
+          "median": 1.5599695,
+          "mean": 1.66948427,
+          "p95": 2.472418,
+          "min": 1.224918,
+          "max": 2.935183
+        },
+        "e2e_only_ms": {
+          "n": 100,
+          "median": 1.3560175,
+          "mean": 1.46885127,
+          "p95": 2.289537,
+          "min": 1.078073,
+          "max": 2.755928
+        },
+        "boot_ms": {
+          "n": 100,
+          "median": 0.153707,
+          "mean": 0.200633,
+          "p95": 0.340556,
+          "min": 0.141193,
+          "max": 1.126785
+        },
+        "process_cpu_ms": {
+          "n": 100,
+          "median": 1.561817,
+          "mean": 1.6727816,
+          "p95": 2.481926,
+          "min": 1.226651,
+          "max": 2.937116
+        },
+        "programmed_flash_bytes": {
+          "n": 100,
+          "median": 628.0,
+          "mean": 628,
+          "p95": 628,
+          "min": 628,
+          "max": 628
+        },
+        "erased_pages": {
+          "n": 100,
+          "median": 4.0,
+          "mean": 4,
+          "p95": 4,
+          "min": 4,
+          "max": 4
+        },
+        "utility_fenced_transactions": {
+          "n": 100,
+          "median": 1.0,
+          "mean": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        }
+      },
+      "raw_samples": [
+        {
+          "boot_and_e2e_ms": 2.022007,
+          "e2e_only_ms": 1.815171,
+          "boot_ms": 0.206836,
+          "process_cpu_ms": 2.024001,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.743888,
+          "e2e_only_ms": 1.588698,
+          "boot_ms": 0.15519,
+          "process_cpu_ms": 1.746002,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.225437,
+          "e2e_only_ms": 1.949301,
+          "boot_ms": 0.276136,
+          "process_cpu_ms": 2.227451,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.603303,
+          "e2e_only_ms": 2.444196,
+          "boot_ms": 0.159107,
+          "process_cpu_ms": 2.605286,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.711727,
+          "e2e_only_ms": 1.410865,
+          "boot_ms": 0.300862,
+          "process_cpu_ms": 1.713751,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.799101,
+          "e2e_only_ms": 1.644031,
+          "boot_ms": 0.15507,
+          "process_cpu_ms": 1.801155,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.249301,
+          "e2e_only_ms": 1.939503,
+          "boot_ms": 0.309798,
+          "process_cpu_ms": 2.250984,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.963829,
+          "e2e_only_ms": 1.621459,
+          "boot_ms": 0.34237,
+          "process_cpu_ms": 1.965723,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.427476,
+          "e2e_only_ms": 1.278357,
+          "boot_ms": 0.149119,
+          "process_cpu_ms": 1.429259,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.508077,
+          "e2e_only_ms": 1.222253,
+          "boot_ms": 0.285824,
+          "process_cpu_ms": 1.510121,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.91271,
+          "e2e_only_ms": 2.710442,
+          "boot_ms": 0.202268,
+          "process_cpu_ms": 2.914574,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.933101,
+          "e2e_only_ms": 1.305138,
+          "boot_ms": 0.627963,
+          "process_cpu_ms": 1.935014,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.345361,
+          "e2e_only_ms": 2.197154,
+          "boot_ms": 0.148207,
+          "process_cpu_ms": 2.347164,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.273599,
+          "e2e_only_ms": 1.118309,
+          "boot_ms": 0.15529,
+          "process_cpu_ms": 1.275132,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.690598,
+          "e2e_only_ms": 1.5472,
+          "boot_ms": 0.143398,
+          "process_cpu_ms": 1.6923,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.518556,
+          "e2e_only_ms": 1.368496,
+          "boot_ms": 0.15006,
+          "process_cpu_ms": 1.486857,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.978406,
+          "e2e_only_ms": 1.691129,
+          "boot_ms": 0.287277,
+          "process_cpu_ms": 1.980278,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.620587,
+          "e2e_only_ms": 1.40242,
+          "boot_ms": 0.218167,
+          "process_cpu_ms": 1.622381,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.642476,
+          "e2e_only_ms": 2.496122,
+          "boot_ms": 0.146354,
+          "process_cpu_ms": 2.644358,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.869973,
+          "e2e_only_ms": 1.71348,
+          "boot_ms": 0.156493,
+          "process_cpu_ms": 1.871885,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.350263,
+          "e2e_only_ms": 1.196806,
+          "boot_ms": 0.153457,
+          "process_cpu_ms": 1.351995,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.935183,
+          "e2e_only_ms": 2.755928,
+          "boot_ms": 0.179255,
+          "process_cpu_ms": 2.937116,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.260793,
+          "e2e_only_ms": 2.107336,
+          "boot_ms": 0.153457,
+          "process_cpu_ms": 2.262445,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.939593,
+          "e2e_only_ms": 1.679097,
+          "boot_ms": 0.260496,
+          "process_cpu_ms": 1.936276,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.48791,
+          "e2e_only_ms": 1.26326,
+          "boot_ms": 0.22465,
+          "process_cpu_ms": 1.489903,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.390468,
+          "e2e_only_ms": 1.206354,
+          "boot_ms": 0.184114,
+          "process_cpu_ms": 1.385067,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.494101,
+          "e2e_only_ms": 1.189041,
+          "boot_ms": 0.30506,
+          "process_cpu_ms": 1.496164,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.276314,
+          "e2e_only_ms": 1.127496,
+          "boot_ms": 0.148818,
+          "process_cpu_ms": 1.278027,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.667725,
+          "e2e_only_ms": 1.518446,
+          "boot_ms": 0.149279,
+          "process_cpu_ms": 1.636377,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.262168,
+          "e2e_only_ms": 1.111015,
+          "boot_ms": 0.151153,
+          "process_cpu_ms": 1.263789,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.304256,
+          "e2e_only_ms": 1.163063,
+          "boot_ms": 0.141193,
+          "process_cpu_ms": 1.3062,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.442092,
+          "e2e_only_ms": 2.289537,
+          "boot_ms": 0.152555,
+          "process_cpu_ms": 2.444176,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.320618,
+          "e2e_only_ms": 1.17222,
+          "boot_ms": 0.148398,
+          "process_cpu_ms": 1.32239,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.464075,
+          "e2e_only_ms": 1.298746,
+          "boot_ms": 0.165329,
+          "process_cpu_ms": 1.466208,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.256206,
+          "e2e_only_ms": 1.106968,
+          "boot_ms": 0.149238,
+          "process_cpu_ms": 1.258119,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.346976,
+          "e2e_only_ms": 1.146121,
+          "boot_ms": 0.200855,
+          "process_cpu_ms": 1.34921,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.544034,
+          "e2e_only_ms": 1.387231,
+          "boot_ms": 0.156803,
+          "process_cpu_ms": 1.546439,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.434168,
+          "e2e_only_ms": 1.179483,
+          "boot_ms": 0.254685,
+          "process_cpu_ms": 1.436693,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.840958,
+          "e2e_only_ms": 1.68669,
+          "boot_ms": 0.154268,
+          "process_cpu_ms": 1.837272,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.616469,
+          "e2e_only_ms": 1.465437,
+          "boot_ms": 0.151032,
+          "process_cpu_ms": 1.618232,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.413691,
+          "e2e_only_ms": 1.266366,
+          "boot_ms": 0.147325,
+          "process_cpu_ms": 1.415514,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.308194,
+          "e2e_only_ms": 1.098702,
+          "boot_ms": 0.209492,
+          "process_cpu_ms": 1.309876,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.3494,
+          "e2e_only_ms": 1.20502,
+          "boot_ms": 0.14438,
+          "process_cpu_ms": 1.351545,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.624314,
+          "e2e_only_ms": 1.475687,
+          "boot_ms": 0.148627,
+          "process_cpu_ms": 1.608945,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.952838,
+          "e2e_only_ms": 1.804551,
+          "boot_ms": 0.148287,
+          "process_cpu_ms": 1.954521,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.163662,
+          "e2e_only_ms": 1.823106,
+          "boot_ms": 0.340556,
+          "process_cpu_ms": 2.165475,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.869853,
+          "e2e_only_ms": 1.721586,
+          "boot_ms": 0.148267,
+          "process_cpu_ms": 1.871807,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.610348,
+          "e2e_only_ms": 1.45624,
+          "boot_ms": 0.154108,
+          "process_cpu_ms": 1.612763,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.307362,
+          "e2e_only_ms": 1.155328,
+          "boot_ms": 0.152034,
+          "process_cpu_ms": 1.309125,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.687542,
+          "e2e_only_ms": 1.436473,
+          "boot_ms": 0.251069,
+          "process_cpu_ms": 1.689316,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.562299,
+          "e2e_only_ms": 1.416206,
+          "boot_ms": 0.146093,
+          "process_cpu_ms": 1.563961,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.55764,
+          "e2e_only_ms": 1.408442,
+          "boot_ms": 0.149198,
+          "process_cpu_ms": 1.559673,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.436153,
+          "e2e_only_ms": 1.292875,
+          "boot_ms": 0.143278,
+          "process_cpu_ms": 1.437765,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.13609,
+          "e2e_only_ms": 1.925126,
+          "boot_ms": 0.210964,
+          "process_cpu_ms": 2.138054,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.321949,
+          "e2e_only_ms": 1.169645,
+          "boot_ms": 0.152304,
+          "process_cpu_ms": 1.316799,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.397608,
+          "e2e_only_ms": 1.987032,
+          "boot_ms": 0.410576,
+          "process_cpu_ms": 2.697829,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.388895,
+          "e2e_only_ms": 1.242641,
+          "boot_ms": 0.146254,
+          "process_cpu_ms": 1.390888,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.439438,
+          "e2e_only_ms": 1.282916,
+          "boot_ms": 0.156522,
+          "process_cpu_ms": 1.441392,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.234165,
+          "e2e_only_ms": 1.090777,
+          "boot_ms": 0.143388,
+          "process_cpu_ms": 1.235758,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.438425,
+          "e2e_only_ms": 2.278116,
+          "boot_ms": 0.160309,
+          "process_cpu_ms": 2.428877,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.243483,
+          "e2e_only_ms": 1.094274,
+          "boot_ms": 0.149209,
+          "process_cpu_ms": 1.245617,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.451431,
+          "e2e_only_ms": 1.302964,
+          "boot_ms": 0.148467,
+          "process_cpu_ms": 1.453184,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.959831,
+          "e2e_only_ms": 1.657346,
+          "boot_ms": 0.302485,
+          "process_cpu_ms": 1.962065,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.72909,
+          "e2e_only_ms": 1.532743,
+          "boot_ms": 0.196347,
+          "process_cpu_ms": 1.726284,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.590431,
+          "e2e_only_ms": 1.257449,
+          "boot_ms": 0.332982,
+          "process_cpu_ms": 1.592094,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.376301,
+          "e2e_only_ms": 1.224017,
+          "boot_ms": 0.152284,
+          "process_cpu_ms": 1.378064,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.572968,
+          "e2e_only_ms": 1.358617,
+          "boot_ms": 0.214351,
+          "process_cpu_ms": 1.575353,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.849084,
+          "e2e_only_ms": 1.462141,
+          "boot_ms": 0.386943,
+          "process_cpu_ms": 1.850777,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.296301,
+          "e2e_only_ms": 1.150619,
+          "boot_ms": 0.145682,
+          "process_cpu_ms": 1.298025,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.466951,
+          "e2e_only_ms": 1.253642,
+          "boot_ms": 0.213309,
+          "process_cpu_ms": 1.469024,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.534086,
+          "e2e_only_ms": 1.391098,
+          "boot_ms": 0.142988,
+          "process_cpu_ms": 1.536209,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.360652,
+          "e2e_only_ms": 1.206695,
+          "boot_ms": 0.153957,
+          "process_cpu_ms": 1.362465,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.586894,
+          "e2e_only_ms": 1.442995,
+          "boot_ms": 0.143899,
+          "process_cpu_ms": 1.588687,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.467993,
+          "e2e_only_ms": 1.315929,
+          "boot_ms": 0.152064,
+          "process_cpu_ms": 1.469585,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.613725,
+          "e2e_only_ms": 1.468934,
+          "boot_ms": 0.144791,
+          "process_cpu_ms": 1.615528,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.476078,
+          "e2e_only_ms": 1.222795,
+          "boot_ms": 0.253283,
+          "process_cpu_ms": 1.47788,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.472418,
+          "e2e_only_ms": 2.313641,
+          "boot_ms": 0.158777,
+          "process_cpu_ms": 2.474371,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.672715,
+          "e2e_only_ms": 1.519759,
+          "boot_ms": 0.152956,
+          "process_cpu_ms": 1.675139,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 2.480113,
+          "e2e_only_ms": 1.353328,
+          "boot_ms": 1.126785,
+          "process_cpu_ms": 2.481926,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.647778,
+          "e2e_only_ms": 1.431384,
+          "boot_ms": 0.216394,
+          "process_cpu_ms": 1.634934,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.274731,
+          "e2e_only_ms": 1.126905,
+          "boot_ms": 0.147826,
+          "process_cpu_ms": 1.276424,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.487339,
+          "e2e_only_ms": 1.302103,
+          "boot_ms": 0.185236,
+          "process_cpu_ms": 1.489212,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.574251,
+          "e2e_only_ms": 1.429551,
+          "boot_ms": 0.1447,
+          "process_cpu_ms": 1.576174,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.441353,
+          "e2e_only_ms": 1.28997,
+          "boot_ms": 0.151383,
+          "process_cpu_ms": 1.443146,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.984277,
+          "e2e_only_ms": 1.831021,
+          "boot_ms": 0.153256,
+          "process_cpu_ms": 1.978906,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.594178,
+          "e2e_only_ms": 1.44005,
+          "boot_ms": 0.154128,
+          "process_cpu_ms": 1.596131,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.966163,
+          "e2e_only_ms": 1.821252,
+          "boot_ms": 0.144911,
+          "process_cpu_ms": 1.968386,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.278438,
+          "e2e_only_ms": 1.125152,
+          "boot_ms": 0.153286,
+          "process_cpu_ms": 1.280121,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.426304,
+          "e2e_only_ms": 1.180054,
+          "boot_ms": 0.24625,
+          "process_cpu_ms": 1.428487,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.472079,
+          "e2e_only_ms": 1.321668,
+          "boot_ms": 0.150411,
+          "process_cpu_ms": 1.473652,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.342788,
+          "e2e_only_ms": 1.197206,
+          "boot_ms": 0.145582,
+          "process_cpu_ms": 1.344842,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.243303,
+          "e2e_only_ms": 1.091249,
+          "boot_ms": 0.152054,
+          "process_cpu_ms": 1.244765,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.440741,
+          "e2e_only_ms": 1.29536,
+          "boot_ms": 0.145381,
+          "process_cpu_ms": 1.442484,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.577827,
+          "e2e_only_ms": 1.353418,
+          "boot_ms": 0.224409,
+          "process_cpu_ms": 1.57979,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.264442,
+          "e2e_only_ms": 1.120904,
+          "boot_ms": 0.143538,
+          "process_cpu_ms": 1.266136,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.421486,
+          "e2e_only_ms": 1.176668,
+          "boot_ms": 0.244818,
+          "process_cpu_ms": 1.413199,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.253451,
+          "e2e_only_ms": 1.10807,
+          "boot_ms": 0.145381,
+          "process_cpu_ms": 1.255184,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.224918,
+          "e2e_only_ms": 1.078073,
+          "boot_ms": 0.146845,
+          "process_cpu_ms": 1.226651,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.724461,
+          "e2e_only_ms": 1.502797,
+          "boot_ms": 0.221664,
+          "process_cpu_ms": 1.726134,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        },
+        {
+          "boot_and_e2e_ms": 1.233825,
+          "e2e_only_ms": 1.082452,
+          "boot_ms": 0.151373,
+          "process_cpu_ms": 1.235468,
+          "programmed_flash_bytes": 628,
+          "erased_pages": 4,
+          "utility_fenced_transactions": 1
+        }
+      ],
+      "python_allocations": {
+        "peak_increment_bytes": {
+          "n": 5,
+          "median": 14677,
+          "mean": 14664.2,
+          "p95": 14677,
+          "min": 14645,
+          "max": 14677
+        },
+        "retained_increment_bytes": {
+          "n": 5,
+          "median": 5671,
+          "mean": 5727,
+          "p95": 6247,
+          "min": 5439,
+          "max": 6247
+        }
+      },
+      "e2e_message_bytes": [
+        166,
+        106,
+        46,
+        99
+      ],
+      "e2e_total_bytes": 417,
+      "e2e_messages": 4,
+      "e2e_round_trips_until_final_confirmation": 2,
+      "flash_live_bytes": 202,
+      "device_e2e_credential_record_bytes": 178,
+      "utility_credential_encoded_bytes": 238,
+      "utility_current_credential_rows": 1,
+      "utility_credential_table_and_index_pages_bytes": {
+        "pasr_credentials": 4096,
+        "sqlite_autoindex_pasr_credentials_1": 4096,
+        "sqlite_autoindex_pasr_credentials_2": 4096
+      },
+      "flash_reserved_bytes": 32768
+    }
+  ],
+  "network": [
+    {
+      "scenario": "disabled",
+      "samples": {
+        "utility_connect_ms": {
+          "n": 20,
+          "median": 4.0370715,
+          "mean": 4.10728065,
+          "p95": 4.853075,
+          "min": 3.330381,
+          "max": 4.960928
+        },
+        "device_connect_ms": {
+          "n": 20,
+          "median": 4.5062445,
+          "mean": 4.7910549,
+          "p95": 6.907973,
+          "min": 3.884526,
+          "max": 7.78654
+        },
+        "e2e_recovery_ms": {
+          "n": 20,
+          "median": 7.5869895,
+          "mean": 8.12918265,
+          "p95": 10.543212,
+          "min": 6.275602,
+          "max": 11.027989
+        },
+        "ready_ms": {
+          "n": 20,
+          "median": 16.364485000000002,
+          "mean": 17.0275182,
+          "p95": 19.614133,
+          "min": 14.295533,
+          "max": 22.758756
+        },
+        "settled_ms": {
+          "n": 20,
+          "median": 16.7533135,
+          "mean": 17.6408599,
+          "p95": 22.462917,
+          "min": 14.557613,
+          "max": 23.123147
+        },
+        "process_cpu_ms": {
+          "n": 20,
+          "median": 16.3158945,
+          "mean": 17.42493605,
+          "p95": 21.585576,
+          "min": 14.11849,
+          "max": 24.563417
+        },
+        "encrypted_stream_upload_bytes": {
+          "n": 20,
+          "median": 10714.0,
+          "mean": 10710,
+          "p95": 10715,
+          "min": 10687,
+          "max": 10716
+        },
+        "encrypted_stream_download_bytes": {
+          "n": 20,
+          "median": 13087.0,
+          "mean": 13087,
+          "p95": 13088,
+          "min": 13085,
+          "max": 13088
+        },
+        "programmed_flash_bytes_after_boot": {
+          "n": 20,
+          "median": 0.0,
+          "mean": 1.2,
+          "p95": 0,
+          "min": 0,
+          "max": 24
+        },
+        "erased_pages_after_boot": {
+          "n": 20,
+          "median": 0.0,
+          "mean": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "restart_setup_ms": {
+          "n": 20,
+          "median": 4.5715395,
+          "mean": 5.05328045,
+          "p95": 7.172157,
+          "min": 3.967171,
+          "max": 10.873222
+        },
+        "programmed_flash_bytes_including_boot": {
+          "n": 20,
+          "median": 0.0,
+          "mean": 1.2,
+          "p95": 0,
+          "min": 0,
+          "max": 24
+        },
+        "erased_pages_including_boot": {
+          "n": 20,
+          "median": 0.0,
+          "mean": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "new_tls_connections": {
+          "n": 20,
+          "median": 2.0,
+          "mean": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "restart_setup_and_ready_ms": {
+          "n": 20,
+          "median": 21.1332265,
+          "mean": 22.08079865,
+          "p95": 27.445467999999998,
+          "min": 18.262704,
+          "max": 27.892126
+        },
+        "encrypted_stream_total_bytes": {
+          "n": 20,
+          "median": 23801.0,
+          "mean": 23797,
+          "p95": 23803,
+          "min": 23773,
+          "max": 23803
+        }
+      },
+      "raw_samples": [
+        {
+          "utility_connect_ms": 4.960928,
+          "device_connect_ms": 4.318988,
+          "e2e_recovery_ms": 6.413901,
+          "ready_ms": 15.693817,
+          "settled_ms": 16.431945,
+          "process_cpu_ms": 15.820246,
+          "encrypted_stream_upload_bytes": 10713,
+          "encrypted_stream_download_bytes": 13087,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.227144,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 20.920961,
+          "encrypted_stream_total_bytes": 23800
+        },
+        {
+          "utility_connect_ms": 3.836316,
+          "device_connect_ms": 3.971058,
+          "e2e_recovery_ms": 7.439276,
+          "ready_ms": 15.24665,
+          "settled_ms": 15.452094,
+          "process_cpu_ms": 15.918063,
+          "encrypted_stream_upload_bytes": 10688,
+          "encrypted_stream_download_bytes": 13085,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.468707,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 19.715357,
+          "encrypted_stream_total_bytes": 23773
+        },
+        {
+          "utility_connect_ms": 3.531185,
+          "device_connect_ms": 3.884526,
+          "e2e_recovery_ms": 6.879822,
+          "ready_ms": 14.295533,
+          "settled_ms": 14.557613,
+          "process_cpu_ms": 14.11849,
+          "encrypted_stream_upload_bytes": 10714,
+          "encrypted_stream_download_bytes": 13088,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 3.967171,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 18.262704,
+          "encrypted_stream_total_bytes": 23802
+        },
+        {
+          "utility_connect_ms": 3.330381,
+          "device_connect_ms": 4.398336,
+          "e2e_recovery_ms": 7.866609,
+          "ready_ms": 15.595326,
+          "settled_ms": 15.836166,
+          "process_cpu_ms": 16.057586,
+          "encrypted_stream_upload_bytes": 10687,
+          "encrypted_stream_download_bytes": 13087,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.578522,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 20.173848,
+          "encrypted_stream_total_bytes": 23774
+        },
+        {
+          "utility_connect_ms": 4.323555,
+          "device_connect_ms": 4.899103,
+          "e2e_recovery_ms": 6.275602,
+          "ready_ms": 15.49826,
+          "settled_ms": 15.71813,
+          "process_cpu_ms": 15.430468,
+          "encrypted_stream_upload_bytes": 10716,
+          "encrypted_stream_download_bytes": 13086,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.155934,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 19.654194,
+          "encrypted_stream_total_bytes": 23802
+        },
+        {
+          "utility_connect_ms": 4.604972,
+          "device_connect_ms": 4.814127,
+          "e2e_recovery_ms": 6.896312,
+          "ready_ms": 16.315411,
+          "settled_ms": 16.453809,
+          "process_cpu_ms": 16.051883,
+          "encrypted_stream_upload_bytes": 10715,
+          "encrypted_stream_download_bytes": 13088,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.35756,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 20.672971,
+          "encrypted_stream_total_bytes": 23803
+        },
+        {
+          "utility_connect_ms": 4.853075,
+          "device_connect_ms": 7.78654,
+          "e2e_recovery_ms": 10.119141,
+          "ready_ms": 22.758756,
+          "settled_ms": 23.123147,
+          "process_cpu_ms": 24.563417,
+          "encrypted_stream_upload_bytes": 10714,
+          "encrypted_stream_download_bytes": 13088,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.13337,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 27.892126,
+          "encrypted_stream_total_bytes": 23802
+        },
+        {
+          "utility_connect_ms": 4.178966,
+          "device_connect_ms": 4.990793,
+          "e2e_recovery_ms": 7.2438,
+          "ready_ms": 16.413559,
+          "settled_ms": 16.746551,
+          "process_cpu_ms": 16.833973,
+          "encrypted_stream_upload_bytes": 10714,
+          "encrypted_stream_download_bytes": 13086,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.931933,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 21.345492,
+          "encrypted_stream_total_bytes": 23800
+        },
+        {
+          "utility_connect_ms": 3.88109,
+          "device_connect_ms": 4.624358,
+          "e2e_recovery_ms": 7.664687,
+          "ready_ms": 16.170135,
+          "settled_ms": 16.760076,
+          "process_cpu_ms": 16.222993,
+          "encrypted_stream_upload_bytes": 10714,
+          "encrypted_stream_download_bytes": 13085,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.379491,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 20.549625999999996,
+          "encrypted_stream_total_bytes": 23799
+        },
+        {
+          "utility_connect_ms": 4.003228,
+          "device_connect_ms": 6.907973,
+          "e2e_recovery_ms": 7.743645,
+          "ready_ms": 18.654846,
+          "settled_ms": 18.927094,
+          "process_cpu_ms": 21.585576,
+          "encrypted_stream_upload_bytes": 10715,
+          "encrypted_stream_download_bytes": 13087,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.097494,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 22.75234,
+          "encrypted_stream_total_bytes": 23802
+        },
+        {
+          "utility_connect_ms": 3.620814,
+          "device_connect_ms": 5.076263,
+          "e2e_recovery_ms": 6.974257,
+          "ready_ms": 15.671334,
+          "settled_ms": 16.046184,
+          "process_cpu_ms": 15.242396,
+          "encrypted_stream_upload_bytes": 10713,
+          "encrypted_stream_download_bytes": 13086,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.564557,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 20.235891,
+          "encrypted_stream_total_bytes": 23799
+        },
+        {
+          "utility_connect_ms": 4.070915,
+          "device_connect_ms": 4.450858,
+          "e2e_recovery_ms": 7.351597,
+          "ready_ms": 15.87337,
+          "settled_ms": 16.122555,
+          "process_cpu_ms": 16.197361,
+          "encrypted_stream_upload_bytes": 10714,
+          "encrypted_stream_download_bytes": 13087,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.659534,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 20.532904,
+          "encrypted_stream_total_bytes": 23801
+        },
+        {
+          "utility_connect_ms": 3.72353,
+          "device_connect_ms": 4.306985,
+          "e2e_recovery_ms": 7.509292,
+          "ready_ms": 15.539807,
+          "settled_ms": 15.877128,
+          "process_cpu_ms": 15.574363,
+          "encrypted_stream_upload_bytes": 10714,
+          "encrypted_stream_download_bytes": 13087,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.722401,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 20.262208,
+          "encrypted_stream_total_bytes": 23801
+        },
+        {
+          "utility_connect_ms": 3.915384,
+          "device_connect_ms": 5.155537,
+          "e2e_recovery_ms": 10.543212,
+          "ready_ms": 19.614133,
+          "settled_ms": 20.53864,
+          "process_cpu_ms": 19.797258,
+          "encrypted_stream_upload_bytes": 10715,
+          "encrypted_stream_download_bytes": 13087,
+          "programmed_flash_bytes_after_boot": 24,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.237991,
+          "programmed_flash_bytes_including_boot": 24,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 23.852124,
+          "encrypted_stream_total_bytes": 23802
+        },
+        {
+          "utility_connect_ms": 3.936313,
+          "device_connect_ms": 4.436347,
+          "e2e_recovery_ms": 9.003495,
+          "ready_ms": 17.376155,
+          "settled_ms": 18.232805,
+          "process_cpu_ms": 17.222674,
+          "encrypted_stream_upload_bytes": 10713,
+          "encrypted_stream_download_bytes": 13088,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.330373,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 21.706528,
+          "encrypted_stream_total_bytes": 23801
+        },
+        {
+          "utility_connect_ms": 4.754892,
+          "device_connect_ms": 4.561631,
+          "e2e_recovery_ms": 7.43047,
+          "ready_ms": 16.746993,
+          "settled_ms": 17.260071,
+          "process_cpu_ms": 17.840553,
+          "encrypted_stream_upload_bytes": 10688,
+          "encrypted_stream_download_bytes": 13087,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.952499,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 22.699492,
+          "encrypted_stream_total_bytes": 23775
+        },
+        {
+          "utility_connect_ms": 4.283652,
+          "device_connect_ms": 4.025288,
+          "e2e_recovery_ms": 11.027989,
+          "ready_ms": 19.336929,
+          "settled_ms": 19.635907,
+          "process_cpu_ms": 20.712654,
+          "encrypted_stream_upload_bytes": 10715,
+          "encrypted_stream_download_bytes": 13088,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 7.172157,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 26.509086000000003,
+          "encrypted_stream_total_bytes": 23803
+        },
+        {
+          "utility_connect_ms": 4.518901,
+          "device_connect_ms": 4.079893,
+          "e2e_recovery_ms": 10.370714,
+          "ready_ms": 18.969508,
+          "settled_ms": 19.733135,
+          "process_cpu_ms": 20.094458,
+          "encrypted_stream_upload_bytes": 10712,
+          "encrypted_stream_download_bytes": 13088,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.939056,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 23.908564000000002,
+          "encrypted_stream_total_bytes": 23800
+        },
+        {
+          "utility_connect_ms": 3.468479,
+          "device_connect_ms": 4.811793,
+          "e2e_recovery_ms": 9.927324,
+          "ready_ms": 18.207596,
+          "settled_ms": 22.462917,
+          "process_cpu_ms": 16.805513,
+          "encrypted_stream_upload_bytes": 10714,
+          "encrypted_stream_download_bytes": 13088,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.316493,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 22.524089,
+          "encrypted_stream_total_bytes": 23802
+        },
+        {
+          "utility_connect_ms": 4.349037,
+          "device_connect_ms": 4.320701,
+          "e2e_recovery_ms": 7.902508,
+          "ready_ms": 16.572246,
+          "settled_ms": 16.901231,
+          "process_cpu_ms": 16.408796,
+          "encrypted_stream_upload_bytes": 10712,
+          "encrypted_stream_download_bytes": 13087,
+          "programmed_flash_bytes_after_boot": 0,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 10.873222,
+          "programmed_flash_bytes_including_boot": 0,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 27.445467999999998,
+          "encrypted_stream_total_bytes": 23799
+        }
+      ],
+      "successes": 20,
+      "attempts": 20,
+      "warmups": 3,
+      "device_tls_resumed": false,
+      "utility_tls_resumed": false,
+      "device_tls_cache_bytes": 0,
+      "utility_tls_cache_bytes": 0,
+      "flash_live_bytes": 24,
+      "note": "reuse_ram reconnects only device TLS; other cases restart both endpoints. Readiness excludes boot, intentional backoff and fault recovery."
+    },
+    {
+      "scenario": "resumed",
+      "samples": {
+        "utility_connect_ms": {
+          "n": 20,
+          "median": 5.0003945,
+          "mean": 5.5197211,
+          "p95": 8.330566,
+          "min": 3.632936,
+          "max": 8.691755
+        },
+        "device_connect_ms": {
+          "n": 20,
+          "median": 4.9852405,
+          "mean": 5.76941525,
+          "p95": 9.15449,
+          "min": 3.246955,
+          "max": 10.976444
+        },
+        "e2e_recovery_ms": {
+          "n": 20,
+          "median": 10.567674,
+          "mean": 12.86232385,
+          "p95": 24.739655,
+          "min": 8.053848,
+          "max": 29.70217
+        },
+        "ready_ms": {
+          "n": 20,
+          "median": 23.617222499999997,
+          "mean": 24.1514602,
+          "p95": 33.076284,
+          "min": 15.414055,
+          "max": 40.172622
+        },
+        "settled_ms": {
+          "n": 20,
+          "median": 23.8928075,
+          "mean": 24.72244205,
+          "p95": 35.231037,
+          "min": 15.798103,
+          "max": 40.54097
+        },
+        "process_cpu_ms": {
+          "n": 20,
+          "median": 22.268034,
+          "mean": 23.6804608,
+          "p95": 33.340092,
+          "min": 16.518568,
+          "max": 34.804828
+        },
+        "encrypted_stream_upload_bytes": {
+          "n": 20,
+          "median": 7957.0,
+          "mean": 7947.9,
+          "p95": 7957,
+          "min": 7931,
+          "max": 7957
+        },
+        "encrypted_stream_download_bytes": {
+          "n": 20,
+          "median": 7339.0,
+          "mean": 7339,
+          "p95": 7339,
+          "min": 7339,
+          "max": 7339
+        },
+        "programmed_flash_bytes_after_boot": {
+          "n": 20,
+          "median": 1642.0,
+          "mean": 1642.75,
+          "p95": 1642,
+          "min": 1641,
+          "max": 1666
+        },
+        "erased_pages_after_boot": {
+          "n": 20,
+          "median": 0.0,
+          "mean": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "restart_setup_ms": {
+          "n": 20,
+          "median": 6.331798,
+          "mean": 6.5519374500000005,
+          "p95": 9.195557,
+          "min": 4.335539,
+          "max": 13.142727
+        },
+        "programmed_flash_bytes_including_boot": {
+          "n": 20,
+          "median": 3276.0,
+          "mean": 3277.25,
+          "p95": 3277,
+          "min": 3275,
+          "max": 3300
+        },
+        "erased_pages_including_boot": {
+          "n": 20,
+          "median": 4.0,
+          "mean": 4,
+          "p95": 4,
+          "min": 4,
+          "max": 4
+        },
+        "new_tls_connections": {
+          "n": 20,
+          "median": 2.0,
+          "mean": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "restart_setup_and_ready_ms": {
+          "n": 20,
+          "median": 29.4565,
+          "mean": 30.70339765,
+          "p95": 40.404818,
+          "min": 20.666076,
+          "max": 44.871779999999994
+        },
+        "encrypted_stream_total_bytes": {
+          "n": 20,
+          "median": 15296.0,
+          "mean": 15286.9,
+          "p95": 15296,
+          "min": 15270,
+          "max": 15296
+        }
+      },
+      "raw_samples": [
+        {
+          "utility_connect_ms": 7.99527,
+          "device_connect_ms": 4.574445,
+          "e2e_recovery_ms": 10.26813,
+          "ready_ms": 22.837845,
+          "settled_ms": 23.26365,
+          "process_cpu_ms": 23.760704,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.371318,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 28.209163,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 6.967635,
+          "device_connect_ms": 10.976444,
+          "e2e_recovery_ms": 8.823131,
+          "ready_ms": 26.76721,
+          "settled_ms": 27.262214,
+          "process_cpu_ms": 22.309097,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1641,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.599009,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 32.366219,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 4.274358,
+          "device_connect_ms": 6.952066,
+          "e2e_recovery_ms": 9.106598,
+          "ready_ms": 20.333022,
+          "settled_ms": 20.735113,
+          "process_cpu_ms": 18.80307,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 6.948597,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 27.281619,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 4.345792,
+          "device_connect_ms": 7.391403,
+          "e2e_recovery_ms": 11.35307,
+          "ready_ms": 23.090265,
+          "settled_ms": 23.293184,
+          "process_cpu_ms": 20.782255,
+          "encrypted_stream_upload_bytes": 7931,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1641,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 6.976823,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 30.067088,
+          "encrypted_stream_total_bytes": 15270
+        },
+        {
+          "utility_connect_ms": 4.827024,
+          "device_connect_ms": 4.01252,
+          "e2e_recovery_ms": 8.639174,
+          "ready_ms": 17.478718,
+          "settled_ms": 18.017344,
+          "process_cpu_ms": 18.172792,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1666,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 7.332784,
+          "programmed_flash_bytes_including_boot": 3300,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 24.811502,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 4.113252,
+          "device_connect_ms": 3.246955,
+          "e2e_recovery_ms": 8.053848,
+          "ready_ms": 15.414055,
+          "settled_ms": 15.798103,
+          "process_cpu_ms": 16.518568,
+          "encrypted_stream_upload_bytes": 7931,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.252021,
+          "programmed_flash_bytes_including_boot": 3277,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 20.666076,
+          "encrypted_stream_total_bytes": 15270
+        },
+        {
+          "utility_connect_ms": 3.632936,
+          "device_connect_ms": 3.739988,
+          "e2e_recovery_ms": 9.036119,
+          "ready_ms": 16.409043,
+          "settled_ms": 17.596508,
+          "process_cpu_ms": 18.51329,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.335539,
+          "programmed_flash_bytes_including_boot": 3277,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 20.744582,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 4.044836,
+          "device_connect_ms": 5.143272,
+          "e2e_recovery_ms": 9.692265,
+          "ready_ms": 18.880373,
+          "settled_ms": 19.196503,
+          "process_cpu_ms": 20.143331,
+          "encrypted_stream_upload_bytes": 7931,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1641,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.260717,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 24.14109,
+          "encrypted_stream_total_bytes": 15270
+        },
+        {
+          "utility_connect_ms": 6.895384,
+          "device_connect_ms": 6.907886,
+          "e2e_recovery_ms": 10.656604,
+          "ready_ms": 24.459874,
+          "settled_ms": 24.698349,
+          "process_cpu_ms": 24.711673,
+          "encrypted_stream_upload_bytes": 7931,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 6.759359,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 31.219233,
+          "encrypted_stream_total_bytes": 15270
+        },
+        {
+          "utility_connect_ms": 4.510946,
+          "device_connect_ms": 9.15449,
+          "e2e_recovery_ms": 10.478744,
+          "ready_ms": 24.14418,
+          "settled_ms": 24.492431,
+          "process_cpu_ms": 22.226971,
+          "encrypted_stream_upload_bytes": 7931,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1641,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.603228,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 28.747408,
+          "encrypted_stream_total_bytes": 15270
+        },
+        {
+          "utility_connect_ms": 4.048112,
+          "device_connect_ms": 6.064068,
+          "e2e_recovery_ms": 21.977534,
+          "ready_ms": 32.089714,
+          "settled_ms": 32.582715,
+          "process_cpu_ms": 34.804828,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.155731,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 37.245445000000004,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 4.989481,
+          "device_connect_ms": 4.073298,
+          "e2e_recovery_ms": 9.833406,
+          "ready_ms": 18.896185,
+          "settled_ms": 19.377955,
+          "process_cpu_ms": 20.952862,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 6.650523,
+          "programmed_flash_bytes_including_boot": 3277,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 25.546708,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 6.043437,
+          "device_connect_ms": 4.075403,
+          "e2e_recovery_ms": 14.154689,
+          "ready_ms": 24.273529,
+          "settled_ms": 24.914527,
+          "process_cpu_ms": 29.499545,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1641,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 7.563197,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 31.836726,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 5.011308,
+          "device_connect_ms": 3.325321,
+          "e2e_recovery_ms": 24.739655,
+          "ready_ms": 33.076284,
+          "settled_ms": 35.231037,
+          "process_cpu_ms": 33.340092,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1641,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 7.328534,
+          "programmed_flash_bytes_including_boot": 3275,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 40.404818,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 5.643243,
+          "device_connect_ms": 4.827209,
+          "e2e_recovery_ms": 29.70217,
+          "ready_ms": 40.172622,
+          "settled_ms": 40.54097,
+          "process_cpu_ms": 27.483903,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1641,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 4.699158,
+          "programmed_flash_bytes_including_boot": 3275,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 44.871779999999994,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 4.510633,
+          "device_connect_ms": 4.175739,
+          "e2e_recovery_ms": 12.91051,
+          "ready_ms": 21.596882,
+          "settled_ms": 21.968606,
+          "process_cpu_ms": 21.403735,
+          "encrypted_stream_upload_bytes": 7931,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 7.24903,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 28.845912000000002,
+          "encrypted_stream_total_bytes": 15270
+        },
+        {
+          "utility_connect_ms": 8.691755,
+          "device_connect_ms": 8.387752,
+          "e2e_recovery_ms": 11.69699,
+          "ready_ms": 28.776497,
+          "settled_ms": 29.293764,
+          "process_cpu_ms": 26.712522,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1641,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.601824,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 34.378321,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 5.070144,
+          "device_connect_ms": 7.28283,
+          "e2e_recovery_ms": 15.99158,
+          "ready_ms": 28.344554,
+          "settled_ms": 29.035284,
+          "process_cpu_ms": 27.006886,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 9.195557,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 37.540110999999996,
+          "encrypted_stream_total_bytes": 15296
+        },
+        {
+          "utility_connect_ms": 8.330566,
+          "device_connect_ms": 6.613914,
+          "e2e_recovery_ms": 11.096267,
+          "ready_ms": 26.040747,
+          "settled_ms": 26.542224,
+          "process_cpu_ms": 25.949609,
+          "encrypted_stream_upload_bytes": 7931,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1641,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 13.142727,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 39.183474000000004,
+          "encrypted_stream_total_bytes": 15270
+        },
+        {
+          "utility_connect_ms": 6.44831,
+          "device_connect_ms": 4.463302,
+          "e2e_recovery_ms": 9.035993,
+          "ready_ms": 19.947605,
+          "settled_ms": 20.60836,
+          "process_cpu_ms": 20.513483,
+          "encrypted_stream_upload_bytes": 7957,
+          "encrypted_stream_download_bytes": 7339,
+          "programmed_flash_bytes_after_boot": 1642,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 6.013073,
+          "programmed_flash_bytes_including_boot": 3276,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 25.960678,
+          "encrypted_stream_total_bytes": 15296
+        }
+      ],
+      "successes": 20,
+      "attempts": 20,
+      "warmups": 3,
+      "device_tls_resumed": true,
+      "utility_tls_resumed": true,
+      "device_tls_cache_bytes": 1299,
+      "utility_tls_cache_bytes": 1298,
+      "flash_live_bytes": 1601,
+      "note": "reuse_ram reconnects only device TLS; other cases restart both endpoints. Readiness excludes boot, intentional backoff and fault recovery."
+    },
+    {
+      "scenario": "reuse_ram",
+      "samples": {
+        "utility_connect_ms": {
+          "n": 20,
+          "median": 0.00025,
+          "mean": 0.0002869,
+          "p95": 0.000411,
+          "min": 0.00017,
+          "max": 0.000641
+        },
+        "device_connect_ms": {
+          "n": 20,
+          "median": 4.230662000000001,
+          "mean": 5.03542675,
+          "p95": 7.313134,
+          "min": 2.887284,
+          "max": 13.950228
+        },
+        "e2e_recovery_ms": {
+          "n": 20,
+          "median": 0.000501,
+          "mean": 0.00059555,
+          "p95": 0.000921,
+          "min": 0.000431,
+          "max": 0.001092
+        },
+        "ready_ms": {
+          "n": 20,
+          "median": 4.2313735,
+          "mean": 5.0363092,
+          "p95": 7.314405,
+          "min": 2.888165,
+          "max": 13.95151
+        },
+        "settled_ms": {
+          "n": 20,
+          "median": 4.662859,
+          "mean": 5.7589256,
+          "p95": 10.923161,
+          "min": 3.317827,
+          "max": 15.122387
+        },
+        "process_cpu_ms": {
+          "n": 20,
+          "median": 4.917707,
+          "mean": 5.99025465,
+          "p95": 9.852603,
+          "min": 3.442492,
+          "max": 16.837693
+        },
+        "encrypted_stream_upload_bytes": {
+          "n": 20,
+          "median": 2392.0,
+          "mean": 2443.75,
+          "p95": 2599,
+          "min": 2323,
+          "max": 2737
+        },
+        "encrypted_stream_download_bytes": {
+          "n": 20,
+          "median": 2054.0,
+          "mean": 2078.7,
+          "p95": 2132,
+          "min": 2054,
+          "max": 2158
+        },
+        "programmed_flash_bytes_after_boot": {
+          "n": 20,
+          "median": 1427.0,
+          "mean": 1450.5,
+          "p95": 1666,
+          "min": 1426,
+          "max": 1667
+        },
+        "erased_pages_after_boot": {
+          "n": 20,
+          "median": 0.0,
+          "mean": 0.4,
+          "p95": 4,
+          "min": 0,
+          "max": 4
+        },
+        "restart_setup_ms": {
+          "n": 20,
+          "median": 0.000486,
+          "mean": 0.000505,
+          "p95": 0.000621,
+          "min": 0.000411,
+          "max": 0.000742
+        },
+        "programmed_flash_bytes_including_boot": {
+          "n": 20,
+          "median": 1427.0,
+          "mean": 1450.5,
+          "p95": 1666,
+          "min": 1426,
+          "max": 1667
+        },
+        "erased_pages_including_boot": {
+          "n": 20,
+          "median": 0.0,
+          "mean": 0.4,
+          "p95": 4,
+          "min": 0,
+          "max": 4
+        },
+        "new_tls_connections": {
+          "n": 20,
+          "median": 1.0,
+          "mean": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "restart_setup_and_ready_ms": {
+          "n": 20,
+          "median": 4.2318095,
+          "mean": 5.0368142,
+          "p95": 7.315026,
+          "min": 2.8886149999999997,
+          "max": 13.952051
+        },
+        "encrypted_stream_total_bytes": {
+          "n": 20,
+          "median": 4472.0,
+          "mean": 4522.45,
+          "p95": 4731,
+          "min": 4377,
+          "max": 4895
+        }
+      },
+      "raw_samples": [
+        {
+          "utility_connect_ms": 0.000401,
+          "device_connect_ms": 4.123997,
+          "e2e_recovery_ms": 0.000441,
+          "ready_ms": 4.124839,
+          "settled_ms": 4.472899,
+          "process_cpu_ms": 4.266893,
+          "encrypted_stream_upload_bytes": 2461,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1426,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000511,
+          "programmed_flash_bytes_including_boot": 1426,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 4.12535,
+          "encrypted_stream_total_bytes": 4515
+        },
+        {
+          "utility_connect_ms": 0.000341,
+          "device_connect_ms": 3.687227,
+          "e2e_recovery_ms": 0.000551,
+          "ready_ms": 3.688119,
+          "settled_ms": 4.227636,
+          "process_cpu_ms": 4.190991,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2080,
+          "programmed_flash_bytes_after_boot": 1426,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000461,
+          "programmed_flash_bytes_including_boot": 1426,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 3.68858,
+          "encrypted_stream_total_bytes": 4472
+        },
+        {
+          "utility_connect_ms": 0.000211,
+          "device_connect_ms": 3.587206,
+          "e2e_recovery_ms": 0.000591,
+          "ready_ms": 3.588008,
+          "settled_ms": 3.811275,
+          "process_cpu_ms": 3.945196,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1427,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000461,
+          "programmed_flash_bytes_including_boot": 1427,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 3.588469,
+          "encrypted_stream_total_bytes": 4446
+        },
+        {
+          "utility_connect_ms": 0.00025,
+          "device_connect_ms": 2.887284,
+          "e2e_recovery_ms": 0.000631,
+          "ready_ms": 2.888165,
+          "settled_ms": 3.317827,
+          "process_cpu_ms": 3.442492,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2080,
+          "programmed_flash_bytes_after_boot": 1426,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.00045,
+          "programmed_flash_bytes_including_boot": 1426,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 2.8886149999999997,
+          "encrypted_stream_total_bytes": 4472
+        },
+        {
+          "utility_connect_ms": 0.00023,
+          "device_connect_ms": 6.947172,
+          "e2e_recovery_ms": 0.000781,
+          "ready_ms": 6.948183,
+          "settled_ms": 7.282438,
+          "process_cpu_ms": 7.3476,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1427,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000461,
+          "programmed_flash_bytes_including_boot": 1427,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 6.948644,
+          "encrypted_stream_total_bytes": 4446
+        },
+        {
+          "utility_connect_ms": 0.0002,
+          "device_connect_ms": 4.09565,
+          "e2e_recovery_ms": 0.000471,
+          "ready_ms": 4.096321,
+          "settled_ms": 4.638714,
+          "process_cpu_ms": 4.919432,
+          "encrypted_stream_upload_bytes": 2461,
+          "encrypted_stream_download_bytes": 2106,
+          "programmed_flash_bytes_after_boot": 1427,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000431,
+          "programmed_flash_bytes_including_boot": 1427,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 4.0967519999999995,
+          "encrypted_stream_total_bytes": 4567
+        },
+        {
+          "utility_connect_ms": 0.00025,
+          "device_connect_ms": 3.582011,
+          "e2e_recovery_ms": 0.000491,
+          "ready_ms": 3.582752,
+          "settled_ms": 4.43857,
+          "process_cpu_ms": 4.877021,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2080,
+          "programmed_flash_bytes_after_boot": 1667,
+          "erased_pages_after_boot": 4,
+          "restart_setup_ms": 0.000601,
+          "programmed_flash_bytes_including_boot": 1667,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 3.5833530000000002,
+          "encrypted_stream_total_bytes": 4472
+        },
+        {
+          "utility_connect_ms": 0.000361,
+          "device_connect_ms": 3.428422,
+          "e2e_recovery_ms": 0.000831,
+          "ready_ms": 3.429614,
+          "settled_ms": 3.76989,
+          "process_cpu_ms": 3.776248,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2080,
+          "programmed_flash_bytes_after_boot": 1426,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000541,
+          "programmed_flash_bytes_including_boot": 1426,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 3.430155,
+          "encrypted_stream_total_bytes": 4472
+        },
+        {
+          "utility_connect_ms": 0.000641,
+          "device_connect_ms": 4.387184,
+          "e2e_recovery_ms": 0.000621,
+          "ready_ms": 4.388446,
+          "settled_ms": 4.687004,
+          "process_cpu_ms": 4.212463,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1427,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000501,
+          "programmed_flash_bytes_including_boot": 1427,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 4.388947,
+          "encrypted_stream_total_bytes": 4446
+        },
+        {
+          "utility_connect_ms": 0.000231,
+          "device_connect_ms": 4.248806,
+          "e2e_recovery_ms": 0.000431,
+          "ready_ms": 4.249468,
+          "settled_ms": 5.044342,
+          "process_cpu_ms": 5.365941,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1426,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000411,
+          "programmed_flash_bytes_including_boot": 1426,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 4.249879,
+          "encrypted_stream_total_bytes": 4446
+        },
+        {
+          "utility_connect_ms": 0.0002,
+          "device_connect_ms": 4.650033,
+          "e2e_recovery_ms": 0.000491,
+          "ready_ms": 4.650724,
+          "settled_ms": 5.241728,
+          "process_cpu_ms": 6.075813,
+          "encrypted_stream_upload_bytes": 2530,
+          "encrypted_stream_download_bytes": 2132,
+          "programmed_flash_bytes_after_boot": 1427,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000521,
+          "programmed_flash_bytes_including_boot": 1427,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 4.651245,
+          "encrypted_stream_total_bytes": 4662
+        },
+        {
+          "utility_connect_ms": 0.00035,
+          "device_connect_ms": 7.313134,
+          "e2e_recovery_ms": 0.000921,
+          "ready_ms": 7.314405,
+          "settled_ms": 10.923161,
+          "process_cpu_ms": 9.852603,
+          "encrypted_stream_upload_bytes": 2461,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1426,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000621,
+          "programmed_flash_bytes_including_boot": 1426,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 7.315026,
+          "encrypted_stream_total_bytes": 4515
+        },
+        {
+          "utility_connect_ms": 0.00027,
+          "device_connect_ms": 6.004215,
+          "e2e_recovery_ms": 0.000681,
+          "ready_ms": 6.005166,
+          "settled_ms": 6.991448,
+          "process_cpu_ms": 6.882037,
+          "encrypted_stream_upload_bytes": 2599,
+          "encrypted_stream_download_bytes": 2132,
+          "programmed_flash_bytes_after_boot": 1427,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000431,
+          "programmed_flash_bytes_including_boot": 1427,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 6.005597,
+          "encrypted_stream_total_bytes": 4731
+        },
+        {
+          "utility_connect_ms": 0.00019,
+          "device_connect_ms": 13.950228,
+          "e2e_recovery_ms": 0.001092,
+          "ready_ms": 13.95151,
+          "settled_ms": 15.122387,
+          "process_cpu_ms": 16.837693,
+          "encrypted_stream_upload_bytes": 2737,
+          "encrypted_stream_download_bytes": 2158,
+          "programmed_flash_bytes_after_boot": 1427,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000541,
+          "programmed_flash_bytes_including_boot": 1427,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 13.952051,
+          "encrypted_stream_total_bytes": 4895
+        },
+        {
+          "utility_connect_ms": 0.000411,
+          "device_connect_ms": 6.405863,
+          "e2e_recovery_ms": 0.000501,
+          "ready_ms": 6.406775,
+          "settled_ms": 6.638568,
+          "process_cpu_ms": 7.702426,
+          "encrypted_stream_upload_bytes": 2323,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1427,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000491,
+          "programmed_flash_bytes_including_boot": 1427,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 6.407266,
+          "encrypted_stream_total_bytes": 4377
+        },
+        {
+          "utility_connect_ms": 0.000251,
+          "device_connect_ms": 4.869535,
+          "e2e_recovery_ms": 0.000501,
+          "ready_ms": 4.870287,
+          "settled_ms": 5.324996,
+          "process_cpu_ms": 5.340539,
+          "encrypted_stream_upload_bytes": 2461,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1426,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000742,
+          "programmed_flash_bytes_including_boot": 1426,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 4.871029,
+          "encrypted_stream_total_bytes": 4515
+        },
+        {
+          "utility_connect_ms": 0.00025,
+          "device_connect_ms": 4.609339,
+          "e2e_recovery_ms": 0.000491,
+          "ready_ms": 4.61008,
+          "settled_ms": 6.402678,
+          "process_cpu_ms": 7.10742,
+          "encrypted_stream_upload_bytes": 2530,
+          "encrypted_stream_download_bytes": 2132,
+          "programmed_flash_bytes_after_boot": 1666,
+          "erased_pages_after_boot": 4,
+          "restart_setup_ms": 0.000481,
+          "programmed_flash_bytes_including_boot": 1666,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 4.610561,
+          "encrypted_stream_total_bytes": 4662
+        },
+        {
+          "utility_connect_ms": 0.00021,
+          "device_connect_ms": 3.624711,
+          "e2e_recovery_ms": 0.000481,
+          "ready_ms": 3.625402,
+          "settled_ms": 3.884476,
+          "process_cpu_ms": 4.240084,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1427,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000471,
+          "programmed_flash_bytes_including_boot": 1427,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 3.625873,
+          "encrypted_stream_total_bytes": 4446
+        },
+        {
+          "utility_connect_ms": 0.00017,
+          "device_connect_ms": 4.094,
+          "e2e_recovery_ms": 0.000471,
+          "ready_ms": 4.094641,
+          "settled_ms": 4.507061,
+          "process_cpu_ms": 4.506219,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1426,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000511,
+          "programmed_flash_bytes_including_boot": 1426,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 4.095152000000001,
+          "encrypted_stream_total_bytes": 4446
+        },
+        {
+          "utility_connect_ms": 0.00032,
+          "device_connect_ms": 4.212518,
+          "e2e_recovery_ms": 0.000441,
+          "ready_ms": 4.213279,
+          "settled_ms": 4.451414,
+          "process_cpu_ms": 4.915982,
+          "encrypted_stream_upload_bytes": 2392,
+          "encrypted_stream_download_bytes": 2054,
+          "programmed_flash_bytes_after_boot": 1426,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 0.000461,
+          "programmed_flash_bytes_including_boot": 1426,
+          "erased_pages_including_boot": 0,
+          "new_tls_connections": 1,
+          "restart_setup_and_ready_ms": 4.21374,
+          "encrypted_stream_total_bytes": 4446
+        }
+      ],
+      "successes": 20,
+      "attempts": 20,
+      "warmups": 3,
+      "device_tls_resumed": true,
+      "utility_tls_resumed": false,
+      "device_tls_cache_bytes": 1298,
+      "utility_tls_cache_bytes": 1299,
+      "flash_live_bytes": 1600,
+      "note": "reuse_ram reconnects only device TLS; other cases restart both endpoints. Readiness excludes boot, intentional backoff and fault recovery."
+    },
+    {
+      "scenario": "credential_miss",
+      "samples": {
+        "utility_connect_ms": {
+          "n": 5,
+          "median": 4.276127,
+          "mean": 6.0251142,
+          "p95": 10.928741,
+          "min": 4.105366,
+          "max": 10.928741
+        },
+        "device_connect_ms": {
+          "n": 5,
+          "median": 4.367175,
+          "mean": 4.9595664,
+          "p95": 6.180319,
+          "min": 4.037793,
+          "max": 6.180319
+        },
+        "e2e_recovery_ms": {
+          "n": 5,
+          "median": 6014.87059,
+          "mean": 6015.0694956,
+          "p95": 6020.938769,
+          "min": 6010.652552,
+          "max": 6020.938769
+        },
+        "ready_ms": {
+          "n": 5,
+          "median": 6023.343131,
+          "mean": 6026.0541762,
+          "p95": 6031.904494,
+          "min": 6020.83742,
+          "max": 6031.904494
+        },
+        "settled_ms": {
+          "n": 5,
+          "median": 6023.693726,
+          "mean": 6026.4443632,
+          "p95": 6032.39467,
+          "min": 6021.095963,
+          "max": 6032.39467
+        },
+        "process_cpu_ms": {
+          "n": 5,
+          "median": 46.399556,
+          "mean": 46.4759192,
+          "p95": 51.629857,
+          "min": 40.921742,
+          "max": 51.629857
+        },
+        "encrypted_stream_upload_bytes": {
+          "n": 5,
+          "median": 14648,
+          "mean": 14648,
+          "p95": 14648,
+          "min": 14648,
+          "max": 14648
+        },
+        "encrypted_stream_download_bytes": {
+          "n": 5,
+          "median": 14030,
+          "mean": 14030,
+          "p95": 14030,
+          "min": 14030,
+          "max": 14030
+        },
+        "programmed_flash_bytes_after_boot": {
+          "n": 5,
+          "median": 1666,
+          "mean": 1666.2,
+          "p95": 1667,
+          "min": 1666,
+          "max": 1667
+        },
+        "erased_pages_after_boot": {
+          "n": 5,
+          "median": 0,
+          "mean": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "restart_setup_ms": {
+          "n": 5,
+          "median": 5.800444,
+          "mean": 9.8944468,
+          "p95": 25.678045,
+          "min": 5.070127,
+          "max": 25.678045
+        },
+        "programmed_flash_bytes_including_boot": {
+          "n": 5,
+          "median": 3301,
+          "mean": 3301.6,
+          "p95": 3303,
+          "min": 3301,
+          "max": 3303
+        },
+        "erased_pages_including_boot": {
+          "n": 5,
+          "median": 4,
+          "mean": 4,
+          "p95": 4,
+          "min": 4,
+          "max": 4
+        },
+        "new_tls_connections": {
+          "n": 5,
+          "median": 2,
+          "mean": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "restart_setup_and_ready_ms": {
+          "n": 5,
+          "median": 6030.482987,
+          "mean": 6035.948623,
+          "p95": 6057.582539,
+          "min": 6026.637864,
+          "max": 6057.582539
+        },
+        "encrypted_stream_total_bytes": {
+          "n": 5,
+          "median": 28678,
+          "mean": 28678,
+          "p95": 28678,
+          "min": 28678,
+          "max": 28678
+        }
+      },
+      "raw_samples": [
+        {
+          "utility_connect_ms": 6.595922,
+          "device_connect_ms": 4.247092,
+          "e2e_recovery_ms": 6011.947607,
+          "ready_ms": 6022.790621,
+          "settled_ms": 6023.182183,
+          "process_cpu_ms": 46.399556,
+          "encrypted_stream_upload_bytes": 14648,
+          "encrypted_stream_download_bytes": 14030,
+          "programmed_flash_bytes_after_boot": 1667,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 7.692366,
+          "programmed_flash_bytes_including_boot": 3303,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 6030.482987,
+          "encrypted_stream_total_bytes": 28678
+        },
+        {
+          "utility_connect_ms": 4.276127,
+          "device_connect_ms": 6.180319,
+          "e2e_recovery_ms": 6020.938769,
+          "ready_ms": 6031.395215,
+          "settled_ms": 6031.855274,
+          "process_cpu_ms": 50.129378,
+          "encrypted_stream_upload_bytes": 14648,
+          "encrypted_stream_download_bytes": 14030,
+          "programmed_flash_bytes_after_boot": 1666,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.231252,
+          "programmed_flash_bytes_including_boot": 3302,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 6036.626466999999,
+          "encrypted_stream_total_bytes": 28678
+        },
+        {
+          "utility_connect_ms": 4.219415,
+          "device_connect_ms": 5.965453,
+          "e2e_recovery_ms": 6010.652552,
+          "ready_ms": 6020.83742,
+          "settled_ms": 6021.095963,
+          "process_cpu_ms": 43.299063,
+          "encrypted_stream_upload_bytes": 14648,
+          "encrypted_stream_download_bytes": 14030,
+          "programmed_flash_bytes_after_boot": 1666,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.800444,
+          "programmed_flash_bytes_including_boot": 3301,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 6026.637864,
+          "encrypted_stream_total_bytes": 28678
+        },
+        {
+          "utility_connect_ms": 10.928741,
+          "device_connect_ms": 4.037793,
+          "e2e_recovery_ms": 6016.93796,
+          "ready_ms": 6031.904494,
+          "settled_ms": 6032.39467,
+          "process_cpu_ms": 51.629857,
+          "encrypted_stream_upload_bytes": 14648,
+          "encrypted_stream_download_bytes": 14030,
+          "programmed_flash_bytes_after_boot": 1666,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 25.678045,
+          "programmed_flash_bytes_including_boot": 3301,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 6057.582539,
+          "encrypted_stream_total_bytes": 28678
+        },
+        {
+          "utility_connect_ms": 4.105366,
+          "device_connect_ms": 4.367175,
+          "e2e_recovery_ms": 6014.87059,
+          "ready_ms": 6023.343131,
+          "settled_ms": 6023.693726,
+          "process_cpu_ms": 40.921742,
+          "encrypted_stream_upload_bytes": 14648,
+          "encrypted_stream_download_bytes": 14030,
+          "programmed_flash_bytes_after_boot": 1666,
+          "erased_pages_after_boot": 0,
+          "restart_setup_ms": 5.070127,
+          "programmed_flash_bytes_including_boot": 3301,
+          "erased_pages_including_boot": 4,
+          "new_tls_connections": 2,
+          "restart_setup_and_ready_ms": 6028.413258,
+          "encrypted_stream_total_bytes": 28678
+        }
+      ],
+      "successes": 5,
+      "attempts": 5,
+      "warmups": 1,
+      "device_tls_resumed": true,
+      "utility_tls_resumed": true,
+      "device_tls_cache_bytes": 1299,
+      "utility_tls_cache_bytes": 1300,
+      "flash_live_bytes": 1601,
+      "note": "reuse_ram reconnects only device TLS; other cases restart both endpoints. Readiness excludes boot, intentional backoff and fault recovery."
+    }
+  ]
+}

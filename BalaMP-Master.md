@@ -1,12 +1,12 @@
 # Master Design Document
 ## Post-Quantum Secure MQTT for Smart Grid Communication
 
-**Version:** Master, design **v2.2**, amended 2026-09-29 by the eight finalized clarifications of the remediation
-(Appendix F; the implementation status of each item is in IMPLEMENTATION-ROADMAP §13)
+**Version:** Master **v3 stateful PASR amendment**, 2026-12-03; retains the v2.2 design history.
+**Current resumption contract:** [docs/STATEFUL-PASR.md](docs/STATEFUL-PASR.md). Validation and file status: [CLAUDE.md](CLAUDE.md).
 **Status:** Design Authority / source of truth
 **Team 14, NIT Karnataka:** Sanga Balanarsimha (231IT062) · C. Lohith Kumar Reddy (231IT016) · P. Pavan Kumar (231IT046)
 **Guide:** Dr. Bhawana Rudra · B.Tech IT · Major Project IT449
-**Date:** 2026-09-22
+**Original date:** 2026-09-22 · **Stateful amendment:** 2026-12-03
 
 ---
 
@@ -24,7 +24,7 @@ It consolidates four earlier sources:
 | [BalaMP-Audit.md](BalaMP-Audit.md) | Constrained-IoT / smart-grid audit of v2.1 | Its findings and changes are adopted here (§17–§19) |
 | [design-validation/](design-validation/) | Docker evidence: 80 validation scenarios, network attacks, costs, audit experiments | Evidence registry (§32) |
 
-**The two older documents have not been edited.** They record v2.1 as it was frozen. Where they disagree
+**The two older documents retain their v2.1 bodies**, with explicit historical-status notices. Where they disagree
 with this document, this document wins.
 
 **How decisions change from now on.** Every decision is a record in §20. To change one:
@@ -59,7 +59,7 @@ afford.
 |---|---|---|
 | **PCHC-MQTT** · Per-topic Cryptographic Hierarchy Control | A signed policy assigns every topic a tier: TELEMETRY, ALERT or CONTROL | Hybrid TLS 1.3 on every hop. An end-to-end hybrid KEM-MQTT session between device and utility, with the policy bound into its keys. Commands signed with ML-DSA-65. High-rate set-points authorised by signed, session-bound GRANTs |
 | **PQC-FOTA** · Post-Quantum Firmware and policy Over-The-Air | Firmware **and** the policy itself are updated through one signed pipeline | SLH-DSA-SHA2-128s manifests from an offline station; at least two trust anchors with revocation; RFC 6962 Merkle-authenticated chunks; A/B slots with commit after boot; anti-rollback counters |
-| **PASR-MQTT** · Policy-Aware Session Resumption | Devices recover after outages without repeating the full post-quantum handshake, only as the policy allows | Utility-issued single-use tickets (STEK-sealed); PSK or PSK+KEM modes; crash-safe persistence; one-round-trip resume over persistent MQTT sessions |
+| **PASR-MQTT** · Policy-Aware Session Resumption | Devices recover after outages without repeating the full post-quantum handshake, only as the policy allows | Stateful per-device handle + PSK; fresh X-Wing in the selected PSK_KEM profile; commit after Finished; durable TLS resumption on both broker-facing links; safe full-authentication fallback |
 
 **What changed in v2.2** (the result of the constrained-IoT audit, §18–§19):
 
@@ -104,7 +104,7 @@ afford.
 | **Curious or compromised broker** | Everything the network attacker can do, plus: read what it terminates (TLS), store and serve stale retained messages, drop or reorder, attempt to modify relayed messages | Yes, for confidentiality and integrity; **not** for availability |
 | **Captured device(s)** | Full access to their own keys and flash (including through side channels). Act beyond their authorisation: other devices' topics, forged commands, cloning | Yes; damage must stay per-device |
 | **Future quantum computer** | Breaks X25519, ECDSA and RSA on recorded data, or live once it exists | Yes |
-| **Stolen utility secrets** | STEK, utility E2E key, command key | Analysed as risks (§23.7): the STEK and command key belong in an HSM |
+| **Stolen utility secrets** | Per-device PSK database, utility E2E key, command key | Database compromise affects many identities; production secret protection is required (§23.7) |
 | **Compromised utility headend** (signing service included) | Anything | **No**, but GRANT bounds give devices local safety limits (§13.4) |
 | **Compromised offline signing station** | Sign malicious firmware | **No**; mitigated by anchor revocation (§15.14) |
 | **Denial of service** | Flooding, radio jamming, broker dropping messages | **No** (detectable only; §2.4) |
@@ -120,7 +120,7 @@ the E2E key, §4.4), manufacturing and provisioning, and the private CA.
 | G2 | Alerts and commands confidential and intact against the broker | E2E hybrid KEM-MQTT session (§9) |
 | G3 | Commands authentic against the broker and captured devices | ML-DSA-65 for discrete commands and GRANTs; SETPOINTs only within a signed GRANT (§13) |
 | G4 | No silent downgrade of policy or tier | Signed, monotonic policy; POLICY_INFO bound into keys; strongest rule wins with CONTROL as default; receivers enforce tier by topic (§11, §12) |
-| G5 | Replay protection for messages, handshakes, tickets, updates and commands | Two-phase sequence checks, nonces, key confirmation, single-use tickets, monotonic versions, epoch-based command sequence (§9.6, §13.6, §14.5) |
+| G5 | Replay protection for messages, handshakes, tickets, updates and commands | Two-phase sequence checks, nonces, fresh key confirmation, atomic credential rotation, monotonic versions, epoch-based command sequence (§9.6, §13.6, §14.5) |
 | G6 | Firmware and policy authentic, intact, not rollback-able | SLH-DSA-128s + Merkle + persisted monotonic versions; ≥ 2 anchors with revocation (§15) |
 | G7 | Least privilege for captured devices | Per-device certificates, ACL and keys; utility-only signing (§10.1, §4.7) |
 | G8 | Forward secrecy | Ephemeral hybrid KEM in full handshakes and PSK+KEM resumes; PSK chains capped at 7 days (§9.4, §14) |
@@ -171,7 +171,7 @@ These constraints shaped v2.2. The evidence is in §22 and the audit.
 | P5 | **The broker is not trusted with alerts or commands** | End-to-end protection runs device ↔ utility; the broker only relays ciphertext |
 | P6 | **Nothing depends on the device clock to connect** | Time comes from the authenticated utility handshake; TLS on the device skips time checks (§8.8) |
 | P7 | **Idempotent under MQTT reality** | QoS 1 duplicates, loss, reordering, crashes and restarts are normal; every handler is idempotent or explicitly ordered |
-| P8 | **Persist, then respond** | Any state that makes a promise (a consumed ticket, an allocated command sequence, an applied command) is durable before the promise is sent |
+| P8 | **Persist, then respond** | Any state that makes a promise (a committed credential replacement, an allocated command sequence, an applied command) is durable before the promise is sent |
 | P9 | **Fit the device, not the laptop** | Every artifact and buffer respects the smallest class that must receive it (packet limit, RAM, flash). Class profiles live in the signed policy, never negotiated on the wire |
 | P10 | **Round trips and wake-ups before cycles** | On cellular links, remove round trips and reconnects first; cryptographic cycles are rarely the bottleneck (§22) |
 | P11 | **Evidence before claims** | No number without a label; no claim without a test; laptop numbers are never meter numbers |
@@ -188,7 +188,7 @@ These constraints shaped v2.2. The evidence is in §22 and the audit.
                     └──────────────────────────────────────────────┬─────────────────────────────────┘
                                                                    │ signed artifacts
  ┌────────── Field ──────────┐        ┌──────── Broker ────────┐   ▼   ┌───────────── Utility / control center ──────────┐
- │ C3 device (e.g. nRF9160)  │        │ Mosquitto 2.0           │       │ E2E endpoint · ticket issuer (STEK, SQLite WAL)│
+ │ C3 device (e.g. nRF9160)  │        │ Mosquitto 2.0           │       │ E2E endpoint · credential store (SQLite WAL)│
  │ C2 device (constrained)   │══TLS══▶│ TLS 1.3 only, hybrid-   │◀═TLS═▶│ command service (ML-DSA-65 key in HSM,         │
  │ C4 gateway ◀─DLMS/COSEM─  │ 1.3    │ only groups, ECDSA certs│  1.3  │   separate from the E2E KEM key)               │
  │   C0/C1 meters            │ hybrid │ ACL from signed policy  │       │ artifact publisher · registry · zone keys      │
@@ -268,7 +268,7 @@ topic names, sizes and timing. **Never sees:** ALERT or CONTROL plaintext, or an
 | Component | Function | Key material | Persistence |
 |---|---|---|---|
 | E2E endpoint | Runs the utility side of the handshake and PASR; opens alerts, sends ACKs | Utility E2E hybrid key (static) | Sessions in RAM (recoverable through resync + PASR) |
-| Ticket issuer | Issues and validates tickets (9 checks); maintains the used-ticket set | STEK (rotated every 24 h; **HSM in production**) | **SQLite WAL**: used tickets, STEK metadata |
+| Credential authority | Checks current identity, policy digest, provisioning, expiry and PSK proof; rotates only after DF | Unique per-device PSK | SQLite current row per device, external restore fence |
 | **Command service** | Allocates epoch ‖ counter sequences; signs discrete commands and GRANTs; keeps the redelivery queue | ML-DSA-65 command key, **held apart from the E2E key** (HSM or a separate service). **Prototype:** one process holds both keys, in its keyring in the utility database (DR-051); the separation is a production requirement, not implemented (§25 L16) | **SQLite WAL**: sequences, queue, statuses |
 | Artifact publisher | Relays station-signed manifests (split into parts) and chunks as retained messages; cleans up after the retention window | none (the station signs) | Rollout state |
 | Registry | device ID → class, E2E public key, active/revoked, declared max packet size | — | SQLite |
@@ -311,7 +311,7 @@ too (§23.7).
 | Station anchors A, B | SLH-DSA-SHA2-128s | Offline station (separate custodians) | Every bootloader (32 B each) | At fleet setup | Never; replaced only by revocation | KEYREVOKE(A) signed by B; B is never revoked (DR-050) | A: firmware forgery until revoked. B: fatal (DR-050 trade-off) |
 | Utility E2E static key | X25519 + ML-KEM-768 | Utility | Devices, through the signed policy | Utility setup | A new policy naming a prepared key (DR-051) | New policy | Read **new** sessions of devices that use it (RISK test); **cannot forge commands** |
 | Utility command key | ML-DSA-65 | Command service / HSM | Devices, through the signed policy | Utility setup | A new policy naming a prepared key (DR-051) | New policy | Forge commands and GRANTs, so it must live in an HSM |
-| STEK | 256-bit, ChaCha20-Poly1305 | Utility (HSM in production) | — | Every 24 h | 24 h; retired after the maximum ticket lifetime | Retire kid | Mint tickets and impersonate devices on PASR (RISK test), so HSM |
+| E2E resumption PSK | 256-bit, HKDF-derived | One device and utility | None | After authenticated DF/NT | Credential expiry and inherited chain cap | Invalidate current device row | Impersonate that relationship; database theft can affect many devices |
 | Device E2E static key | X25519 + ML-KEM-768 | Device | Utility registry | Provisioning | Re-provisioning | Registry | Impersonate **that** device |
 | Device TLS key + certificate | ECDSA P-256 | Device | Broker (through the CA) | Provisioning | CA re-issue | Registry/ACL (+ CRL) | Hop impersonation of that device (TELEMETRY only) |
 | Broker TLS key + certificate | ECDSA P-256 | Broker | Devices (through the CA) | Broker setup | Before expiry, with CA overlap | CA | Impersonate the broker at the hop (TELEMETRY only; ALERT/CONTROL remain E2E) |
@@ -351,7 +351,7 @@ single part's numbers are taken as representative of "all IoT".
 | Network | NB-IoT or LTE-M modem (AT commands; offloaded TLS is not post-quantum) |
 | Energy | Mains (electricity meter comms module) or battery (gas/water) |
 | Crypto capability | Cold start ≈ 19.7 M cycles: ~0.31 s at 64 MHz on an M4, ~1.05 s on an M0+ at 125 MHz (lower bounds) [ANALYTICAL from LIT] |
-| Supported profile | **CONSTRAINED:** TLS max_fragment_length 512–1,024; stack-optimised PQ code; artifacts streamed to flash; manifest verified from flash; small packet limit (e.g. 4 KiB); batched or persistent reconnect |
+| Supported profile | **CONSTRAINED MCU target:** TLS max_fragment_length 512–1,024; stack-optimised PQ code; streamed artifacts; small packet limit and batched/persistent reconnect. The Python adapter does not negotiate max_fragment_length; its RAM measurements do not validate this MCU target |
 | What cannot run | The default profile (16 KB TLS records ×2 plus fast PQ code: peak ≈ 50 KB before the application); a single-packet 16 KB manifest; per-command ML-DSA at 5-s rates |
 | Why | RAM (§22.2), packet limit [DOCKER T1], airtime (§22.8) |
 
@@ -406,10 +406,10 @@ It provides:
 | Parameter | Value |
 |---|---|
 | Key exchange | X25519MLKEM768 (SecP256r1MLKEM768 also allowed), **pinned hybrid-only** on broker and devices |
-| Cipher suite | One per device class (§6.5): `TLS_AES_256_GCM_SHA384` (the default, and what the utility uses) or `TLS_CHACHA20_POLY1305_SHA256` |
+| Cipher suite | Python allow-list: `TLS_AES_256_GCM_SHA384` and `TLS_CHACHA20_POLY1305_SHA256`. Selecting exactly one per device class remains an MCU deployment target (§6.5) |
 | Authentication | ECDSA P-256 certificates, mutual |
 | Resumption | Standard TLS 1.3 tickets (psk_dhe_ke). Hop ticket lifetime 7,200 s [DOCKER T2]; not our contribution |
-| Record size | Default 16 KiB; the constrained profile asks for max_fragment_length 512–1,024, which the broker honours [DOCKER T3] |
+| Record size | Python uses the TLS default. The MCU target asks for max_fragment_length 512–1,024; broker support was separately tested [DOCKER T3], but the Python adapter does not send that extension |
 
 ## 6.2 X25519 + ML-KEM-768
 
@@ -447,18 +447,20 @@ attacker cannot mix and match halves. SHA3-256 is available anyway, because ML-K
 
 ## 6.5 AEAD
 
-There is **one AEAD per device class**, used at **both** layers (v2.2 change):
+There is **one E2E AEAD per device class**. The intended MCU deployment also selects the corresponding TLS
+suite; the current Python TLS allow-list permits both suites:
 
 | Class situation | TLS cipher suite | E2E AEAD |
 |---|---|---|
 | AES hardware present (C3 SoCs, gateways, utility) | `TLS_AES_256_GCM_SHA384` | AES-256-GCM |
 | No AES hardware (some C2) | `TLS_CHACHA20_POLY1305_SHA256` | ChaCha20-Poly1305 |
 
-The class value is set in the signed policy (`aead`).
+The E2E class value is set in the signed policy (`aead`). The TLS adapter allows AES-256-GCM and
+ChaCha20-Poly1305; exact per-class TLS preference is not automatically selected by the current factory.
 
 **Nonces** are counter-based: `direction(1) ‖ 000 ‖ seq(8)`, with separate keys per tier and direction.
-**Session keys and their counters live only in RAM, and die together** (§9.7). STEK-sealed tickets use
-ChaCha20-Poly1305 at the utility, with random 96-bit nonces.
+**Traffic keys and counters live only in RAM and die together** (§9.7). Durable E2E and TLS resumption credentials
+are separate secrets. The v3 E2E handle is not encrypted; NT still uses authenticated encryption.
 
 ## 6.6 HKDF
 
@@ -634,7 +636,7 @@ Cycle counts are Cortex-M4 [LIT pqm4, 24 MHz, no wait states] unless stated othe
 
 | Aspect | Content |
 |---|---|
-| **Chosen** | E2E AEAD **and** TLS suite `TLS_CHACHA20_POLY1305_SHA256` for classes **without** AES hardware; STEK ticket sealing at the utility |
+| **Chosen** | E2E AEAD **and** TLS suite `TLS_CHACHA20_POLY1305_SHA256` for classes **without** AES hardware; E2E NT encryption when the class selects it |
 | **Alternatives considered** | AES-GCM in software; Ascon-AEAD128 |
 | **Why chosen** | Fast and constant-time in plain software; 256-bit key; an RFC 8439 standard with a TLS 1.3 suite |
 | **Why not software AES** | Slow, and table implementations leak timing |
@@ -872,45 +874,21 @@ curious broker sees no alert plaintext, and a forged command is rejected.
 **Known in advance:** the device knows `pk_U` from its signed policy; the utility knows `pk_D` and the
 device class from its registry. HKEM = hybrid KEM (§6.2).
 
-**Full handshake (v2.2)**
+**Current full establishment (v3).** CH and SH retain the static/ephemeral X-Wing construction and wire
+fields. Both peers hash the complete canonical policy into the transcript. The key schedule is separated
+by `pqgrid/v3/stateful-pasr`. DF authenticates the device and its alert bundle. Before accepting the session
+or delivering alerts, the utility commits a new per-device credential (or invalidates resumption for NONE).
+The device stores the replacement only after authenticating NT. Full authentication ends prior resumption authority.
 
-```
-Device D                                                           Utility U   (the broker only relays)
-(pk_e, sk_e) ← HKEM.KeyGen()                      ephemeral → forward secrecy
-(ss_U, ct_U) ← HKEM.Encaps(pk_U)                  only U can open → authenticates U
-K_B ← HKDF(ss_U, "early" ‖ H(pk_e, ct_U, n_D))
-CH:  pk_e, ct_U, n_D, AEAD_KB(id_D ‖ class ‖ POLICY_INFO_D ‖ fw_version ‖ device_time)   ──────────▶
-                                   ss_U ← Decaps(ct_U); open; check id = topic id; registered & active;
-                                   class matches; POLICY_INFO_D = current (device_time informational)
-                                   (ss_e, ct_e) ← Encaps(pk_e); (ss_D, ct_D) ← Encaps(pk_D)   → authenticates D
-                                   K1 ← HKDF(ss_e ‖ ss_U, H(CH))
-                                   K_master ← HKDF-Extract(H(transcript), ss_e ‖ ss_U ‖ ss_D)
-      ◀── SH: ct_e, n_U, AEAD_K1(ct_D ‖ POLICY_INFO_U ‖ resume_mode ‖ chain_expiry ‖ utility_time), MAC_U
-ss_e ← Decaps(ct_e); open; check POLICY_INFO_U = installed; ss_D ← Decaps(ct_D); K_master; verify MAC_U
-set clock from utility_time; persist time_floor if due
-DF:  MAC_D ‖ bundle(envelopes…)        ─────────▶  verify MAC_D → session established; THEN process the
-                                                     bundled envelopes in order (e.g. queued alerts)
-      ◀── NT: AEAD(ticket) ‖ ACKs   or   FIN: MAC(fin key, sid) ‖ ACKs            (PASR, §14)
-```
+**Current resumption.** RH → RS → DF → NT uses a 17-byte opaque handle and PSK proof. The selected PSK_KEM
+profile includes a fresh X-Wing exchange. RH validates but does not consume the current credential; replacement
+occurs after verified DF with an atomic parent-handle check. See §14 and [the complete contract](docs/STATEFUL-PASR.md).
+“First data after one E2E round trip” describes when DF can be sent; it is not a guarantee of total reconnect
+latency. NT, storage, TCP/TLS, MQTT and retries also cost time. There is no operational 0-RTT data.
 
-**Resume (v2.2, one round trip to data)**
-
-```
-D: RH: blob, n_D, mode, [pk_e′ if PSK_KEM], id, POLICY_INFO, fw_version, device_time,
-       binder = MAC(HKDF(psk, "binder"), H(all fields))                                  ──────────▶
-U: 9 checks → persist "ticket used" (SQLite, synchronous) → [ (ss_e′, ct_e′) ← HKEM.Encaps(pk_e′) ]
-   K_master′ = HKDF-Extract(H(transcript), psk ‖ [ss_e′])
-                                    ◀── RS: n_U, [ct_e′], (utility_time ‖ chain_expiry), MAC_U
-D: verify MAC_U, set clock → DF: MAC_D ‖ bundle(envelopes…) ──▶ U: verify → session; process bundle
-                                    ◀── NT (new ticket, same chain expiry) ‖ ACKs
-```
-
-**Freshness of utility_time** (DR-053, audit M-2): the device resends its outstanding CH or RH identically, and accepts
-a reply to it, only within the **attempt lifetime** `max(DUP_WINDOW, PENDING_TTL)` of its own clock since the hello was
-built (the longest the utility can still answer it); after that it abandons the hello (an RH together with its ticket)
-and builds a new one. So `utility_time` adopted from SH/RS is never older than that lifetime, whatever a broker holds
-back. A PSK RH kept in flash for a resend after a reboot stores its build time and is dropped at boot if its age is
-unknown or too great.
+**Freshness of utility_time.** A live process retries its identical CH/RH only within
+`max(DUP_WINDOW, PENDING_TTL)`. A stale reply is rejected before setting the clock. On reboot the device
+forgets pending cryptographic state and builds a fresh hello; it keeps its current credential until valid NT.
 
 **DF binds its bundle** (DR-044, decided 2026-09-25):
 
@@ -942,12 +920,12 @@ appending envelopes fails the key confirmation.
   §16). Every envelope stays in the device's outbox until its end-to-end ACK arrives. If
   DF, NT or the ACKs are lost, the device resends the **identical** DF bytes. The utility's duplicate cache
   answers identically. Envelopes are deduplicated by sequence number and alert ID.
-- **Measured effect** [SIM T6]: time to the first protected message on NB-IoT-good falls from 8.25 s to
+- **Historical v2 measured/modelled effect; not a v3 result** [SIM T6]: time to the first protected message on NB-IoT-good falls from 8.25 s to
   6.02 s (−27%) when combined with a persistent MQTT session (§10.4).
 - **Status:** implemented in `pqgrid` and tested [DOCKER, SIM]; a session is installed only if its POLICY_INFO is
   still the current policy when DF arrives (§12, remediation M1). Not validated on MCU hardware [HW].
 
-**Measured sizes** [DOCKER, v2.2 code] (pinned by tests; meter-0001/smart_meter for PSK, der-0001/der_ctrl for PSK+KEM; sizes
+**Historical sealed-ticket sizes** [DOCKER, v2.2 code] (not current v3 assertions; meter-0001/smart_meter for PSK, der-0001/der_ctrl for PSK+KEM; sizes
 depend slightly on the lengths of the device ID and class name). The v2.1 bench figures are kept in brackets:
 
 | Exchange | Bytes (CH/RH + SH/RS + DF + NT = total) |
@@ -960,7 +938,7 @@ depend slightly on the lengths of the device ID and class name). The v2.1 bench 
 The differences come from v2.2 fields: the 16-bit ticket key id, the DF bundle field, the ACK field in NT and a flat
 RS layout (IMPLEMENTATION-ROADMAP §8.6).
 
-**Laptop compute** [DOCKER]: the full handshake re-measured on the v2.2 code (`results/objective1.md`, from
+**Historical laptop compute, not v3 measurements** [DOCKER]: the full handshake re-measured on the v2.2 code (`results/objective1.md`, from
 `tools/bench_objective1.py`, median of 180 after 20 warm-up); the resume rows are still the v2.1 bench:
 
 | Exchange | Device | Utility |
@@ -982,7 +960,7 @@ For device-class cycles see §22.1.
   - resumption: `res|ticket_id` (psk), `binder`;
   - `new-ticket` and `fin`.
 - **Separate keys per tier and direction**, so nonce counters never collide across uses.
-- **Signature keys are separate from KEM keys** (command key ≠ E2E key); the ticket-sealing key (STEK) is
+- **Signature keys are separate from KEM keys** (command key ≠ E2E key). The former v2 ticket-sealing key was
   utility-only.
 
 ## 9.6 Replay Protection
@@ -991,7 +969,7 @@ For device-class cycles see §22.1.
 |---|---|---|
 | Handshake | Fresh nonces n_D, n_U; transcript-bound MACs; one half-open state per device, forgotten after PENDING_TTL | A3, replayed old CH (EDGE), handshake flood |
 | Duplicates | Identical reply within DUP_WINDOW for identical CH/DF/RH bytes (QoS 1 reality) | EDGE duplicates |
-| Tickets | Single use, consumed after the binder check, persisted **before** RS (§14.5) | P1, P2, consumed after restart |
+| Credentials | RH validates; verified DF atomically replaces the parent before acceptance/NT (§14) | Replay, stale-parent CAS, lost NT and restart tests |
 | Envelopes | Per-direction sequence numbers; **two-phase check**: validate before AEAD, accept after, so a forged envelope never burns a valid number | A8 |
 | Commands | epoch ‖ counter sequence; intent log (§13.6) | A9 (+ v2.2 tests) |
 | Broadcast | Per-zone sequence + expiry + signature | A11 |
@@ -1019,15 +997,16 @@ For device-class cycles see §22.1.
 
 ## 9.8 Crash Recovery
 
-| Crash / event | Device | Utility | Result |
-|---|---|---|---|
-| Device reboot (RAM lost) | PASR resume from the flash ticket; outbox resent in DF | Resume | Session back; alerts delivered once (dedup by alert ID) |
-| Reboot between RS and NT | No ticket (single-use), so a full handshake next time | — | Graceful |
-| Reboot after RH was processed | Resend the **stored identical RH** if it survived; otherwise full handshake | "ticket already used" for a *rebuilt* RH [DOCKER S5] | Graceful; costs one full handshake |
-| Utility restart | Next envelope gets a resync hint, then a resume | Sessions lost; STEK, used tickets, command sequences and queue **persisted**, and the rollout state (active and scheduled policy, published artifacts, U-4) [SIM, DOCKER, substitute] | Recovers; unacknowledged alerts resent; unacknowledged commands redelivered; a rollout continues under the policy it activated |
-| Utility crash mid-write | — | SQLite WAL: a transaction commits entirely or not at all | No torn state (v2.1's JSON files failed here [DOCKER S3]) |
-| Crash between command receipt and actuation | Intent log: PENDING without APPLIED → **INTERRUPTED** reported | Re-issues (as a new command) or cancels | No silent loss, no false "OK" (§13.7) |
-| Broker restart | Full TLS; persistent MQTT sessions survive with `persistence true` | — | Retained artifacts survive (verified N5) |
+| Event | Current behavior |
+|---|---|
+| Network disconnect, valid E2E RAM survives | Reconnect affected TLS hop; reuse E2E keys/counters |
+| Both TLS/E2E RAM lost, durable credentials valid | Standard TLS hybrid resumption plus stateful E2E PSK_KEM |
+| Reboot after RH/RS, before credential commit | Fresh RH; old credential remains current |
+| NT lost after commit | Identical DF can retrieve cached NT; if that state is gone, full authentication |
+| Utility restart | Reload current credentials, registry, command queue and policy; never reload live E2E keys/counters |
+| Stale backup or crash between fence and DB commit | Stop utility authority; reconcile trusted state (§16) |
+| Crash around command actuation | Preserve intent-log INTERRUPTED/UNKNOWN behavior; no false OK |
+| Broker restart | Full TLS if its tickets are no longer accepted; MQTT persistence is independent |
 
 ---
 
@@ -1088,8 +1067,8 @@ For device-class cycles see §22.1.
 | Rule | Value | Why |
 |---|---|---|
 | Strategy per class (`reconnect` in the policy) | **BATCH** (wake every N hours, send accumulated readings) or **PERSISTENT** (stay connected where the radio allows, e.g. LTE-M/eDRX) | For a meter waking every 15 min, handshakes are 97–98% of its bytes (0.44–0.62 MB/day); batching 4×/day cuts that to ~0.03 MB/day [ANALYTICAL] |
-| TLS | Resume when the hop ticket is still valid (7,200 s [DOCKER T2]); otherwise full | A resumed hop is 4,438 B vs 6,262 B [DOCKER T5]; wake intervals over 2 h always pay the full handshake |
-| E2E | 1-RTT resume (§9.4) within the ticket and chain limits | — |
+| TLS | Resume only if the broker accepts the credential and local context/lifetime checks pass; otherwise full hybrid TLS | 7,200 s and 4,438/6,262 B were historical Docker observations, not universal lifetime or current byte guarantees |
+| E2E | Reuse valid RAM, otherwise stateful recovery (§14) or independent full authentication | Measure total recovery, including durable commit and final response |
 | **Back-off** | Randomised exponential back-off with full jitter on **every** reconnect: `delay = random(0, min(cap, base × 2^attempt))`, with base and cap per class. `attempt` counts consecutive failures and is kept by the device main loop **across ticks** (the loop never sleeps; it tries again when the delay has passed); a CONNACK resets it to 0. A failed E2E establishment backs off the same way. Tested in the production loop against a stopped broker: windows 2, 4, 8 … 256, 300 s, then 2 s again after a success [DOCKER] | Outage restoration: thousands of devices reconnect at once. v2.1 had jitter only for policy activation |
 | Pipelining | The client may send its first PUBLISH/SUBSCRIBE right after CONNECT, without waiting for CONNACK (MQTT allows this) | Saves a round trip on telemetry-only wakes |
 | Keep-alive | Per class, shorter than the operator's NAT idle timeout **[HW: operator data]** | A PSM device cannot keep TCP across sleep |
@@ -1098,7 +1077,7 @@ For device-class cycles see §22.1.
 ## 10.6 Duplicate Handling
 
 - **MQTT QoS 1 is "at least once", so duplicates are normal.**
-- **Every handshake handler is idempotent.** Identical CH, DF or RH bytes within **DUP_WINDOW** get the
+- **Duplicate replies remain conditional on current authority.** Within **DUP_WINDOW**, a still-current pending/completed exchange can get the
   identical stored reply (v2.1 bugs fixed: duplicate CH broke the handshake; duplicate DF crashed the
   utility; duplicate RH gave "ticket already used").
 - **v2.2:** DUP_WINDOW and PENDING_TTL are **per class**, at least 2× the worst handshake time on that link.
@@ -1293,7 +1272,7 @@ TELEMETRY topic (A7).
 | `cmd_types` | {CMD, GRANT, SETPOINT} | Allowed CONTROL sub-types |
 | `max_setpoint_rate` | per minute | Upper bound any GRANT may give |
 | `aead` | AES256GCM / CHACHA20POLY1305 | One AEAD at both layers |
-| `tls_max_record` | 512 / 1,024 / 2,048 / 4,096 / none | Asked for with max_fragment_length by the device's TLS stack (D-1). **Not applied by the Python prototype** (Python's `ssl` has no max_fragment_length API): validated (rule 8) but consumed only by an MCU TLS stack (§25 L18) |
+| `tls_max_record` | 512 / 1,024 / 2,048 / 4,096 / none | Asked for with max_fragment_length by the device's TLS stack (D-1). **Not applied by the Python prototype** (the pinned pyOpenSSL adapter has no exposed max_fragment_length binding): validated (rule 8) but consumed only by an MCU TLS stack (§25 L18) |
 | `max_packet` | bytes | The device's MQTT 5 Maximum Packet Size |
 | `fota_chunk_size` | bytes | Must fit `max_packet` with proof and headers |
 | `reconnect` | BATCH(interval_s) / PERSISTENT | §10.5 |
@@ -1606,190 +1585,34 @@ or actuators [HW].
 
 ---
 
-# 14. PASR
+# 14. Stateful PASR (v3)
 
-## 14.1 Problem
+The normative implementation and operating contract is [docs/STATEFUL-PASR.md](docs/STATEFUL-PASR.md),
+incorporated here. It supersedes the sealed-ticket mechanism, consume-at-RH rule and old clone-continuation
+behavior. Earlier decisions are historical and are explicitly superseded by DR-054 below.
 
-After an outage, a reboot or a key expiry, a device would repeat the full E2E handshake:
-- 5,221 B [DOCKER, v2.2 code] (v2.1: 5,212 B);
-- ~5.8 M device cycles [ANALYTICAL];
-- 2 round trips.
-
-After a feeder-wide outage, **thousands of devices** do this at once. Existing PQ-MQTT work repeats the full
-handshake on every reconnection (report gap 2). Standard TLS 1.3 resumption exists on the hop, but it:
-- is not policy-aware;
-- is not bound to firmware;
-- does not check revocation;
-- protects only the hop, not the E2E session.
-
-## 14.2 Original Design
-
-The report (§3.5) specified:
-- a **broker-held** ticket key;
-- `K = KDF(K_ticket, nonces)` (eq. 3.8), with no forward-secrecy option;
-- "control-tier topics excluded from resumption".
-
-That last rule cannot be implemented, because one MQTT connection carries all tiers. v2 moved the ticket
-issuer to the **utility**, because a ticket resumes a session and must be issued by whoever holds that
-session's secret. v2 also added a binder, single use, modes and invalidation.
-
-## 14.3 Why Stateless Tickets
-
-| Option | Verdict |
+| Property | Current rule |
 |---|---|
-| **Stateless sealed tickets (STEK)** | **Chosen.** The utility stores only the used-ticket set, with no per-device session state. Scales, and survives utility restarts when the STEK is persisted |
-| Stateful session cache at the utility | Memory grows with the fleet; lost on restart unless persisted anyway |
-| Device-side resumption secret only (no ticket) | The utility would need the per-device psk: stateful again |
-| TLS 1.3 resumption on the hop only | Does not cover the E2E session; not policy- or firmware-bound (still used on the hop as standard behaviour) |
+| Selected deployment | Stateful per-device PSK_KEM; fresh X-Wing for E2E recovery |
+| Credential | 0x02 + random 128-bit opaque ID; secret PSK stays at endpoints |
+| Utility storage | One current credential per device; no E2E STEK or spent-ticket history |
+| Authentication | Binder plus fresh transcript-bound Finished; active registry checked |
+| Binding | Identity, class, full policy digest, firmware, provisioning, mode and absolute lifetime |
+| Rotation | Atomic compare-and-swap after DF, durable before acceptance/NT |
+| Interrupted rotation | Identical bounded retries; full authentication if final-state recovery is unavailable |
+| Independent full authentication | Supersedes all prior resumption authority |
+| Revocation | Refuses full and resumed authentication; broker ACL/group-key recovery is separate |
+| Restore | External fence; mismatch or missing fence refuses authority |
+| Modes | PSK_KEM selected; PSK explicit comparison only; NONE for the Objective 1 baseline |
+| TLS | Standard TLS 1.3 hybrid resumption on both broker-facing links, independently |
+| Evidence | Current test/measurement record in CLAUDE.md; previous reports remain unchanged |
 
-**Ticket (sealed; about 250 B):**
+Per-device records reduce credential blast radius, not every operational consequence of compromise.
+A captured device can falsify its own data and misuse authorized access. Stolen PSKs may authenticate;
+fresh KEM alone does not repair them. Full recovery requires independent uncompromised credentials.
 
-`0x01 ‖ kid ‖ nonce(12) ‖ ChaCha20-Poly1305(STEK[kid], pt, AAD = 0x01 ‖ kid)`
-
-where the plaintext `pt` is:
-
-`ticket_id(16) ‖ device_id ‖ class ‖ POLICY_INFO ‖ fw_version ‖ resume_mode ‖ issued_at ‖ expires_at ‖ chain_expires_at ‖ psk(32)`
-
-**v2.2:** `kid` is 16 bits (v2.1: 8 bits, with wrap-around after 256 rotations).
-
-## 14.4 STEK
-
-| Rule | Value |
-|---|---|
-| Rotation | Every 24 h |
-| Retirement | **Automatic**, once every ticket it sealed has expired: rotation time + maximum ticket lifetime (≤ 7 days) |
-| Storage | **HSM in production.** In the prototype: SQLite (§16), written before any ticket is sealed under it |
-| Loss | A lost STEK invalidates every ticket in the fleet at once, so all devices do full handshakes together (tested counterfactual) |
-| Theft | A stolen STEK lets an attacker mint tickets (RISK test, shown succeeding on purpose). Hence the HSM. Revocation is still checked on every resume |
-
-## 14.5 Single-use Enforcement
-
-**The 9 checks, in order.** Any failure means a full handshake, never a weaker session:
-1. `kid` is live;
-2. the ticket decrypts and authenticates;
-3. device ID in the ticket = the topic's = the claimed one;
-4. registered and **not revoked**;
-5. the ticket and its chain are unexpired (utility clock);
-6. POLICY_INFO = the **current** policy;
-7. firmware version matches;
-8. mode = the requested mode = the current policy's mode for the class (and PSK_KEM carries a fresh key);
-9. the **binder** is valid (proves possession of the psk); **then** the ticket is unused, and it is
-   consumed.
-
-**Consumption rules**
-
-| Rule | Why | Evidence |
-|---|---|---|
-| Consume **after** the binder | A stolen blob cannot burn the genuine device's ticket | P2 |
-| **Persist "used", then respond** (v2.2) | A crash after RS but before persisting would otherwise forget the consumption and reopen replay | **S3/S4 [DOCKER]** |
-| Duplicate RH within DUP_WINDOW gets the **identical** RS | QoS 1 duplicates | v2.1 fix |
-| Device keeps and **resends the identical RH** (+ its ephemeral key for PSK_KEM) until RS or a timeout | A *rebuilt* RH after the first was processed gets "ticket already used", then a full handshake | **S5 [DOCKER]** |
-| Used records expire with the ticket | Bounded storage | — |
-
-## 14.6 Ticket Binding
-
-| A ticket is bound to | Invalidated when |
-|---|---|
-| Device (checks 3, 4) | Revocation |
-| POLICY_INFO (check 6) | A new policy is activated |
-| Firmware version (check 7) | New firmware is committed |
-| Resume mode (check 8) | The policy mode changes |
-| STEK kid (check 1) | The STEK retires |
-| Expiry and chain expiry (check 5) | Ticket lifetime; chain age ≤ 7 days forces a full handshake |
-
-**Modes and the invariant:**
-- PSK is cheapest, with no forward secrecy.
-- PSK_KEM adds a fresh hybrid KEM, so it has forward secrecy.
-- **Classes that receive unicast control resume only with PSK_KEM, or not at all** (validator; A13).
-
-There is **no 0-RTT data**: a resume carries data only after both key confirmations (v2.2: data rides
-*inside* DF, after MAC_D is verified), so resumption can never replay a command.
-
-## 14.7 Persistence
-
-**Utility (SQLite WAL, `synchronous = FULL`):**
-- `used_tickets(ticket_id PK, expires_at)`, pruned by expiry;
-- `stek(kid PK, key, created_at, retire_at)`, or an HSM.
-
-**Device (flash record store, §16):** the ticket, its psk, the expiry and the mode. Written on NT. It is
-single-use, so it is cleared from RAM on RS and replaced on NT.
-
-**v2.1 → v2.2** [DOCKER S3, S4]:
-- v2.1 wrote JSON files with `open(path, "w")` (truncate, then write, with no fsync), and rewrote the
-  **whole used set on every resume**.
-- A torn write stopped the utility restarting.
-- At 100,000 outstanding tickets each rewrite was 4.8 MB and 41.9 ms (in the container), i.e. ~480 GB/day
-  if each device resumes daily.
-- SQLite with an index keyed by ticket makes it **one small insert per resume**.
-
-## 14.8 Reconnection Measurements
-
-**Compute and bytes** (laptop container). Compute: [DOCKER, v2.1 bench]. Bytes: [DOCKER, v2.2 code]:
-
-| Mode | Device | Utility | Bytes | vs full |
-|---|---|---|---|---|
-| Full handshake | 0.278 ms | 0.229 ms | 5,221 | — |
-| PSK | 0.021 ms | 0.030 ms | 761 | −92% / −87% / −85% |
-| PSK+KEM | 0.144 ms | 0.103 ms | 3,097 | −47% / −54% / −41% |
-
-**Time to the first protected message over modelled links** [SIM T6]. One-way delay plus serialisation plus
-the TCP handshake RTT; the proxy terminates TCP; no radio scheduling or loss; parameters **assumed**. n = 3,
-and n = 1 for the poor link.
-
-| Scenario | LTE-M-like (0.2 s, 200 kbit/s) | NB-IoT-good (1 s, 20 kbit/s) | NB-IoT-poor (4 s, 2 kbit/s) | Bytes |
-|---|---|---|---|---|
-| A · cold: full TLS + SUBSCRIBE + full E2E | 1.72 s | 10.77 s | 71.2 s | 11,870 |
-| B · reboot (v2.1): full TLS + SUBSCRIBE + PSK | 1.53 s | 8.98 s | 53.4 s | 7,414 |
-| C · wake (v2.1): TLS resumed + SUBSCRIBE + PSK | 1.46 s | 8.25 s | 46.1 s | 5,590 |
-| C′ · wake (v2.1): TLS resumed + SUBSCRIBE + PSK+KEM | 1.55 s | 9.18 s | 55.5 s | 7,933 |
-| **D · v2.2**: TLS resumed + persistent session + 1-RTT PSK | **1.02 s** | **6.02 s** | **35.9 s** | 5,866 (includes the first alert and its ACK) |
-| E · floor: telemetry-only wake | 1.00 s | 5.84 s | 34.2 s | 4,579 |
-
-**Reading:**
-- PASR cuts bytes 37–53% and device public-key work to zero (PSK).
-- On high-latency links, **time** falls only 17–23% (B/C vs A), because round trips dominate: both full and
-  resumed E2E take 2 of them.
-- v2.2's D removes two round trips: −27% (NB-IoT-good) and −22% (poor) against C, and −44% / −50% against a
-  cold start.
-- D lands within 3–5% of the floor E.
-
-## 14.9 Why the Original "60–70%" Claim Was Removed
-
-The report (§4.2.3) *expected* "reconnection latency reduced by 60–70%". The evidence says:
-
-1. On the laptop, **compute** fell 92% and **bytes** 85% (PSK). Those are real, but they are not latency.
-2. On simulated NB-IoT, **latency** fell only **17–23%** from PASR alone, because latency is dominated by
-   round trips, which PASR does not remove.
-3. With v2.2's persistent session and 1-RTT resume, latency fell **44–50%** against a cold start. That is
-   still below 60–70%, and it depends on assumed link parameters.
-
-So no single latency percentage is claimed. The project reports **measured** E2/E4/T6 values, each with its
-environment label and link parameters (§26).
-
-## 14.10 Persistent MQTT + 1-RTT Resume
-
-The three v2.2 mechanisms, measured together as scenario D:
-1. **Persistent MQTT session** (`clean_start = false`, Session Expiry per class): no SUBSCRIBE per wake; the
-   broker queues commands for sleeping devices (§10.4).
-2. **1-RTT resume:** DF carries the first envelopes (§9.4).
-3. **Pipelining** CONNECT and the first publish (telemetry-only wakes).
-
-**Status:** (1) and (3) are standard MQTT behaviour, used in T6. (2) was simulated **size-equivalently** in T6
-(it measures link time, not the protocol code). (2) is implemented in `pqgrid` and tested functionally in process
-and over the broker [SIM, DOCKER] (§9.4); its **latency** on the protocol code over real or modelled links has not
-been measured. (3) is not implemented in the Python prototype (a prototype choice; paho 2.1 could do it, §25 L17).
-
-## 14.11 Trade-offs
-
-| Choice | Gain | Cost / risk |
-|---|---|---|
-| PSK mode | −92% compute, −85% bytes | No forward secrecy within a chain; capped at 7 days; forbidden for unicast-control classes |
-| PSK_KEM mode | Forward secrecy per resume | 3,097 B and 2.6 M device cycles |
-| Stateless tickets | Scales; survives restarts | STEK theft → ticket minting (HSM) |
-| Single use | Clone detection ("already used" alarm) | A rebuilt RH after a crash costs a full handshake |
-| Persist before respond | No replay after a crash | ~ms fsync per resume at the utility |
-| Persistent MQTT sessions | −1 RTT per wake; command queuing | Broker per-device state; queue limits |
-| Finished carries data | −1 RTT | A lost DF means resent alerts (the outbox covers it) |
+See the contract for exact crash cases, TLS backend pins, cache limits, migration and the single-writer
+constraint. No MCU energy/latency or comparative superiority claim is made by this amendment.
 
 ---
 
@@ -1991,7 +1814,7 @@ KEYREVOKE leaves the old or the new state [SIM]; revoked anchor over the broker 
 
 # 16. Persistence / Crash Safety
 
-**Rule P8, persist then respond:** any promise (a consumed ticket, an allocated command sequence, an applied
+**Rule P8, persist then respond:** any promise (a credential replacement, an allocated command sequence, an applied
 command, a committed version) is **durable before it is communicated**.
 
 ## Utility Command Sequence
@@ -2017,21 +1840,20 @@ The log is compacted when a page fills: live records are copied to a fresh page,
 erased. Evidence for the need: **S2** [DOCKER] (counter written before actuation → lost command with a false
 OK).
 
-## Used PASR Tickets
+## Stateful PASR and restore authority
 
-`used_tickets(ticket_id PK, expires_at)` in SQLite:
-- one insert per resume, **committed before RS is sent**;
-- pruned by expiry.
+`pasr_credentials(device_id PRIMARY KEY, handle UNIQUE, record)` keeps one current credential per device.
+A parent-handle compare-and-swap commits after DF; no historical spent-ticket set is used. Old `stek` and
+`used_tickets` tables are retired during migration; deletion is not secure erasure of old pages or backups.
 
-v2.1 rewrote the whole JSON set per resume: 4.8 MB and 41.9 ms per rewrite at 100k tickets [DOCKER S4].
+`restore_fence` mirrors a counter held in a separately protected file supplied as `fence_path` to
+`open_utility`. Every durable transaction advances and fsyncs the external counter before COMMIT.
+Mismatch refuses startup and subsequent authority checks. A crash between those operations can require
+operator recovery. The adjacent default file is a prototype convenience: restoring it together with the DB
+bypasses rollback detection. Trusted deployment placement and reconciliation are required.
 
-## STEK Persistence
-
-- **Production:** an HSM.
-- **Prototype:** an SQLite table `stek(kid, key, created_at, retire_at)`. A new key is committed **before**
-  the first ticket is sealed under it. Retirement is automatic.
-- v2.1's `json.dump(open(path, "w"))` pattern produced a file that would not load after a torn write
-  [DOCKER S3].
+`tls_cache` holds one utility–broker TLS credential. Device flash holds two hash-matched bounded TLS
+credential fragments. Neither stores live traffic keys or nonce counters. See [the contract](docs/STATEFUL-PASR.md).
 
 ## Outbox
 
@@ -2052,7 +1874,8 @@ The utility's state lives in SQLite with `journal_mode = WAL` and `synchronous =
 - one indexed insert per event instead of a whole-file rewrite;
 - concurrent readers.
 
-**Cost:** an fsync per commit (≈ ms) and one dependency.
+**Cost:** SQLite sync plus external-fence file and directory sync. Measure this on the target storage;
+old commit-cost estimates exclude the fence. Only one utility writer process is supported.
 
 High availability with several utility servers (Rationale OPS-7) would replace this with a replicated
 database and an HSM; that is out of prototype scope.
@@ -2061,12 +1884,12 @@ database and an HSM; that is out of prototype scope.
 
 Device state is written as **log-structured records** `{type, seq, len, payload, CRC32}` across ≥ 2 erase
 pages. The latest valid record per key wins; a torn record fails its CRC and is ignored. Superseded records that
-hold a secret (the ticket's `psk`) are erased by software within 7 days of device time (DR-049, clarification 7):
+hold a secret (the E2E PSK or TLS session credential) are erased by software within 7 days of device time (DR-049, clarification 7):
 checked at boot, after every authenticated time update, by the device main loop and after every ticket write;
 a resume does not erase a bank. Nothing is claimed about flash contents while the device is powered off, nor
 about physical remanence after an erase. A PSK_KEM ephemeral private key is never written (§9.7).
 
-**Analytical budget:** 10,000 erase cycles (typical embedded NOR flash, **use the actual part's
+**Historical v2 wear model (excludes new TLS cache writes):** 10,000 erase cycles (typical embedded NOR flash, **use the actual part's
 datasheet**), 4 KiB pages, 16-byte records.
 
 | Writer | Writes/day | One page lasts | Pages for 15 years |
@@ -2092,15 +1915,16 @@ to (largest record − 1) unusable bytes. Default classes (4 KiB outbox), 4 KiB 
 | Intents: 31 interrupted + 1 pending body (1,024 B) — at most one body: an older PENDING becomes INTERRUPTED when a new command is accepted (E37) | 2,624 |
 | FOTA: FIRMWARE, POLICY, KEYREVOKE, one download or staged record each (≤ 1,024 chunks) | 1,032 |
 | Zone `bseq` records (≤ 16 zones per device, refused beyond on both sides) | 896 |
-| Resume hello (PSK, with its build time, DR-053) · ticket | 489 · 411 |
+| Resume hello (PSK comparison, with build time) · stateful credential | 247 · 205 |
+| TLS credential, two hash-matched fragments including record headers | 1,696 |
 | Command state · time floor · bank markers | 45 · 24 · 34 |
-| **Worst case** (+ largest record, 1,080 B, in flight) | **9,694 + 1,080 = 10,774** |
+| **Worst case** (+ largest record, 1,080 B, in flight) | **10,942 + 1,080 = 12,022** |
 | One bank of 4 pages holds at least 4 × (4,096 − 1,079) | **12,068** |
 
 **Configured store: 2 banks × 4 pages × 4 KiB = 32 KiB.** The device checks this at start-up and before adopting
 a new policy (CapacityError: an impossible configuration is refused, never run); two 8 KiB banks (6,034 B) are
-refused. The worst case built from real records (all states at once, 32-character device ID) measured 7,943 B
-live, and survived a power cut at every step of compacting it [SIM].
+refused. The earlier 7,943 B live measurement is v2 evidence. Current tests also populate the TLS cache.
+A larger outbox can require more than 32 KiB; capacity checks still reject insufficient storage.
 
 ## fsync / atomic rename
 
@@ -2116,6 +1940,9 @@ as the generated ACL, and any prototype file store.
 ---
 
 # 17. Constrained-IoT Audit
+
+> Historical v2 design/evidence below. Stateful PASR and current test status are in §14 and CLAUDE.md; old numbers are not v3 measurements.
+
 
 ## 17.1 Audit Methodology
 
@@ -2160,6 +1987,9 @@ It had five steps:
 ---
 
 # 18. Audit Findings
+
+> Historical v2 design/evidence below. Stateful PASR and current test status are in §14 and CLAUDE.md; old numbers are not v3 measurements.
+
 
 ## RED Findings
 
@@ -2296,6 +2126,9 @@ It had five steps:
 
 # 19. Design Changes Resulting From the Audit
 
+> Historical v2 design/evidence below. Stateful PASR and current test status are in §14 and CLAUDE.md; old numbers are not v3 measurements.
+
+
 | Area | Before (v2.1) | Problem | After (v2.2) | Reason / evidence |
 |---|---|---|---|---|
 | Device TLS time checks | Standard validity checks | Deadlock after a clock reset or skew (R1) | No time checks on the device; chain to the pinned CA set | T4 |
@@ -2330,6 +2163,19 @@ It had five steps:
 ---
 
 # 20. Decision Records
+
+## DR-054 — Stateful recovery amendment (2026-12-03)
+
+Select per-device stateful PSK_KEM for the MQTT-only topology. Standard TLS hybrid resumption covers both
+broker-facing links. Commit E2E rotation after fresh DF with CAS, retain bounded volatile retries, and use
+independent full authentication after unrecoverable final-message loss. Bind full policy contents.
+Fence restores outside the DB rollback domain; refuse mismatches. Full authentication invalidates previous
+credentials. PSK theft remains impersonation risk. Exact implementation, tests and limitations: §14.
+
+This supersedes the ticket-storage/consumption portions of DR-021/022/023/029/030/034 and old restart rules
+in DR-053. Prior records below retain their decision-date context; they are not instructions to restore STEKs.
+
+
 
 **How to use this section.**
 - Each record is **frozen**. Changing one means writing a new record (DR-0xx-v2) that states the evidence,
@@ -3036,6 +2882,9 @@ It had five steps:
 
 # 21. Alternatives Considered
 
+> Historical v2 design/evidence below. Stateful PASR and current test status are in §14 and CLAUDE.md; old numbers are not v3 measurements.
+
+
 Everything the project deliberately does **not** use, with the reason and what would reopen it.
 
 | Alternative | Where it would go | Why not (evidence) | Revisit when |
@@ -3084,6 +2933,9 @@ Everything the project deliberately does **not** use, with the reason and what w
 ---
 
 # 22. Performance / Resource Analysis
+
+> Historical v2 design/evidence below. Stateful PASR and current test status are in §14 and CLAUDE.md; old numbers are not v3 measurements.
+
 
 **Environment reminder:**
 - **[DOCKER]** numbers are laptop numbers;
@@ -3369,7 +3221,8 @@ See §9.6. The v2.2 additions:
 | Device E2E or TLS key | Impersonate **that** device | Revoke in the registry (P9) |
 | Utility E2E key | Read new sessions; **no command forgery** | New policy naming a new key (key rotation, DR-051) |
 | Command key | Forge commands and GRANTs | HSM, separation of duties, rotation through policy (DR-051) |
-| STEK | Mint tickets (RISK) | HSM; revocation still checked |
+| One device PSK | Impersonate that E2E relationship in either direction | Revoke; independent authentication only if long-term keys and endpoint remain trusted |
+| Utility credential database | Potentially compromise many devices and utility private keys | Isolate, reconcile revocations, rotate/reprovision affected authority |
 | Anchor | Forge firmware | A: KEYREVOKE(A) signed by B (DR-050). B: not revocable (the DR-050 trade-off) |
 | CA | Hop impersonation | ALERT/CONTROL still E2E-protected; CA roll-over through policy |
 
@@ -3386,12 +3239,15 @@ It **cannot** read or forge ALERT/CONTROL, or forge firmware or policy.
 
 ## 23.9 Device Compromise
 
-A captured device holds only its own keys. It cannot:
+Assuming unique device identities and no wider software compromise, a captured device does not derive other
+devices' private keys. It cannot cryptographically:
 - use other devices' topics (ACL: A12);
 - replay other devices' envelopes (ownership check);
 - forge commands or DR events (A10, A11).
 
-It **can** read its zone's DR events until rotation, and act as itself.
+It **can** read its zone's DR events until rotation, falsify its own messages, abuse authorized access and
+attempt denial of service. False inputs may affect grid decisions elsewhere. Shared software flaws and excessive
+permissions can allow lateral harm; per-device credentials alone do not prove network-wide isolation.
 
 ## 23.10 Firmware Compromise
 
@@ -3402,17 +3258,16 @@ It **can** read its zone's DR events until rotation, and act as itself.
 
 ## 23.11 Clone / Stolen Credential
 
-| Layer | What happens |
-|---|---|
-| Hop | A clone evicts the genuine connection (N4) |
-| E2E | Whoever resumes second gets "ticket already used", which raises an **alarm**; the full handshake evicts the other session (one live session per device) |
-
-Response: revoke and re-provision.
+A stolen PSK can authenticate within that relationship; hybrid key establishment does not prevent it.
+After a legitimate independent full authentication, the clone's old resumption authority is superseded.
+If the long-term identity was also stolen, full authentication is not recovery: revoke and reprovision.
+Stale handles can also arise from lost NT, so a stale-handle log is a signal, not proof of cloning.
+Broker access removal and affected group-key rotation remain part of containment.
 
 ## 23.12 Crash / Power Loss
 
 §9.8 and §16. After v2.2:
-- the utility is crash-safe (WAL);
+- SQLite commits atomically; a fence/commit interruption fails closed and may require operator reconciliation;
 - device actuation is honestly reported (intent log);
 - FOTA is safe at every step, with the swap power-safety left for **[HW]**.
 
@@ -3437,6 +3292,9 @@ Bounded costs:
 ---
 
 # 24. Attack Validation
+
+> Historical v2 design/evidence below. Stateful PASR and current test status are in §14 and CLAUDE.md; old numbers are not v3 measurements.
+
 
 **Status codes**
 
@@ -3579,6 +3437,10 @@ them (e.g. `test_A1_*`, `test_P1_*`, `test_F1_*`; counted from test discovery on
 
 # 25. Known Limitations
 
+**v3 additions:** private pinned TLS serialization binding; 1,536-byte TLS credential cap; single utility writer;
+external restore fencing must be outside the backup domain; fence/commit crashes may require reconciliation.
+No formal proof, MCU validation, fleet outage-load test or WAN recovery benchmark is claimed.
+
 | # | Limitation | Consequence | Where addressed |
 |---|---|---|---|
 | L1 | **No real hardware measurement.** All MCU numbers are literature or analytical lower bounds | Feasibility per class is argued, not demonstrated | §29 |
@@ -3590,15 +3452,15 @@ them (e.g. `test_A1_*`, `test_P1_*`, `test_F1_*`; counted from test discovery on
 | L7 | The hop certificates are classical (ECDSA) | Future forgery once a quantum computer exists, until migration | §30 |
 | L8 | Device TLS ignores certificate validity dates | A CA compromise is time-unbounded on devices | §8.8 |
 | L9 | Exactly-once actuation is impossible across a power loss | INTERRUPTED must be handled by operators | §13.7 |
-| L10 | PSK-mode chains lack forward secrecy for ≤ 7 days | Accepted for classes without unicast control | §14.6 |
+| L10 | PSK comparison chains lack fresh-exchange forward secrecy | Explicit benchmark/policy choice only; selected deployment uses PSK_KEM | §14.6 |
 | L11 | No formal proof (ProVerif/Tamarin) | Security argued and tested, not proved | §30 |
 | L12 | Side channels are not evaluated | Per-device keys limit the damage | §23 |
 | L13 | DoS is out of scope | Detectable only | §2.4 |
-| L14 | Mosquitto specifics: no native groups option; no TLS 1.3 PSK; the private `_ssl_wrap_socket` override in paho (pinned `paho-mqtt==2.1.0`) | Configuration fragility | §27 |
+| L14 | Mosquitto specifics: no native groups option; external-PSK support differs from standard TLS 1.3 ticket resumption; the private `_ssl_wrap_socket` override in paho (pinned `paho-mqtt==2.1.0`) | Configuration fragility | §27 |
 | L15 | Traffic profiles: P1/P2 are derived from standards and practice, P3 from a simulated 802.15.4 study; no utility trace data | Estimates, labelled | §22 |
-| L16 | The HSM and the separation of the command service from the E2E key holder (U-2) are production requirements only: the prototype runs both in one process and keeps the STEK and the keyring (E2E and command private keys, DR-051) in its SQLite database | Prototype key theft = RISK tests | §27.3 |
+| L16 | The HSM and the separation of the command service from the E2E key holder (U-2) are production requirements only: the prototype runs both in one process and keeps per-device resumption PSKs and the keyring (E2E and command private keys, DR-051) in its SQLite database | Prototype key theft = RISK tests | §27.3 |
 | L17 | D-2 pipelining (a PUBLISH right after CONNECT) and MQTT 5 topic aliases are not implemented in the Python device. This is a prototype choice, not a library limit: paho-mqtt 2.1.0 can send both (its `publish()` needs only the socket, and accepts a zero-length topic with a TopicAlias under MQTT 5); alias bookkeeping (per-connection mapping, re-sent QoS 1 messages) would be the application's | The byte/latency savings are the [DOCKER T5]/[SIM T6] figures, not measured on the protocol code | §10.5, §10.7 |
-| L18 | D-1 per-class TLS: the Python device cannot restrict TLS 1.3 groups or cipher suites, nor ask for max_fragment_length (`tls_max_record`); hybrid-only is enforced by the broker's pin | An MCU TLS stack is needed for these [HW] | §8.4, §22.2 |
+| L18 | Python pins hybrid TLS 1.3 groups and an AES-256-GCM/ChaCha20-Poly1305 allow-list. Exact per-class TLS suite selection and max_fragment_length (`tls_max_record`) are not applied | Constrained MCU buffer/stack claims require an MCU implementation and measurements [HW] | §8.4, §22.2 |
 | L19 | DR events are delivered at most once across a power loss (the event is lost if power fails after its `bseq` is recorded and before the application acted) | No automatic recovery of that event | §11 |
 | L20 | Utility durability: SQLite WAL + `synchronous = FULL` is exercised against a killed process (SIGKILL), not a power cut; durability across a power cut relies on SQLite's documented guarantee [LIT] | Power-cut behaviour of the utility's disk is not demonstrated | §16 |
 | L21 | The closed rows of the `commands` table (the audit trail) are kept for ever by the prototype; a retention/archiving policy is an operator task. At 3 commands a day, 10,000 devices and ~3.6 KB a row: ~108 MB a day [ANALYTICAL] | Disk growth | §16 |
@@ -3691,7 +3553,7 @@ sizes it from its own sleep intervals, zone counts and utility outage budget.
 | U-1 | E2E endpoint and PASR per §9 and §14, persist then respond |
 | U-2 | Command service **separated** from the E2E key holder; ML-DSA-65 key in an HSM (production). *Not in the prototype (§25 L16)* |
 | U-3 | epoch ‖ counter sequences; the commands table as the redelivery queue; regression alarm. A command is recorded as sent in a session before its envelope leaves (a crash can only make its outcome UNKNOWN); a publish the MQTT client did not queue, or the broker refused (a failing PUBACK), undoes that record, so the session sends it again (IMPLEMENTATION-ROADMAP §16, P1-2, §16.7) |
-| U-4 | SQLite WAL, `synchronous = FULL`: registry, used tickets, STEK (or HSM), sequences, commands, zone keys, rollout state |
+| U-4 | SQLite WAL, `synchronous = FULL`: registry, current per-device credentials, TLS cache, restore generation, sequences, commands, zone keys, rollout state |
 | U-5 | Zone manager: ZONEKEY per member session; rotation on membership change + weekly |
 | U-6 | Resync hint rate limit (1 per 30 s per device) |
 | U-7 | Artifact publisher: parts and chunks ≤ class `max_packet`; retention window; republish requests rate-limited; an artifact counts as retained only once the broker has acknowledged every message (PUBACK without a failure code), and an unconfirmed one is published again, also after a restart (IMPLEMENTATION-ROADMAP §16, P1-2); a removal likewise counts as done only once acknowledged, and is durable until then (§16.8) |
@@ -3725,7 +3587,7 @@ use temp + fsync + rename + fsync(dir).
 
 | # | Requirement |
 |---|---|
-| G-1 | The utility logs every handshake outcome, check failure reason (internally; externally only "refused" or a resync hint: Rationale OPS-6), command status, ticket consumption, and regression alarm |
+| G-1 | The utility logs every handshake outcome, check failure reason (internally; externally only "refused" or a resync hint: Rationale OPS-6), command status, credential replacement/refusal, and regression events |
 | G-2 | **Never** log key material, psk, plaintext alerts or commands beyond an audit digest |
 | G-3 | Devices keep a bounded local error log (flash-wear aware) |
 
@@ -3733,7 +3595,7 @@ use temp + fsync + rename + fsync(dir).
 
 | # | Alarm |
 |---|---|
-| M-1 | Repeated "already connected" takeovers and "ticket already used" (clone indicators) |
+| M-1 | Repeated connection takeovers and stale-handle refusals (investigate; lost NT can also cause a stale handle) |
 | M-2 | Command regression alarm (fresh command → DUP/SUPERSEDED); INTERRUPTED counts |
 | M-3 | Devices on old policy/firmware after the rollout window; republish requests |
 | M-4 | Heartbeat staleness (stretch): the device detects withheld updates |
@@ -3810,7 +3672,7 @@ redirects v2.1's ESP32 stretch goal to the actual target classes.
 | **New SLH-DSA parameter sets** | NIST standardises smaller-signature sets for a limited number of signatures (proposed in the community) | Firmware signing (a few signatures per year) is an ideal use; smaller manifests |
 | **LMS/HSS firmware signing** | A production station with an HSM managing state | Much smaller signatures (~1.5–1.8 KB); CNSA 2.0 alignment |
 | **Hardware acceleration** | Target parts with ECC, SHA-256, AES, (future) Keccak/NTT engines | Measure the real ECDSA share and SLH-DSA speed-up (§29) |
-| **HSM integration** | Production | STEK, command key, CA key in an HSM; measure the ML-DSA signing rate |
+| **HSM integration** | Production | Resumption secrets, command key and CA key in protected services; measure the ML-DSA signing rate |
 | **Formal model** | — | ProVerif/Tamarin model of §9.4 (full + resume, finished-carries-data, POLICY_INFO binding) |
 | **Pure ML-KEM** (TLS and E2E) | Guidance permits dropping hybrid | One config line (TLS); a KEM-identifier change (E2E) |
 | **TLS 1.3 external PSK on the hop** | A broker supporting TLS 1.3 PSK with psk_dhe_ke + hybrid groups | Removes ECDSA from constrained devices (57% of cold-start cycles) |
@@ -3820,12 +3682,16 @@ redirects v2.1's ESP32 stretch goal to the actual target classes.
 | **Freshness heartbeat** (stretch) | Phase 2 time allows | Devices detect withheld updates |
 | **8-bit KEM-MQTT-only profile** | Separate research track | Direct C0/C1 participation (Kim & Seo style) |
 | **Authenticated network time** | Available on target modems | Feeds the time floor |
-| **High availability** | Multiple utility servers | Replicated database + shared HSM for STEK and the used-ticket set (Rationale OPS-7) |
+| **High availability** | Multiple utility servers | Replicated current-credential CAS, authoritative registry and independently fenced restore generations; outside the single-writer prototype |
 | **Actuator feedback** | Hardware support | Resolve INTERRUPTED automatically |
 
 ---
 
 # 31. Complete Change History
+
+**2026-12-03 v3:** stateful per-device PASR, full policy digest, commit-after-DF rotation, full-authentication
+invalidation, external restore fence, durable standard TLS hybrid resumption on both broker-facing links.
+Historical report bodies and raw outputs remain unchanged; current evidence is in CLAUDE.md.
 
 | Version | Date | What changed | Why |
 |---|---|---|---|
@@ -3898,6 +3764,12 @@ idea carries forward (§9.6).
 
 ## 32.3 Standards
 
+Current TLS references: [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html),
+[RFC 9325](https://www.rfc-editor.org/rfc/rfc9325.html), and hybrid groups
+[RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html). E2E X-Wing uses
+[draft 11](https://datatracker.ietf.org/doc/html/draft-connolly-cfrg-xwing-kem-11), an Internet-Draft.
+Earlier draft citations below retain their historical evidence context.
+
 | ID | Standard | Used for |
 |---|---|---|
 | STD-203/204/205 | NIST FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA; §11.2 SHA-2 instantiations) | Algorithms and sizes |
@@ -3920,13 +3792,13 @@ idea carries forward (§9.6).
 - **X25519MLKEM768** (pinned hybrid-only; TLS 1.2 forbidden);
 - mutual **ECDSA P-256** certificates from a private CA (device CN = device ID, device certificates never
   expire, devices do not check certificate dates);
-- **one AEAD per class** (AES-256-GCM or ChaCha20-Poly1305);
-- max_fragment_length for constrained devices;
+- **TLS cipher allow-list** AES-256-GCM / ChaCha20-Poly1305; E2E AEAD is selected per signed class;
+- a policy limit for constrained-device records (the Python adapter does not negotiate max_fragment_length);
 - persistent MQTT sessions, packet limits per class, retained artifacts with persistence.
 
 **End to end.**
 - **Establishment.** Device ↔ utility hybrid KEM-MQTT (X25519 + ML-KEM-768, X-Wing combiner): ephemeral +
-  utility-static + device-static KEMs, with POLICY_INFO bound into `K_master` by HKDF-SHA-256.
+  utility-static + device-static KEMs, with POLICY_INFO and the complete canonical policy digest bound into `K_master` by HKDF-SHA-256.
 - **Finished carries data.** Utility-authenticated time repairs the device clock (plus a flash time floor).
 - **Tiers.** TELEMETRY is hop-only; ALERT adds E2E AEAD with ACKs and a bounded outbox; CONTROL adds E2E
   AEAD plus:
@@ -3934,10 +3806,11 @@ idea carries forward (§9.6).
   - **GRANT + SETPOINT** for high-rate set-points (signed, session-bound bounds; AEAD set-points);
   - **ZONEKEY** under the session for signed demand-response broadcasts.
 
-**Resumption.** Utility-issued single-use STEK-sealed tickets with a binder and 9 checks. PSK or PSK+KEM by
-class (unicast-control ⇒ PSK+KEM or none); chains ≤ 7 days. Invalidated by policy, firmware, revocation and
-STEK retirement. 1-RTT resume over persistent MQTT sessions. Utility state is in SQLite WAL, persisted
-before responding.
+**Resumption.** Stateful per-device opaque handle + PSK, selected PSK_KEM with fresh X-Wing. Full policy
+digest and provisioning binding; bounded credential/chain lifetime; atomic replacement after DF. Standard
+TLS hybrid resumption on both affected broker-facing links. Durable caches survive process recreation;
+unavailable or stale credentials lead to independent full authentication unless the device is revoked.
+External fencing is required for safe restores. See §14 for availability tradeoffs and evidence limits.
 
 **Updates.** An offline station signs FIRMWARE, POLICY and KEYREVOKE with **SLH-DSA-SHA2-128s** under
 **≥ 2 anchors**:
@@ -3960,11 +3833,11 @@ gateways, where E2E ends.
 | I-1 | Every recordable key exchange is **hybrid** (TLS and E2E) | Record-now protection rests on one algorithm |
 | I-2 | **Hybrid-only groups pinned** and **every listener TLS 1.3** | Silent classical fallback (N3, T7) |
 | I-3 | ALERT/CONTROL keys derive **only** from device ↔ utility secrets, never from TLS | The broker reads and forges |
-| I-4 | POLICY_INFO is bound into `K_master` and into tickets | Silent policy downgrade |
+| I-4 | POLICY_INFO plus complete canonical policy digest bind the session and credential | Silent policy downgrade |
 | I-5 | Strongest rule wins; unmatched → CONTROL | Downgrade by a broad rule; fail-open topics |
-| I-6 | Session keys and counters live in RAM only and die together; never persist a session key | Nonce reuse |
+| I-6 | Live traffic keys and counters stay in RAM and die together; durable resumption credentials are separate | Nonce reuse |
 | I-7 | Two-phase replay check (validate before AEAD, accept after) | Forged messages burn valid sequences |
-| I-8 | Tickets: consume **after** the binder; **persist before responding**; single use | Ticket burning; replay after a crash |
+| I-8 | Credential replacement only after fresh verified DF; atomic parent check; persist before acceptance/NT | Ticket burning; replay after a crash |
 | I-9 | Unicast-control classes resume only with PSK+KEM or not at all | No forward secrecy on command channels |
 | I-10 | Command sequence = epoch ‖ counter, persisted with the queue before sending | Silent command loss (S1) |
 | I-11 | "OK" only after APPLIED is durable; INTERRUPTED is reported | False confirmations (S2) |
@@ -3974,8 +3847,8 @@ gateways, where E2E ends.
 | I-15 | The committed version moves only after a successful boot, in protected storage | Bricking or rollback |
 | I-16 | Every artifact message ≤ the target class `max_packet` | Silent non-delivery (T1) |
 | I-17 | Devices never need a correct clock to connect; expiry is judged only with authenticated time | Clock deadlock (T4) |
-| I-18 | Handlers idempotent under QoS 1; identical replies to identical messages within per-class windows | Broken handshakes, crashes |
-| I-19 | Data after SH/RS rides **inside** DF, processed only after MAC_D | Unauthenticated data or ordering races |
+| I-18 | Bounded duplicate replies only while pending/completed authority remains current | Broken handshakes, crashes |
+| I-19 | Data after SH/RS rides inside DF; authenticate before opening, commit credential before reporting acceptance | Unauthenticated data or ordering races |
 | I-20 | The profile is fixed per class in the signed policy, **never negotiated** | Profile downgrade |
 | I-21 | Strict parsing: exact fields, known types, caps, the device-ID regex | Injection; memory exhaustion |
 | I-22 | Evidence labels on every number; no laptop number presented as an MCU number | Loss of credibility; false claims |
@@ -3992,7 +3865,7 @@ gateways, where E2E ends.
 | Tier | TELEMETRY / ALERT / CONTROL protection level assigned to a topic by the policy |
 | POLICY_INFO | policy_id ‖ version, bound into session keys |
 | Ticket / chain | A sealed re-entry pass / one full handshake plus the resumptions that follow it |
-| STEK | The utility's ticket-sealing key |
+| STEK | Historical v2 E2E ticket-sealing key; removed from v3 E2E. Standard broker TLS tickets remain independent |
 | Binder | MAC proving possession of the ticket's psk |
 | GRANT / SETPOINT | A signed, session-bound authority for a bounded stream / an AEAD-only set-point inside it |
 | Intent log | Flash records PENDING → APPLIED around actuation |
@@ -4034,8 +3907,8 @@ TRNG (True RNG) · WAL (Write-Ahead Log) · XMSS (eXtended Merkle Signature Sche
 | SLH-DSA-SHA2-128s pk / sig | 32 / 7,856 B | FIPS 205 |
 | ECDSA P-256 leaf certificate | 394–426 B | [DOCKER] |
 | TLS full / resumed (with CONNECT) | 6,262 / 4,438 B | [DOCKER T5] |
-| TLS hop ticket lifetime | 7,200 s | [DOCKER T2] |
-| E2E full / PSK / PSK+KEM | 5,221 / 761 / 3,097 B (v2.1: 5,212 / 755 / 3,103) | [DOCKER, v2.2 code] |
+| Historical TLS ticket lifetime observation | 7,200 s | Old [DOCKER T2], not a universal/current configuration |
+| Historical E2E full / PSK / PSK+KEM | 5,221 / 761 / 3,097 B | Old sealed-ticket v2.2 evidence; current sizes in docs/STATEFUL-PASR.md |
 | ALERT envelope | 137 B (64 B payload) | [DOCKER] |
 | CMD / GRANT / SETPOINT / ZONEKEY envelopes | 3,466 / 3,477 / 97 / 138 B (estimates: 3,454 / 3,461 / 93 / 132) | [DOCKER, v2.2 code] |
 | DF alone / with one ALERT | 46 / 193 B | [DOCKER, v2.2 code] |
@@ -4055,8 +3928,9 @@ TRNG (True RNG) · WAL (Write-Ahead Log) · XMSS (eXtended Merkle Signature Sche
 | `tls_max_record` (C2) | 512–1,024 B | Policy; [DOCKER T3] |
 | DUP_WINDOW / PENDING_TTL minimum | 120 s / 60 s (per class ≥ 2× the worst handshake) | Policy |
 | Resync hint rate | 1 per 30 s per device | Design |
-| STEK rotation / retirement | 24 h / after maximum ticket lifetime | Design |
-| STEK kid | 16 bits | v2.2 |
+| E2E handle / PSK | 17-byte handle / 32-byte PSK | v3 current |
+| E2E credential / chain limits | Signed class policy (examples 24 h / 7 days) | Prototype parameters |
+| TLS cache / full-authentication local cap | 24 h / 7 days; broker policy also applies | v3 client policy |
 | Ticket lifetime / chain cap | ≤ chain ≤ 7 days | Policy validator |
 | Command sequence | epoch(32) ‖ counter(32) | §13.6 |
 | Device applied-window | 64 sequences | §13.6 |
@@ -4165,3 +4039,9 @@ IMPLEMENTATION-ROADMAP §15):
 **Not claimed:** hardware validation; guaranteed erasure while powered off; exactly-once actuation (the claim is
 at most once, with INTERRUPTED reported); latency gains beyond the measured [SIM]/[DOCKER] figures; security
 against all attacks.
+
+## Amendment evidence and historical boundaries
+
+Current validation and changed-file register: [CLAUDE.md](CLAUDE.md). Existing reports, raw results and
+reference implementations are unchanged. Their STEK, sealed-ticket and old size/timing descriptions are
+historical comparisons. The new key schedule requires a coordinated device/utility migration.

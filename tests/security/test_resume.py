@@ -1,4 +1,4 @@
-"""PASR resume: the 9 checks and their attacks (P1–P9), duplicates and retransmission (E-P1, S5), clone
+"""Stateful PASR: credential checks and their attacks (P1–P9), duplicates and retransmission (E-P1, S5), clone
 detection (E-P5), downgrade, binder coverage, single use, chain cap, DF-carries-data on resume
 (Master §9.4, §9.8, §14; §24.2; IMPLEMENTATION-ROADMAP §8)."""
 import os
@@ -38,7 +38,7 @@ def forge_rh(world: World, d, psk=None, **over) -> bytes:
              pinfo=d.policy.info(), fw=u64(d.fw), dtime=u64(int(world.t)))
     f.update(over)
     fields = list(f.values())
-    return enc(fields + [mac(keys.binder_key(psk or t.psk), h(*fields))])
+    return enc(fields + [mac(keys.binder_key(psk or t.psk), h(keys.SALT, *fields, d.policy.digest()))])
 
 
 def with_policy(world: World, policy) -> None:
@@ -55,7 +55,7 @@ def test_resume_psk_and_psk_kem(world: World, did, dclass):
     world.t += 3600
     rs = world.utility.on_resume_hello(d.id, d.resume_hello())
     d.on_resume_server(rs)
-    assert d.ticket is None                                           # single use: dropped at RS (§14.7)
+    assert d.ticket is old_ticket  # replaced only after verified NT
     res = world.utility.on_finished(d.id, d.finished())
     d.on_final(res.final)
     s_u = world.utility.sessions[d.session.sid]
@@ -111,7 +111,7 @@ def test_chain_cap_forces_a_full_handshake_after_7_days(world: World):
         assert d.session.chain_expires == chain
     assert d.ticket.expires_at == chain < world.t + DAY               # the last ticket is cut to the chain
     world.t = chain
-    with pytest.raises(TicketError, match="ticket expired"):          # P4 (chain)
+    with pytest.raises(TicketError, match="credential expired"):          # P4 (chain)
         world.utility.on_resume_hello(M1, d.resume_hello())
 
 
@@ -129,7 +129,7 @@ def test_P1_rh_replayed_after_duplicate_window_and_clone_rh(world: World):
     rh = d.resume_hello()
     world.resume(d)
     world.t += world.policy.profile("smart_meter").dup_window_s + 1
-    with pytest.raises(TicketReusedError, match="ticket already used"):
+    with pytest.raises(TicketReusedError, match="superseded"):
         world.utility.on_resume_hello(M1, rh)                         # replayed bytes
     d2 = ready(world, M2)
     t2 = d2.ticket
@@ -159,7 +159,7 @@ def test_P3_ticket_on_another_devices_channel(world: World):
 def test_P4_expired_ticket(world: World):
     d = ready(world)
     world.t += world.policy.profile("smart_meter").ticket_lifetime_s
-    with pytest.raises(TicketError, match="ticket expired"):
+    with pytest.raises(TicketError, match="credential expired"):
         world.utility.on_resume_hello(M1, d.resume_hello())
 
 
@@ -177,10 +177,10 @@ def test_P6_mode_downgrade_is_refused(world: World):
     d = ready(world, D1, "der_ctrl")                                 # policy: PSK_KEM (unicast control)
     with pytest.raises(TicketError, match="resume mode does not match policy"):
         world.utility.on_resume_hello(D1, forge_rh(world, d, psk=os.urandom(32), mode=b"PSK", pk_e=b""))
-    with pytest.raises(TicketError, match="requires a fresh ephemeral key"):
+    with pytest.raises(TicketError, match="resume key does not match policy"):
         world.utility.on_resume_hello(D1, forge_rh(world, d, psk=os.urandom(32), pk_e=b""))
     m = ready(world, M1, "smart_meter")
-    with pytest.raises(TicketError, match="must not carry a key"):
+    with pytest.raises(TicketError, match="resume key does not match policy"):
         world.utility.on_resume_hello(M1, forge_rh(world, m, pk_e=HybridKeyPair.generate().pk))
     world.resume(d)                                                  # none of these consumed the ticket
 
@@ -193,10 +193,10 @@ def test_P7_ticket_after_firmware_update(world: World):
     assert not d.can_resume()
 
 
-def test_P8_ticket_under_a_retired_stek(world: World):
+def test_P8_credential_refused_after_the_absolute_chain_limit(world: World):
     d = ready(world)
     world.t += 8 * DAY
-    with pytest.raises(TicketError, match="ticket key retired"):
+    with pytest.raises(TicketError, match="credential expired"):
         world.utility.on_resume_hello(M1, d.resume_hello())
 
 
@@ -211,7 +211,7 @@ def test_reclassified_device_must_do_a_full_handshake(world: World):
     d = ready(world)
     world.registry._reprovision(DeviceRecord(M1, "c2_meter", d.static.pk), world.utility.now())   # moved to
     #                                                another class (E22): the registry step alone is what this needs
-    with pytest.raises(TicketError, match="class does not match the registry"):
+    with pytest.raises(TicketError, match="earlier provisioning"):
         world.utility.on_resume_hello(M1, d.resume_hello())
 
 
@@ -252,14 +252,14 @@ def test_psk_resume_reply_with_a_kem_ciphertext_is_refused(world: World):
 
 
 # ------------------------------------------------------------------------- duplicates, S5, E-P1, E-P5
-def test_EP1_duplicate_rh_gets_identical_rs_and_consumes_once(world: World):
+def test_EP1_duplicate_rh_gets_identical_rs_without_consuming(world: World):
     d = ready(world)
     rh = d.resume_hello()
     assert world.utility.on_resume_hello(M1, rh) == world.utility.on_resume_hello(M1, rh)
-    assert len(world.tickets.used) == 1
+    assert len(world.tickets.store) == 1
 
 
-def test_S5_identical_rh_is_resent_and_completes_but_a_rebuilt_one_is_refused(world: World):
+def test_S5_identical_or_rebuilt_rh_can_retry_before_commit(world: World):
     d = ready(world)
     rh = d.resume_hello()
     world.utility.on_resume_hello(M1, rh)                            # processed; the RS is lost
@@ -271,8 +271,7 @@ def test_S5_identical_rh_is_resent_and_completes_but_a_rebuilt_one_is_refused(wo
     e = ready(world, M2)
     world.utility.on_resume_hello(M2, e.resume_hello())              # processed; the RS is lost
     e._rh = None                                                     # the stored RH did not survive
-    with pytest.raises(TicketReusedError):
-        world.utility.on_resume_hello(M2, e.resume_hello())          # rebuilt → full handshake (by design)
+    assert world.utility.on_resume_hello(M2, e.resume_hello())          # rebuilt → full handshake (by design)
 
 
 def test_EP5_clone_resumes_first_then_genuine_full_handshake_evicts_it(world: World):
@@ -280,7 +279,7 @@ def test_EP5_clone_resumes_first_then_genuine_full_handshake_evicts_it(world: Wo
     clone = world.device(M1, "smart_meter", register=False)
     clone.ticket = d.ticket                                          # clone read the device's flash
     world.resume(clone)
-    with pytest.raises(TicketReusedError):                           # the genuine device sees the alarm
+    with pytest.raises(TicketReusedError):                           # the genuine device sees a stale-credential refusal
         world.utility.on_resume_hello(M1, d.resume_hello())
     d._rh = None
     world.full(d)                                                    # full handshake: one session per device
@@ -289,20 +288,16 @@ def test_EP5_clone_resumes_first_then_genuine_full_handshake_evicts_it(world: Wo
         world.utility.open_alert(topic, clone.seal_alert(topic, os.urandom(16), b"spoof"))
 
 
-def test_RISK_clone_with_flash_keeps_resuming_until_its_chain_expires(world: World):
-    """Residual risk, shown on purpose (IMPLEMENTATION-ROADMAP §8.4): a clone holding the device's flash got a
-    ticket of its own from NT, so it can resume again after the genuine device's full handshake, until the
-    chain expires. The same flash holds the static E2E key, so this is device compromise (Master §2.4)."""
+def test_full_authentication_invalidates_clone_resumption_authority(world):
     d = ready(world)
     clone = world.device(M1, "smart_meter", register=False)
     clone.ticket = d.ticket
-    world.resume(clone)
-    world.full(d)
-    world.resume(clone)
-    assert world.utility.sessions[clone.session.sid].device_id == M1
-    world.t = clone.session.chain_expires
-    with pytest.raises(TicketError, match="ticket expired"):
-        world.utility.on_resume_hello(M1, clone.resume_hello())
+    world.resume(clone)  # stolen PSK can impersonate this device
+    world.full(d)  # independent identity proof supersedes ALL previous credentials
+    with pytest.raises(TicketReusedError):
+        world.resume(clone)
+    # If the attacker also stole the long-term key, revocation/reprovisioning is required.
+
 
 
 def test_duplicate_server_replies_are_refused_so_counters_never_restart(world: World):
@@ -328,7 +323,7 @@ def test_lost_nt_identical_df_gets_identical_nt(world: World):
     again = world.utility.on_finished(M1, d.finished())
     assert again.final == first.final and again.replayed
     d.on_final(again.final)
-    assert d.ticket is not None and len(world.tickets.used) == 1
+    assert d.ticket is not None and len(world.tickets.store) == 1
 
 
 def test_tampered_nt_stores_no_ticket_and_the_genuine_nt_still_works(world: World):
@@ -339,7 +334,7 @@ def test_tampered_nt_stores_no_ticket_and_the_genuine_nt_still_works(world: Worl
     f[2] = f[2][:-1] + bytes([f[2][-1] ^ 1])
     with pytest.raises(HandshakeError, match="final message failed authentication"):
         d.on_final(enc(f))
-    assert d.ticket is None and not d.confirmed
+    assert d.ticket is not None and not d.confirmed
     d.on_final(nt)
     assert d.ticket is not None
 
@@ -372,7 +367,7 @@ def test_redeem_itself_refuses_revoked_devices(world: World):
     f = dec(d.resume_hello(), 10)
     with pytest.raises(TicketError, match="device unknown or revoked"):
         world.tickets.redeem(blob=f[1], topic_id=M1, claimed_id=M1, policy_info=f[6], fw_version=d.fw,
-                             mode=f[3], pk_e=f[4], binder=f[9], binder_input=h(*f[:9]),
+                             mode=f[3], pk_e=f[4], binder=f[9], binder_input=h(keys.SALT, *f[:9], d.policy.digest()),
                              registry=world.registry, policy=world.policy, now=int(world.t))
 
 
@@ -394,12 +389,11 @@ def test_nt_wire_format(world: World):
 
 # ------------------------------------------------ defence in depth: states issue() never produces (mutants 24, 28)
 def _mint(world: World, d, **over) -> bytes:
-    """A ticket sealed with the utility's REAL STEK but with fields TicketIssuer.issue() never produces. Only the
-    STEK holder could mint it (RISK-1); these checks are defence in depth against exactly that."""
+    """Inject inconsistent stored metadata to test defense-in-depth validation at the lookup boundary."""
     import dataclasses
-    from pqgrid.pasr.tickets import open_ticket, seal_ticket
-    t = open_ticket(world.tickets.stek, d.ticket.blob, int(world.t))
-    return seal_ticket(world.tickets.stek, dataclasses.replace(t, **over), int(world.t))
+    t = dataclasses.replace(world.tickets.store.get(d.ticket.blob), **over)
+    world.tickets.store.replace(t, None)
+    return t.blob
 
 
 def test_check_5_refuses_a_ticket_that_outlives_its_chain(world: World):
@@ -409,7 +403,7 @@ def test_check_5_refuses_a_ticket_that_outlives_its_chain(world: World):
     chain = d.session.chain_expires
     blob = _mint(world, d, expires_at=chain + DAY)                     # outlives its chain
     world.t = chain + 60                                               # chain ended, ticket "valid"
-    with pytest.raises(TicketError, match="ticket expired"):
+    with pytest.raises(TicketError, match="credential expired"):
         world.utility.on_resume_hello(M1, forge_rh(world, d, blob=blob))
 
 

@@ -1,0 +1,30 @@
+[
+  {
+    "protection": "shared_flash_lock",
+    "pytest_exit": 1,
+    "killed": true,
+    "assertion_failure": true,
+    "summary": "2 failed in 0.12s"
+  },
+  {
+    "protection": "refused_device_connack",
+    "pytest_exit": 1,
+    "killed": true,
+    "assertion_failure": true,
+    "summary": "1 failed, 3 passed in 0.16s"
+  },
+  {
+    "protection": "refused_utility_connack",
+    "pytest_exit": 1,
+    "killed": true,
+    "assertion_failure": true,
+    "summary": "1 failed, 3 passed in 0.13s"
+  },
+  {
+    "protection": "failed_socket_cleanup",
+    "pytest_exit": 1,
+    "killed": true,
+    "assertion_failure": true,
+    "summary": "2 failed, 2 passed in 0.23s"
+  }
+]

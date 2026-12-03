@@ -54,6 +54,10 @@ FIRMWARE_T, POLICY_T = 1, 2                                         # fota.artif
 ZONE_ROTATE_EVERY_S = 7 * 86400                                     # key table §4.7: … and weekly
 
 
+from .client import ResumingClient
+from ..persistence.tls_cache import SqlTLSCache
+
+
 class UtilityMqtt:
     def __init__(self, node, tls_ctx, host: str, port: int, client_id: str = "utility", clock=time.time,
                  publisher=None, acl_hook=None):
@@ -61,7 +65,10 @@ class UtilityMqtt:
         self.publisher = publisher                                     # fota.publisher.Publisher, or None
         self.acl_hook = acl_hook                                       # recompile + reload the broker ACL, or None
         self.lock = threading.RLock()
-        self.c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_id, protocol=mqtt.MQTTv5)
+        self.c = ResumingClient(mqtt.CallbackAPIVersion.VERSION2, client_id=client_id, protocol=mqtt.MQTTv5)
+        if hasattr(tls_ctx, "cache"):
+            tls_ctx.cache = SqlTLSCache(node.db)
+            tls_ctx.clock = clock
         self.c.tls_set_context(tls_ctx)
         self.c.max_queued_messages_set(CLIENT_QUEUE_MAX)
         self.refused: list[str] = BoundedLog()                         # expected protocol refusals (G-1, local)
@@ -79,7 +86,7 @@ class UtilityMqtt:
         self.telemetry: list[tuple[bytes, bytes]] = BoundedLog(INBOX_CAP)
         self.statuses: list[tuple[bytes, int, bytes]] = BoundedLog(INBOX_CAP)
         self.takeover_alarms: list[bytes] = BoundedLog(INBOX_CAP)
-        self.ticket_reuse_alarms: list[tuple[bytes, float]] = BoundedLog()   # "ticket already used" (M-1, §27.8)
+        self.credential_misses: list[tuple[bytes, float]] = BoundedLog()  # unauthenticated recovery diagnostic
         self._online: dict[bytes, deque] = {}
         self._scheduled = node.db.load_policy("scheduled")             # a verified policy awaiting activate_at
         self._recheck_scheduled()                                      # M-1: revocations since it was scheduled
@@ -116,6 +123,10 @@ class UtilityMqtt:
         self.c.loop_stop()
 
     def _on_connect(self, client, userdata, flags, rc, props):
+        if rc.is_failure:
+            self.connected.clear()
+            self.refused.append(f"MQTT CONNECT refused: {rc}")
+            return
         client.subscribe([(t, 1) for t in topics.UTILITY_SUBSCRIPTIONS])
         self.connected.set()
 
@@ -235,7 +246,7 @@ class UtilityMqtt:
             try:
                 rs = u.on_resume_hello(did, msg)
             except TicketReusedError:
-                self.ticket_reuse_alarms.append((did, self.clock()))     # M-1 (§27.8): a clone indicator
+                self.credential_misses.append((did, self.clock()))  # no PSK proof; do not label this a clone
                 raise
             self._publish(did, topics.hs_down(did), rs)
         elif tag == b"DF":

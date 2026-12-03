@@ -37,11 +37,15 @@ class PolicyMismatchError(HandshakeError):
 
 
 class TicketError(HandshakeError):
-    """A resumption ticket failed one of the 9 checks (Master §14.5): the device must do a full handshake."""
+    """A resumption credential failed validation; independent full authentication may be required."""
 
 
 class TicketReusedError(TicketError):
-    """A valid ticket was presented a second time (check 9): a clone or a rebuilt RH (E-P5, S5). Alarm on it."""
+    """Compatibility name: a credential is unknown, superseded or no longer authorized.
+
+    The supplied handle may be unauthenticated, or NT may have been lost. This
+    exception is a recovery diagnostic, never evidence that a device was cloned.
+    """
 
 
 class CapacityError(PqgridError):

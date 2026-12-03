@@ -1,5 +1,11 @@
 # Chapter 6: The Quantum Threat and Post-Quantum Cryptography
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can explain:
 
 - what a quantum computer is, in plain words, and what it can and cannot break;
@@ -14,7 +20,7 @@
 at the end.
 
 **Where the facts come from:** the report (Chapter 1, Chapter 2 and Table 2.1), the design document BalaMP-Master.md
-(§3 design principles, §6.2–§6.4, §7, §22.1), and [pqgrid/suite/hkem.py](<../objective 1/pqgrid/suite/hkem.py>). A few
+(§3 design principles, §6.2–§6.4, §7, §22.1), and [pqgrid/suite/hkem.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/hkem.py>). A few
 facts about the world outside our project are marked **(outside the report)**; they come from public announcements up
 to October 2026, and you should say so if you use them in the viva.
 
@@ -163,7 +169,7 @@ adequate by NIST (more on this choice in §6.9).
 
 ## 6.6 How big, how fast: the numbers
 
-### Sizes (the report's Table 2.1; [hkem.py](<../objective 1/pqgrid/suite/hkem.py>), [sig.py](<../objective 1/pqgrid/suite/sig.py>))
+### Sizes (the report's Table 2.1; [hkem.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/hkem.py>), [sig.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/sig.py>))
 
 | Algorithm | Public key | Ciphertext or signature | Compared with classical |
 |---|---|---|---|
@@ -229,7 +235,7 @@ secrets are concatenated and fed into TLS's key schedule, which also hashes the 
 
 **In our end-to-end handshake (X-Wing):** our KEM is also used outside a transcript (to derive the early keys K_B and
 K1, Chapter 10), so it needs a combiner that is safe on its own. We use **X-Wing**, an IETF draft with a published
-security analysis for exactly ML-KEM-768 + X25519 ([hkem.py](<../objective 1/pqgrid/suite/hkem.py>), `_combine`):
+security analysis for exactly ML-KEM-768 + X25519 ([hkem.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/hkem.py>), `_combine`):
 
 ```
  ss = SHA3-256( ss_ML-KEM ‖ ss_X25519 ‖ ct_X25519 ‖ pk_X25519 ‖ "\.//^\" )

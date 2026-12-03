@@ -60,23 +60,8 @@ QUEUE_HEADROOM = 64              # paho's queue = the most outbox entries the cl
 UNACKED_TRACKED = 256            # bound on the QoS 1 publishes tracked for that wait
 
 
-class _Client(mqtt.Client):
-    """TCP_NODELAY and TLS 1.3 session reuse. paho 2.1.0 has no hook for either, so its private socket wrap is
-    overridden (requirements pin paho-mqtt==2.1.0). replace_context() swaps the TLS context for the NEXT connection
-    (CA roll-over, §4.5): paho's tls_set_context() may be called only once."""
-    tls_session = None
-
-    def replace_context(self, ctx) -> None:
-        self._ssl_context = ctx
-        self.tls_session = None                           # a session belongs to the context that made it
-
-    def _ssl_wrap_socket(self, tcp_sock):
-        tcp_sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-        s = self._ssl_context.wrap_socket(tcp_sock, server_hostname=self._host, do_handshake_on_connect=False,
-                                          session=self.tls_session)
-        s.settimeout(self._keepalive)
-        s.do_handshake()
-        return s
+from .client import ResumingClient as _Client
+from ..persistence.tls_cache import FlashTLSCache, MemoryTLSCache
 
 
 class DeviceMqtt:
@@ -98,6 +83,9 @@ class DeviceMqtt:
         # paho's own reconnect backs off without jitter; §10.5 requires full jitter, so reconnecting is ours
         self.c = _Client(mqtt.CallbackAPIVersion.VERSION2, client_id=did.decode(), protocol=mqtt.MQTTv5,
                          reconnect_on_failure=False)
+        if hasattr(tls_ctx, "cache"):
+            tls_ctx.cache = FlashTLSCache(device.flash) if device.flash is not None else MemoryTLSCache()
+            tls_ctx.clock = device.now
         self.c.tls_set_context(tls_ctx)
         self._queue_bound = self._queue_cap()                 # the bound paho holds now
         self.c.max_queued_messages_set(self._queue_bound)     # §16.8: bounded while the broker is down
@@ -175,7 +163,7 @@ class DeviceMqtt:
             raise TransportError("no CONNACK")
         self._declared = want                                 # what the broker now enforces for this connection
         sock = self.c.socket()
-        self.c.tls_session = getattr(sock, "session", None)  # T2: resume the TLS hop next time (RAM only)
+        self.c.tls_session = getattr(sock, "session", None)  # diagnostic; durable cache drives TLS recovery
 
     def stale_connect_properties(self) -> bool:
         """The live connection declared other CONNECT properties than the installed policy's class values, or paho's
@@ -267,6 +255,10 @@ class DeviceMqtt:
         return all(i.is_published() for i in pending)
 
     def _on_connect(self, client, userdata, flags, rc, props):
+        if rc.is_failure:
+            self.connected.clear()
+            self.errors.append(f"MQTT CONNECT refused: {rc}")
+            return
         self.session_present = bool(flags.session_present)
         if not self.session_present:                         # first connect, or the broker lost the session
             subs = [(topics.hs_down(self.did), 1), (topics.control(self.cls, self.did), 1)]

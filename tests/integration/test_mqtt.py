@@ -172,7 +172,7 @@ def test_T4_device_tls_ignores_certificate_time_but_not_the_chain(broker, tmp_pa
                         not_before="20200101000000Z", not_after="20210101000000Z")
     assert _tls_connect(broker.device_ctx(dev), broker.port)                   # the broker is reachable …
     failures = open(broker.log).read().count("certificate verify failed")
-    with pytest.raises(ssl.SSLError, match="SSLV3_ALERT_CERTIFICATE_EXPIRED"):  # … and refuses an expired cert
+    with pytest.raises(ssl.SSLError, match="(?:SSLV3|TLS)_ALERT_CERTIFICATE_EXPIRED"):  # … and refuses an expired cert
         _tls_refused(broker.device_ctx(expired), broker.port)
     assert wait_for(lambda: open(broker.log).read().count("certificate verify failed") == failures + 1, 5)
 
@@ -263,7 +263,7 @@ def test_refused_resume_falls_back_to_a_full_handshake(plant):
     online(plant, m)
     t = m.d.ticket
     blob = bytearray(t.blob)
-    blob[20] ^= 1
+    blob[-1] ^= 1
     m.d.ticket = dataclasses.replace(t, blob=bytes(blob))                       # a ticket the utility refuses
     m.d.session, m.d.confirmed = None, False
     m.mq.reply_timeout, m.mq.tries = 0.5, 2

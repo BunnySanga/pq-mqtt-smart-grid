@@ -1,12 +1,9 @@
 """Device state in flash (Master §16, §14.7, §9.8; DR-048, DR-049; IMPLEMENTATION-ROADMAP §10.2, C8, C9, E41).
 
-    ticket  written when NT verifies; deleted at RS (C9). It holds the psk, so superseded copies are erased
-            within 7 days (DR-049).
-    rh      PSK: the identical RH bytes and the time it was built, written before the RH is first sent (S5, resend
-            after a reboot while the utility can still answer it: DR-053).
-            PSK_KEM: only an "in flight" marker; the ephemeral private key never reaches flash (C8), so after
-            a reboot the device drops the possibly consumed ticket and does a full handshake (no false clone
-            alarm).
+    ticket  Written only after a verified NT; kept through RH/RS. Includes full policy digest.
+    rh      Compatibility record for pending RH/marker; never resumes live cryptographic state after reboot.
+            Boot clears it and uses a fresh RH with the current credential; ephemeral keys stay in RAM.
+    tls     Two hash-matched bounded secret records; a torn update falls back to full TLS.
     cmd     last_applied, bitmap and the PENDING intents: one record per step, in P8 order.
     zone    last accepted broadcast sequence per zone (DR-048).
     outbox  unacknowledged ALERTs, bounded by the class outbox_cap in real flash bytes, plus a drop counter.
@@ -31,7 +28,7 @@ from .flash import FlashSim, RecordStore, record_size
 
 T_TICKET, T_RH, T_CMD, T_ZONE, T_OUTBOX, T_OUTMETA, T_TIME, T_INTENT = 1, 2, 3, 4, 5, 6, 7, 8
 TIME_FLOOR_EVERY_S = 86400                 # §8.9: at most one write a day, plus the first after boot
-SECRET_TYPES = {T_TICKET}
+SECRET_TYPES = {T_TICKET, 9, 10}  # 9/10: serialized TLS session credential fragments
 RH_INFLIGHT = b"\x00"                    # PSK_KEM marker: an RH was sent, but it cannot be resent
 ALERT_ID_LEN = 16
 MAX_ALERT_PAYLOAD, MAX_ALERT_KIND = 1024, 16   # one ALERT; larger is refused (ValueError), never truncated
@@ -48,8 +45,8 @@ def budget(profile) -> tuple[dict[str, int], int]:
     """The documented worst case (Master §16 Capacity): every record that can coexist, each at its largest.
     Returns ({item: flash bytes}, largest single record). Field bounds: IDs ≤ 32 B, POLICY_INFO ≤ 37 B."""
     pinfo = MAX_ID + 1 + 4
-    blob = 1 + 2 + 12 + _enc_len(16, MAX_ID, MAX_ID, pinfo, 8, 7, 8, 8, 8, 32) + 16          # sealed ticket
-    ticket = record_size(0, _enc_len(16, blob, 32, 8, 7, pinfo, 8))
+    blob = 17  # version + random opaque handle
+    ticket = record_size(0, _enc_len(16, blob, 32, 8, 7, pinfo, 8, 32))
     rh = record_size(0, _enc_len(_enc_len(2, blob, 32, 7, 0, MAX_ID, pinfo, 8, 8, 32), 8))   # PSK + build time
     intent_body = record_size(8, _enc_len(1, 1, 8, MAX_COMMAND))
     download = record_size(1, _enc_len(MANIFEST_MAX, MAX_CHUNKS // 8))
@@ -61,12 +58,13 @@ def budget(profile) -> tuple[dict[str, int], int]:
         f"intents ({MAX_INTENTS - 1} interrupted + 1 pending body)":
             (MAX_INTENTS - 1) * record_size(8, _enc_len(1, 1, 8, 0)) + intent_body,
         "ticket": ticket,
+        "TLS credential": 2 * record_size(0, 832),
         "resume hello": rh,
         "outbox (cap) + drop counter": profile.outbox_cap + record_size(7, 4 + ALERT_ID_LEN),
         f"FOTA ({FOTA_TYPES} types)": FOTA_TYPES * max(download, record_size(1, MANIFEST_MAX)),
         f"zones ({MAX_ZONES})": MAX_ZONES * record_size(MAX_ID, 8),
     }
-    return items, max(intent_body, alert, rh, ticket, download)
+    return items, max(intent_body, alert, rh, ticket, download, record_size(0, 832))
 
 
 class DeviceFlash:
@@ -118,26 +116,32 @@ class DeviceFlash:
     # ------------------------------------------------------------------------------------ ticket and RH
     def save_ticket(self, t) -> None:
         self.store.put(T_TICKET, b"", enc([t.ticket_id, t.blob, t.psk, u64(t.expires_at), t.mode.value.encode(),
-                                           t.policy_info, u64(t.fw_version)]))
+                                           t.policy_info, u64(t.fw_version), t.policy_digest]))
 
     def load_ticket(self, cls):
         raw = self.store.get(T_TICKET)
         if raw is None:
             return None
-        tid, blob, psk, exp, mode, pinfo, fw = dec(raw, 7)
-        return cls(tid, blob, psk, r64(exp), ResumeMode(mode.decode()), pinfo, r64(fw))
+        try:
+            tid, blob, psk, exp, mode, pinfo, fw, digest = dec(raw, 8)
+            if len(tid) != 16 or blob != b"\x02" + tid or len(psk) != 32 or len(digest) != 32:
+                raise WireError("obsolete credential")
+            return cls(tid, blob, psk, r64(exp), ResumeMode(mode.decode()), pinfo, r64(fw), digest)
+        except (WireError, ValueError):
+            self.clear_ticket()  # migrate sealed v2 credentials through independent full auth
+            return None
 
     def clear_ticket(self) -> None:
         self.store.delete(T_TICKET)
 
     def save_rh(self, rh: bytes, mode: ResumeMode, built_at: int) -> None:
-        """PSK: the RH and the authenticated device time it was built at (DR-053: after a reboot it is resent only
-        while the utility can still answer it). PSK_KEM: the in-flight marker only (C8)."""
+        """Legacy-compatible in-flight record. Boot discards it and creates a fresh RH;
+        no mode restores pending cryptographic state across reboot."""
         self.store.put(T_RH, b"", enc([rh, u64(built_at)]) if mode is ResumeMode.PSK else RH_INFLIGHT)
 
     def load_rh(self) -> Optional[tuple[Optional[bytes], Optional[int]]]:
-        """None if no RH is outstanding; (rh, built_at) for a resendable PSK RH; (None, None) otherwise (the PSK_KEM
-        marker, or a record without a build time: its age is unknown)."""
+        """Decode the legacy in-flight record for inspection; it does not authorize
+        resuming an exchange after reboot. DeviceEndpoint clears it at boot."""
         raw = self.store.get(T_RH)
         if raw is None:
             return None

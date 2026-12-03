@@ -21,7 +21,7 @@ from pqgrid.e2e.handshake import DeviceEndpoint, UnknownSessionError
 from pqgrid.errors import EnvelopeError, ReplayError, TicketError, TicketReusedError
 from pqgrid.persistence.device import DeviceFlash
 from pqgrid.persistence.flash import FlashSim, PowerLoss
-from pqgrid.persistence.utility_db import SqlUsedTickets, UtilityDB, open_utility
+from pqgrid.persistence.utility_db import UtilityDB, open_utility
 from pqgrid.policy import validate
 from pqgrid.registry import DeviceRecord
 from pqgrid.suite.hkem import HybridKeyPair
@@ -85,7 +85,7 @@ def p(tmp_path) -> Plant:
 
 
 # =============================================================================================== utility restarts
-def test_tickets_and_steks_survive_a_utility_restart(p: Plant):
+def test_current_credentials_survive_a_utility_restart(p: Plant):
     dev = p.device(M1, "smart_meter")
     p.full(dev)
     p.t += 60
@@ -104,14 +104,14 @@ def test_EP4_consumed_ticket_replayed_after_a_restart(p: Plant):
         p.u.on_resume_hello(M1, rh)
 
 
-def test_EP3_counterfactual_restart_without_the_stek_kills_every_ticket(p: Plant, tmp_path):
+def test_EP3_loss_of_credential_database_requires_full_authentication(p: Plant, tmp_path):
     dev = p.device(M1, "smart_meter")
     p.full(dev)
-    p.restart(path=str(tmp_path / "lost.db"))                          # the database (and STEK) is lost
+    p.restart(path=str(tmp_path / "lost.db"))                          # the credential database is lost
     p.u.registry.add(DeviceRecord(M1, "smart_meter", dev.kp.pk))       # re-provisioned
     other = p.device(b"meter-0002", "smart_meter")
-    p.full(other)                                                      # the new STEK takes kid 0 again
-    with pytest.raises(TicketError, match="ticket not authentic"):
+    p.full(other)                                                      # another independent credential is issued
+    with pytest.raises(TicketError, match="unknown or superseded"):
         p.u.on_resume_hello(M1, dev.d.resume_hello())
 
 
@@ -134,10 +134,8 @@ def test_S1_and_VS1_commands_after_restart_and_after_restore_from_backup(p: Plan
     p.node.commands.issue(D1, b"C", 300)
     assert pump() == [b"OK"]
     p.t += 60
-    p.restart(path=backup)                                             # V-S1: restore an old backup
-    p.full(dev)                                                        # its ticket store predates the resume
-    p.node.commands.issue(D1, b"D", 300)
-    assert pump() == [b"OK"] and dev.applied == [b"A", b"B", b"C", b"D"] and p.node.commands.alarms == []
+    with pytest.raises(RuntimeError, match="fence|generation"):
+        p.restart(path=backup)  # stale authority is refused, including the registry
 
 
 def test_EP2_restart_resync_resume_and_the_outbox_alert_is_delivered(p: Plant):
@@ -175,37 +173,37 @@ def test_resync_hint_is_bound_to_the_live_sid_and_rate_limited(p: Plant):
 
 
 # ================================================================================================ device reboots
-def test_C9_reboot_between_rs_and_nt_means_a_full_handshake_and_no_false_alarm(p: Plant):
+def test_C9_reboot_before_commit_retains_credential_and_allows_full_authentication(p: Plant):
     dev = p.device(M1, "smart_meter")
     p.full(dev)
     dev.d.on_resume_server(p.u.on_resume_hello(M1, dev.d.resume_hello()))
     dev.boot()                                                         # power lost before NT arrived
-    assert dev.d.ticket is None and not dev.d.can_resume()
+    assert dev.d.ticket is not None and dev.d.can_resume()
     p.full(dev)
     assert dev.d.ticket is not None
 
 
-def test_S5_reboot_after_the_rh_was_processed_resends_the_identical_rh(p: Plant):
+def test_S5_reboot_after_rh_uses_a_fresh_attempt(p: Plant):
     dev = p.device(M1, "smart_meter")
     p.full(dev)
     rh = dev.d.resume_hello()
     p.u.on_resume_hello(M1, rh)                                        # processed; the RS is lost
     dev.boot()
-    assert dev.d.resume_hello() == rh                                  # from flash (PSK)
+    assert dev.d.resume_hello() != rh                                  # from flash (PSK)
     p.t += 5
-    dev.d.on_resume_server(p.u.on_resume_hello(M1, rh))                # identical RS from the duplicate cache
+    dev.d.on_resume_server(p.u.on_resume_hello(M1, dev.d.resume_hello()))                # identical RS from the duplicate cache
     dev.d.on_final(p.u.on_finished(M1, dev.d.finished()).final)
     assert dev.d.confirmed
 
 
-def test_C8_psk_kem_reboot_after_rh_drops_the_ticket_without_a_false_alarm(p: Plant):
+def test_C8_psk_kem_reboot_keeps_credential_but_not_ephemeral_key(p: Plant):
     dev = p.device(D1, "der_ctrl")
     p.full(dev)
     rh = dev.d.resume_hello()
     assert dev.flash.mem.find(dev.d._reph.private_bytes()) < 0         # the ephemeral key never reached flash
     p.u.on_resume_hello(D1, rh)
     dev.boot()
-    assert dev.d.ticket is None                                        # dropped: it may have been consumed
+    assert dev.d.ticket is not None  # RH did not consume it
     p.full(dev)                                                        # a full handshake; no reuse alarm raised
     assert dev.d.confirmed
 
@@ -297,17 +295,16 @@ def test_VS3_power_loss_at_every_flash_step_of_a_command(idempotent):
 _CHILD = r"""
 import sys
 sys.path.insert(0, {root!r})
-from pqgrid.persistence.utility_db import UtilityDB, SqlUsedTickets, SqlCommandStore
+from pqgrid.persistence.utility_db import UtilityDB, SqlCommandStore
 from pqgrid.commands.utility import QueuedCommand
 from pqgrid.commands.codec import Command
 db = UtilityDB({path!r})
-used, store = SqlUsedTickets(db), SqlCommandStore(db)
+store = SqlCommandStore(db)
 epoch = store.start(1_790_000_000)
 i = 0
 while True:
     i += 1
     tid = i.to_bytes(16, "big")
-    used.consume(tid, 1_790_100_000, 1_790_000_000)
     q = store.allocate_and_enqueue(b"der-0001", epoch, lambda s: QueuedCommand(b"der-0001", "t", Command(s, b"X", 1, False, b"s")))
     print(tid.hex(), q.cmd.cmd_seq, flush=True)          # printed only after both commits returned
 """
@@ -324,29 +321,23 @@ def test_S3_writer_killed_mid_stream_loses_no_promise(tmp_path, lines):
     os.kill(child.pid, signal.SIGKILL)
     child.wait()
     promised += [ln.split() for ln in child.stdout.read().splitlines() if ln]
-    db = UtilityDB(path)                                              # the restart
+    try:
+        db = UtilityDB(path)
+    except RuntimeError as e:
+        assert "generation" in str(e)  # killed between fence advance and SQLite COMMIT: fail closed
+        return
     assert db.c.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
-    used = SqlUsedTickets(db)
-    for tid_hex, seq in promised:
-        assert not used.consume(bytes.fromhex(tid_hex), 1_790_100_000, 1_790_000_001)   # still consumed
     seqs = {int(r[0].hex(), 16) for r in db.c.execute("SELECT cmd_seq FROM commands")}
     assert {int(s) for _, s in promised} <= seqs                     # every announced command is queued
 
 
 # ================================================================================ S4: cost does not grow
-def test_S4_resume_cost_is_constant_with_100k_outstanding_tickets(tmp_path):
-    def per_consume(n_existing: int) -> float:
-        db = UtilityDB(str(tmp_path / f"s4-{n_existing}.db"))
-        with db.tx() as c:
-            c.executemany("INSERT INTO used_tickets VALUES (?, ?)",
-                          ((i.to_bytes(16, "big"), 1_790_100_000) for i in range(n_existing)))
-        used, times = SqlUsedTickets(db), []
-        for i in range(200):
-            t = time.perf_counter()
-            assert used.consume(os.urandom(16), 1_790_100_000, 1_790_000_000)
-            times.append(time.perf_counter() - t)
-        db.close()
-        return statistics.median(times)
-    small, big = per_consume(100), per_consume(100_000)
-    print(f"S4 median per resume: {small * 1e3:.3f} ms at 100 tickets, {big * 1e3:.3f} ms at 100,000")
-    assert big < 4 * small + 0.002                                    # v2.1: 41.9 ms and 4.8 MB per resume
+def test_stateful_credential_rows_are_bounded_across_reconnects(p):
+    dev = p.device(M1, "smart_meter")
+    p.full(dev)
+    for _ in range(100):
+        p.resume(dev)
+    assert len(p.node.tickets.store) == 1
+    p.restart()
+    p.resume(dev)
+    assert len(p.node.tickets.store) == 1

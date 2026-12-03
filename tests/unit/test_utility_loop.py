@@ -220,8 +220,8 @@ def test_df_alerts_reach_the_application_even_when_the_reply_cannot_be_published
 
 
 @requires_station
-def test_a_reused_ticket_raises_the_clone_alarm(util):
-    """Master §27.8 M-1 (audit L-9): "ticket already used" is a clone indicator; it was only in the refusal log."""
+def test_a_superseded_credential_records_a_recovery_diagnostic(util):
+    """A stale handle is recorded without treating lost NT or a forged handle as clone evidence."""
     from pqgrid.e2e.handshake import DeviceEndpoint
     u, node, now, signed, restart = util
     d = _device(node, now, b"meter-0009", "smart_meter")
@@ -229,13 +229,14 @@ def test_a_reused_ticket_raises_the_clone_alarm(util):
     d.on_server_hello(ep.on_client_hello(b"meter-0009", d.client_hello()))
     d.on_final(ep.on_finished(b"meter-0009", d.finished()).final)
     ticket = d.ticket
-    u.c.on_message(None, None, Msg("pqgrid/hs/meter-0009/up", d.resume_hello()))   # the genuine resume
+    d.on_resume_server(ep.on_resume_hello(d.id, d.resume_hello()))
+    d.on_final(ep.on_finished(d.id, d.finished()).final)  # credential now committed
     clone = DeviceEndpoint(b"meter-0009", "smart_meter", ep.policy, 1, d.static, clock=lambda: now[0])
     clone.ticket = ticket                                              # a copy of the flash, a fresh RH
     now[0] += 200                                                      # beyond the duplicate window
     u.c.on_message(None, None, Msg("pqgrid/hs/meter-0009/up", clone.resume_hello()))
-    assert [did for did, _ in u.ticket_reuse_alarms] == [b"meter-0009"]
-    assert any("ticket already used" in r for r in u.refused)
+    assert [did for did, _ in u.credential_misses] == [b"meter-0009"]
+    assert any("superseded" in r for r in u.refused)
 
 
 @requires_station

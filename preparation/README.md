@@ -1,5 +1,11 @@
 # Learning Guide: PCHC-MQTT from zero
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 A step-by-step guide to our project for someone who starts knowing nothing about it. Each chapter builds on the one
 before. Objective 1 (PCHC-MQTT) is covered in depth; Objectives 2 and 3 appear only as a preview, because they are next
 semester's work. Everything is explained with **our** system: our devices (`meter-0001`, `der-0001`), our topics, our
@@ -58,7 +64,7 @@ Everything here matches the end-semester report (`EndSem-Report-and-PPT/`) and t
 - **[ANALYTICAL]** calculated;
 - **[SIM]** simulated (used only for the full project's previews in Chapter 15).
 
-**About the code links.** The chapters link into the `objective 1/` folder (for example
-`../objective 1/pqgrid/e2e/handshake.py`). That folder is our Objective 1 build, kept in its own private repository
-next to this one, so the links open on our computer but not on GitHub. The `pqgrid/` folder at the top of this
-repository is the full three-objective project; our Objective 1 numbers come from `objective 1/pqgrid/`.
+**About the code links.** The chapters link to the pinned standalone Objective 1 GitHub snapshot at
+`c0b168fe9e7768f39f142f37bec6067b08aed652`; access requires permission to that repository. The `pqgrid/`
+folder in this repository is the current full three-objective project. Objective 1's original measured
+numbers belong to its pinned standalone code, not to the later v3 recovery implementation.
