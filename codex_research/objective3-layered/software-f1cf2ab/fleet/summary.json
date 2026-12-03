@@ -1,0 +1,431 @@
+{
+  "1": {
+    "attempts": 3,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 3,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "acknowledged_devices": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": [
+          1,
+          1
+        ],
+        "median": 1,
+        "min": 1,
+        "n": 3,
+        "p95": 1
+      },
+      "batch_duration_ns": {
+        "max": 12117459,
+        "mean": 10940792,
+        "mean_block_bootstrap_95": [
+          9168917,
+          12117459
+        ],
+        "median": 11536000,
+        "min": 9168917,
+        "n": 3,
+        "p95": 12117459
+      },
+      "broker_cpu_ns": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": [
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "p95": 0
+      },
+      "client_utility_driver_cpu_ns": {
+        "max": 9309000,
+        "mean": 7703666.666666667,
+        "mean_block_bootstrap_95": [
+          6395000,
+          9309000
+        ],
+        "median": 7407000,
+        "min": 6395000,
+        "n": 3,
+        "p95": 9309000
+      },
+      "duplicate_or_extra_accepts": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": [
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "p95": 0
+      },
+      "maximum_offer_queue_ns": {
+        "max": 90000,
+        "mean": 48986.333333333336,
+        "mean_block_bootstrap_95": [
+          13709,
+          90000
+        ],
+        "median": 43250,
+        "min": 13709,
+        "n": 3,
+        "p95": 90000
+      },
+      "median_offered_through_ack_ns": {
+        "max": 12078500,
+        "mean": 10904208.666666666,
+        "mean_block_bootstrap_95": [
+          9139292,
+          12078500
+        ],
+        "median": 11494834,
+        "min": 9139292,
+        "n": 3,
+        "p95": 12078500
+      },
+      "offered_devices": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": [
+          1,
+          1
+        ],
+        "median": 1,
+        "min": 1,
+        "n": 3,
+        "p95": 1
+      },
+      "settled_per_second": {
+        "max": 109.06413483729867,
+        "mean": 92.75828231038516,
+        "mean_block_bootstrap_95": [
+          82.5255525931633,
+          109.06413483729867
+        ],
+        "median": 86.68515950069349,
+        "min": 82.5255525931633,
+        "n": 3,
+        "p95": 109.06413483729867
+      },
+      "unique_accepted_devices": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": [
+          1,
+          1
+        ],
+        "median": 1,
+        "min": 1,
+        "n": 3,
+        "p95": 1
+      },
+      "worker_limit": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": [
+          1,
+          1
+        ],
+        "median": 1,
+        "min": 1,
+        "n": 3,
+        "p95": 1
+      }
+    }
+  },
+  "10": {
+    "attempts": 3,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 3,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "acknowledged_devices": {
+        "max": 10,
+        "mean": 10,
+        "mean_block_bootstrap_95": [
+          10,
+          10
+        ],
+        "median": 10,
+        "min": 10,
+        "n": 3,
+        "p95": 10
+      },
+      "batch_duration_ns": {
+        "max": 68631542,
+        "mean": 63654403,
+        "mean_block_bootstrap_95": [
+          57176959,
+          68631542
+        ],
+        "median": 65154708,
+        "min": 57176959,
+        "n": 3,
+        "p95": 68631542
+      },
+      "broker_cpu_ns": {
+        "max": 10000000,
+        "mean": 3333333.3333333335,
+        "mean_block_bootstrap_95": [
+          0,
+          10000000
+        ],
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "p95": 10000000
+      },
+      "client_utility_driver_cpu_ns": {
+        "max": 81520000,
+        "mean": 75066333.33333333,
+        "mean_block_bootstrap_95": [
+          70950000,
+          81520000
+        ],
+        "median": 72729000,
+        "min": 70950000,
+        "n": 3,
+        "p95": 81520000
+      },
+      "duplicate_or_extra_accepts": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": [
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "p95": 0
+      },
+      "maximum_offer_queue_ns": {
+        "max": 2474875,
+        "mean": 1684680.6666666667,
+        "mean_block_bootstrap_95": [
+          984042,
+          2474875
+        ],
+        "median": 1595125,
+        "min": 984042,
+        "n": 3,
+        "p95": 2474875
+      },
+      "median_offered_through_ack_ns": {
+        "max": 64927458.5,
+        "mean": 61438305.666666664,
+        "mean_block_bootstrap_95": [
+          56448292.0,
+          64927458.5
+        ],
+        "median": 62939166.5,
+        "min": 56448292.0,
+        "n": 3,
+        "p95": 64927458.5
+      },
+      "offered_devices": {
+        "max": 10,
+        "mean": 10,
+        "mean_block_bootstrap_95": [
+          10,
+          10
+        ],
+        "median": 10,
+        "min": 10,
+        "n": 3,
+        "p95": 10
+      },
+      "settled_per_second": {
+        "max": 174.89562535146368,
+        "mean": 158.02735859848815,
+        "mean_block_bootstrap_95": [
+          145.70559991206375,
+          174.89562535146368
+        ],
+        "median": 153.480850531937,
+        "min": 145.70559991206375,
+        "n": 3,
+        "p95": 174.89562535146368
+      },
+      "unique_accepted_devices": {
+        "max": 10,
+        "mean": 10,
+        "mean_block_bootstrap_95": [
+          10,
+          10
+        ],
+        "median": 10,
+        "min": 10,
+        "n": 3,
+        "p95": 10
+      },
+      "worker_limit": {
+        "max": 10,
+        "mean": 10,
+        "mean_block_bootstrap_95": [
+          10,
+          10
+        ],
+        "median": 10,
+        "min": 10,
+        "n": 3,
+        "p95": 10
+      }
+    }
+  },
+  "100": {
+    "attempts": 3,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 3,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "acknowledged_devices": {
+        "max": 100,
+        "mean": 100,
+        "mean_block_bootstrap_95": [
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "n": 3,
+        "p95": 100
+      },
+      "batch_duration_ns": {
+        "max": 699554625,
+        "mean": 651463750.3333334,
+        "mean_block_bootstrap_95": [
+          594669376,
+          699554625
+        ],
+        "median": 660167250,
+        "min": 594669376,
+        "n": 3,
+        "p95": 699554625
+      },
+      "broker_cpu_ns": {
+        "max": 70000000,
+        "mean": 66666666.666666664,
+        "mean_block_bootstrap_95": [
+          60000000,
+          70000000
+        ],
+        "median": 70000000,
+        "min": 60000000,
+        "n": 3,
+        "p95": 70000000
+      },
+      "client_utility_driver_cpu_ns": {
+        "max": 870336000,
+        "mean": 796914333.3333334,
+        "mean_block_bootstrap_95": [
+          754857000,
+          870336000
+        ],
+        "median": 765550000,
+        "min": 754857000,
+        "n": 3,
+        "p95": 870336000
+      },
+      "duplicate_or_extra_accepts": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": [
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "p95": 0
+      },
+      "maximum_offer_queue_ns": {
+        "max": 672428708,
+        "mean": 621831902.6666666,
+        "mean_block_bootstrap_95": [
+          565928250,
+          672428708
+        ],
+        "median": 627138750,
+        "min": 565928250,
+        "n": 3,
+        "p95": 672428708
+      },
+      "median_offered_through_ack_ns": {
+        "max": 456651104.5,
+        "mean": 428576465.3333333,
+        "mean_block_bootstrap_95": [
+          393526479.5,
+          456651104.5
+        ],
+        "median": 435551812.0,
+        "min": 393526479.5,
+        "n": 3,
+        "p95": 456651104.5
+      },
+      "offered_devices": {
+        "max": 100,
+        "mean": 100,
+        "mean_block_bootstrap_95": [
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "n": 3,
+        "p95": 100
+      },
+      "settled_per_second": {
+        "max": 168.1606688285223,
+        "mean": 154.19517611193697,
+        "mean_block_bootstrap_95": [
+          142.9480935816842,
+          168.1606688285223
+        ],
+        "median": 151.47676592560447,
+        "min": 142.9480935816842,
+        "n": 3,
+        "p95": 168.1606688285223
+      },
+      "unique_accepted_devices": {
+        "max": 100,
+        "mean": 100,
+        "mean_block_bootstrap_95": [
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "n": 3,
+        "p95": 100
+      },
+      "worker_limit": {
+        "max": 16,
+        "mean": 16,
+        "mean_block_bootstrap_95": [
+          16,
+          16
+        ],
+        "median": 16,
+        "min": 16,
+        "n": 3,
+        "p95": 16
+      }
+    }
+  }
+}

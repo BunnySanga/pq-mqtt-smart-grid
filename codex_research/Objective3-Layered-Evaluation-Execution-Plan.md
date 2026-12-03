@@ -688,8 +688,8 @@ project's explicit requirements; it does not prove superiority over unbenchmarke
 
 - [x] F01 is integrated in the combined source, with supplied and live-policy regressions passing.
 - [x] F01 and the socket cleanup have a [fixed-build Docker regression receipt](objective3-layered/software-f1cf2ab/docker-test-results.txt) with required broker tests and zero skips.
-- [ ] Both TLS roles have separate full/resumed timings, traffic and resource results with qualified memory scope. Timing and traffic pilot tables are available.
-- [x] E2E full/resumed component measurements and enrollment cost have separate pilot tables.
+- [x] Both TLS roles have separate full/resumed timings, traffic and process resource results in the [fixed-build evidence](objective3-layered/software-f1cf2ab/README.md).
+- [x] E2E full/resumed component measurements and enrollment cost have separate fixed-build tables.
 - [ ] A–D are measured for device-only, utility-only and both-endpoint restart with actual mode evidence. The 360-attempt pilot is complete.
 - [x] The pilot verifies protected alert acceptance and authenticated acknowledgement, with duplicate checks.
 - [x] Warm E2E reuse, single credential loss and queued-alert pilot cases have separately labeled evidence.

@@ -5,6 +5,9 @@ Frozen source: `f1cf2ab8e88de27c6004729f2771a41bc0c0a6ab`. The
 It includes the F01 MQTT rollouts, cold TLS re-establishment, the socket-cleanup regression and
 benchmark accounting tests.
 
+[Fixed-build component PDF](Objective3-Fixed-Build-Components.pdf) ·
+[Software checklist](../../Objective3-Layered-Evaluation-Execution-Plan.md#software-evaluation-completion-checklist)
+
 See the [socket cleanup follow-up](../socket-cleanup.md) for the earlier fleet failure and why the
 campaign was restarted on this production build. The
 [expanded pre-fix component results](../software-8deb9a9/README.md) are a separate dataset.
@@ -43,3 +46,39 @@ CPU includes boot, and the byte counts exclude MQTT and TLS.
 | PSK_KEM resume | 2,757 | 2.357 | 3.771 | 0.427 | 0.630 | 239 |
 
 [E2E summary](e2e/summary.json) · [manifest](e2e/manifest.json) · [raw attempts](e2e/attempts.jsonl)
+
+## Isolated TLS process and storage resources
+
+All 120 timed resource probes succeeded, 30 per role and mode. These are medians from the separate
+resource run. RSS refers to sampled Linux process memory. The device program counts are simulated flash
+bytes. The utility transaction count is the change in its persisted fence sequence.
+
+| Role and mode | Baseline client RSS, MiB | Sampled client peak RSS, MiB | Sampled broker peak RSS, MiB | Encoded cache, B | Device programmed, B | Utility fenced writes |
+|---|---:|---:|---:|---:|---:|---:|
+| Device full | 48.04 | 49.36 | 9.64 | 1,300 | 1,396 | — |
+| Device resumed | 48.04 | 49.37 | 9.65 | 1,299.5 | 1,427.5 | — |
+| Utility full | 48.83 | 50.23 | 9.64 | 1,300 | — | 1 |
+| Utility resumed | 48.73 | 50.16 | 9.65 | 1,299.5 | — | 2 |
+
+[TLS resources summary](tls-resources/summary.json) · [manifest](tls-resources/manifest.json) ·
+[raw RSS samples](tls-resources/resources.jsonl)
+
+## Bounded local fleet and retained-credential loss
+
+All nine local fleet batches succeeded on this build. The burst sizes were 1, 10 and 100 DER test
+clients, with three batches per size. The driver runs up to 16 concurrent device recovery tasks and
+includes waiting in that queue in recovery latency. It shares a Python process with the utility.
+
+| Offered devices | Successful batches | Acknowledged per successful batch | Median batch throughput, devices/s | Median of batch offered-to-ACK medians, ms |
+|---|---:|---:|---:|---:|
+| 1 | 3 | 1 | 86.69 | 11.495 |
+| 10 | 3 | 10 | 153.48 | 62.939 |
+| 100 | 3 | 100 | 151.48 | 435.552 |
+
+The separate persisted-credential loss runs also succeeded. When only the device TLS cache was absent
+at boot, the device established full TLS and resumed E2E in all 10 attempts. When only its E2E
+credential was absent, it resumed TLS and established full E2E in all 10 attempts. Each attempt reached
+the authenticated application ACK and durable queue settlement.
+
+[Fleet summary](fleet/summary.json) · [per-device fleet events](fleet/events.jsonl) ·
+[Credential-loss summary](credential-loss/summary.json)
