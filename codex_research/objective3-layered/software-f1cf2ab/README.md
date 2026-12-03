@@ -109,3 +109,9 @@ The primary experiment uses the frozen image and runs after the profiling and ob
 and verifies the expected 12,000 timed attempts across 10 balanced blocks, the 36 warmups, and the
 mode, stream reconciliation, and authenticated acknowledgement evidence for successful attempts.
 The summary tables preserve failures, timeouts, and fallback counts separately.
+
+The [Docker driver](../../../tools/run_objective3_software.sh) records the stage order and budgets.
+For a rerun, build the test image from a checkout with the specified runtime and benchmark hashes
+and include that script under `tools/`. Run the container with `--network none` and without
+`--rm` so the exporter can retrieve its evidence after exit. The original image and environment
+details are recorded in the [socket cleanup follow-up](../socket-cleanup.md#restarted-campaign).
