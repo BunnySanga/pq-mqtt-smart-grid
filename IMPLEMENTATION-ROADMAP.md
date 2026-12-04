@@ -1928,5 +1928,7 @@ Mac, Docker, emulated-network and hardware evidence must remain separately label
 
 [Published software pilot evidence](codex_research/objective3-layered/software-pilot/README.md) records the
 F01 integration, 741-test Docker run, isolated TLS/E2E measurements, and 360-attempt combined pilot. The
-benchmark entry point is [bench_recovery_layers.py](tools/bench_recovery_layers.py). The 12,000-attempt
-software campaign and expanded resource and fleet results are tracked in the [execution checklist](codex_research/Objective3-Layered-Evaluation-Execution-Plan.md#software-evaluation-completion-checklist).
+benchmark entry point is [bench_recovery_layers.py](tools/bench_recovery_layers.py). The
+[final Docker software evaluation](codex_research/objective3-layered/software-f1cf2ab/README.md)
+records the 12,000-attempt campaign, both broker startup failures, and expanded resource and fleet
+measurements for the frozen `f1cf2ab` build.

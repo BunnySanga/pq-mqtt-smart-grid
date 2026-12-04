@@ -1,0 +1,2 @@
+{"attempt_id":982,"case":"C/device","block":0,"warmup":false,"outcome":"failure","error_type":"AssertionError at harness.py:106","harness_elapsed_ns":10083799672,"metrics":{}}
+{"attempt_id":8552,"case":"A/device","block":7,"warmup":false,"outcome":"failure","error_type":"AssertionError at harness.py:106","harness_elapsed_ns":10069083087,"metrics":{}}

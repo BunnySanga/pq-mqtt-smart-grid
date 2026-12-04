@@ -5,6 +5,7 @@ Frozen source: `f1cf2ab8e88de27c6004729f2771a41bc0c0a6ab`. The
 It includes the F01 MQTT rollouts, cold TLS re-establishment, the socket-cleanup regression and
 benchmark accounting tests.
 
+[Final software evaluation PDF](Objective3-Software-Evaluation.pdf) ·
 [Fixed-build component PDF](Objective3-Fixed-Build-Components.pdf) ·
 [Software checklist](../../Objective3-Layered-Evaluation-Execution-Plan.md#software-evaluation-completion-checklist)
 
@@ -13,9 +14,9 @@ campaign was restarted on this production build. The
 [expanded pre-fix component results](../software-8deb9a9/README.md) are a separate dataset.
 
 The fixed schedule keeps isolated timings, resource probes, and the primary combined timing separate.
-The primary uses 1,000 timed attempts in each of 12 cells. Final results will use the frozen
-build's complete ledgers. The [software checklist](../../Objective3-Layered-Evaluation-Execution-Plan.md#software-evaluation-completion-checklist)
-distinguishes this validated regression from the remaining campaign and final report.
+The primary uses 1,000 timed attempts in each of 12 cells. This page records the complete Docker
+software campaign. The [software checklist](../../Objective3-Layered-Evaluation-Execution-Plan.md#software-evaluation-completion-checklist)
+tracks the scope of the evidence.
 
 ## Isolated TLS timing
 
@@ -117,13 +118,60 @@ no stable overhead estimate to subtract from primary timings.
 [Serialization profile](profiling/summary.json) · [standard observer](observer-standard/summary.json) ·
 [minimal observer](observer-minimal/summary.json).
 
-## Full-schedule collection
+## Full-schedule results
 
-The primary experiment started on the frozen image after the completed profiling and observer diagnostics.
-[The archive tool](../../../tools/archive_objective3_software.py) exports a retained campaign container
-and verifies the expected 12,000 timed attempts across 10 balanced blocks, the 36 warmups, and the
-mode, stream reconciliation, and authenticated acknowledgement evidence for successful attempts.
-The summary tables preserve failures, timeouts, and fallback counts separately.
+The primary experiment completed **12,000 of 12,000 timed attempts** across 10 blocks and 12
+configuration/restart cells. It recorded **11,998 successes (99.9833%), 2 failures, 0 fallbacks and
+0 trial timeouts**. The 36 warmups sit outside that denominator. Every successful timed attempt
+had evidence for the requested TLS and E2E modes and for protected alert acceptance, device-verified
+application acknowledgement, and durable outbox settlement. The [summary](primary/summary.csv) and
+[matched effects](primary/matched-effects.json) were recomputed from the archived attempts.
+
+| Restart | A median durable ms | D median durable ms | A median stream B | D median stream B | D vs. A traffic |
+|---|---:|---:|---:|---:|---:|
+| Device | 98.827 | 98.806 | 17,975 | 11,481 | −36.1% |
+| Utility | 103.524 | 105.354 | 18,978 | 12,487 | −34.2% |
+| Both | 197.981 | 199.621 | 24,465 | 15,962 | −34.8% |
+
+A uses full TLS and full E2E. D resumes both. Stream bytes include both directions on both broker links.
+Latency and traffic summarize successful requested-mode trials. The matched-block mean D−A timing
+deltas were −0.057 ms for device-only (95% bootstrap interval −0.570 to +0.380), +2.366 ms for
+utility-only (+1.987 to +2.854), and +1.845 ms for both (+1.470 to +2.332). The result establishes a
+traffic reduction and a small recovery-time cost in two of the three restart scenarios in this local setup.
+
+### Mosquitto startup failures
+
+| Attempt ID | Cell | Schedule block (1-based) | Harness elapsed |
+|---|---|---:|---:|
+| 982 | C/device | 1 | 10.084 s |
+| 8552 | A/device | 8 | 10.069 s |
+
+Both attempts reached the same [10-second TCP readiness assertion](https://github.com/BunnySanga/pq-mqtt-smart-grid/blob/f1cf2ab8e88de27c6004729f2771a41bc0c0a6ab/tests/integration/harness.py#L103-L113)
+during broker setup, before the endpoints connected or recovery timing began. Both rows have empty
+recovery metrics and neither attempt has recovery events. The underlying cause remains undetermined.
+The harness discarded child process stdout and stderr, and the per-attempt broker log was temporary.
+Both failures stay in the overall and per-cell denominators. The benchmark's non-success exit status
+of 1 reflects the two failed trials. The validation ledger confirms that the full schedule ran.
+
+### Supplemental Docker runs
+
+- [Queued alerts](supplement/queued/summary.json) settled in all 120 attempts, with zero duplicate alert
+  deliveries in the recorded workload.
+- [Warm reconnects](supplement/warm/summary.json) succeeded in all 10 attempts using the E2E state
+  already in RAM. The maximum E2E establishment payload was zero bytes.
+- [SQLite sizing](supplement/storage/summary.json) includes five synthetic row counts, with three
+  attempts per count. The probe distinguishes logical bytes, table and index pages, database growth,
+  WAL and backup size.
+
+### Evidence and reproduction
+
+- [Docker campaign log](docker-run.log) and [archive checksums](archive-verification.json).
+- [Primary manifest](primary/manifest.json), [validation](primary/validation.json),
+  [failure records](primary/failure-attempts.jsonl), and [raw attempt and event ledgers](primary/ledgers.tar.gz).
+  Extract the two ledgers alongside the primary summary files to regenerate the report.
+- [PDF generator](../../../tools/report_objective3_software.py). Use this directory as its data argument
+  and pass its `supplement/` path with `--supplement`. Extract the combined resource archive in
+  its original stage directory before regenerating.
 
 The [Docker driver](../../../tools/run_objective3_software.sh) records the stage order and budgets.
 For a rerun, build the test image from a checkout with the specified runtime and benchmark hashes

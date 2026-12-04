@@ -55,9 +55,11 @@ and both real-broker policy rollout cases passed.
 
 The [software pilot evidence](codex_research/objective3-layered/software-pilot/README.md) contains separate
 TLS tables for both roles, isolated full/enrollment/resumed E2E measurements, 360 combined attempts, and
-queued-alert, warm-reuse, credential-loss, storage and diagnostic resource runs. The both-restart pilot
-measured fewer encrypted bytes with similar median durable recovery. Expanded resource, fault, fleet and
-final-duration software measurements remain open. Hardware implementation is outside the current evaluation.
+queued-alert, warm-reuse, credential-loss, storage and diagnostic resource runs. The
+[final Docker software evaluation](codex_research/objective3-layered/software-f1cf2ab/README.md)
+records 12,000 timed attempts, with 11,998 verified recoveries and two pre-handshake Mosquitto
+readiness failures. It includes the final PDF, raw ledgers and separate resource, fleet and
+supplemental runs. Hardware is outside the current evaluation.
 
 The [socket cleanup follow-up](codex_research/objective3-layered/socket-cleanup.md) records the fleet
 enrollment failure found during expanded evaluation, the correction in the shared MQTT client, and the

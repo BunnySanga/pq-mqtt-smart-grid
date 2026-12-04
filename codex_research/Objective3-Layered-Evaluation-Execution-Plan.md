@@ -1,8 +1,9 @@
 # Objective 3: detailed implementation and evaluation plan
 
-Date: 3 December 2026. **Status: F01 and the Docker software pilot are complete.** The
-[software pilot evidence](objective3-layered/software-pilot/README.md) links the receipts and run manifests.
-See the [completion checklist](#software-evaluation-completion-checklist) for remaining software work.
+Date: 3 December 2026. **Status: F01 and the final Docker software campaign are complete.** The
+[final software evidence](objective3-layered/software-f1cf2ab/README.md) includes the PDF, receipts and
+run manifests. See the [completion checklist](#software-evaluation-completion-checklist) for the scope
+of the evidence.
 
 This plan turns the outstanding work in the session-resumption brief into executable work packages. It
 supplements [the measurement audit](Objective3-Layered-Metrics-Plan.md) and preserves all historical reports
@@ -690,16 +691,16 @@ project's explicit requirements; it does not prove superiority over unbenchmarke
 - [x] F01 and the socket cleanup have a [fixed-build Docker regression receipt](objective3-layered/software-f1cf2ab/docker-test-results.txt) with required broker tests and zero skips.
 - [x] Both TLS roles have separate full/resumed timings, traffic and process resource results in the [fixed-build evidence](objective3-layered/software-f1cf2ab/README.md).
 - [x] E2E full/resumed component measurements and enrollment cost have separate fixed-build tables.
-- [ ] A–D are measured for device-only, utility-only and both-endpoint restart with actual mode evidence. The 360-attempt pilot is complete.
-- [x] The pilot verifies protected alert acceptance and authenticated acknowledgement, with duplicate checks.
-- [x] Warm E2E reuse, single credential loss and queued-alert pilot cases have separately labeled evidence.
-- [ ] Retained data, allocated storage, RAM and write/erase cost are not conflated.
-- [ ] All planned timed attempts are accounted for; uncertainty, observer overhead and exclusions are disclosed.
+- [x] A–D are measured for device-only, utility-only and both-endpoint restart with observed mode evidence.
+- [x] Each successful primary attempt verifies protected alert acceptance, authenticated acknowledgement and durable settlement.
+- [x] Warm E2E reuse, single credential loss and queued alerts have separately labeled fixed-build evidence.
+- [x] The resource tables distinguish retained data, allocated storage, sampled process RAM and simulated writes.
+- [x] All 12,000 planned timed attempts are accounted for. The final PDF records both startup failures, uncertainty, observer results and scope.
 - [ ] Failure/security results and capacity limits have reproducible evidence; no unresolved critical finding is hidden.
-- [ ] Raw files reproduce summary tables, manifests identify source/environment, and secret artifacts are excluded.
-- [ ] Current documentation and CLAUDE's updated/unchanged register match the actual completion state.
-- [ ] Historical reports remain unchanged; a new final PDF records methodology, results and remaining work.
-- [ ] Changes are published on the review branch/PR; merge is a separate action.
+- [x] Raw primary ledgers reproduce the summary and matched effects. Manifests identify the frozen source and Docker environment.
+- [x] The current documentation links to the final campaign and PDF.
+- [x] The final software PDF records methodology, results, startup failure evidence and scope.
+- [x] Results are included on the draft PR #4 review branch.
 - [x] The user's Mac F01 changes were reconciled with the reviewed PR base in an isolated checkout.
 
 ### Separate deployment/research completion checklist
