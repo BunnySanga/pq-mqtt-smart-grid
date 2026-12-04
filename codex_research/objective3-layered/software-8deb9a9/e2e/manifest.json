@@ -1,0 +1,27 @@
+{
+  "attempt_timeout_s": 30,
+  "benchmark_sha256": "0c1d624588c4848e7e081d68e04b8a98ccc9c2fb7425786f021f27e7b520e0bf",
+  "blocks": 5,
+  "campaign_budget_s": null,
+  "client_openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "dependencies": {
+    "cryptography": "51.0.0",
+    "paho-mqtt": "2.1.0",
+    "pyOpenSSL": "26.5.1",
+    "pytest": "9.1.1"
+  },
+  "environment": "docker",
+  "experiment": "e2e",
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "python": "3.13.5",
+  "quantile_method": "nearest rank",
+  "runtime_sha256": "e66c746415a08bacd75a199d400ffa7e12d1a23f740f8e3df884467ec6d8c1ec",
+  "schedule_seed": 301,
+  "schema_version": 1,
+  "scope": "direct device/utility endpoints; no broker, MQTT or TLS",
+  "source_commit": "8deb9a938fb0b34c24d398a231e92fd351420f4e",
+  "sqlite": "3.46.1",
+  "timed_attempts_per_case": 100,
+  "uncertainty_method": "case-wise percentile bootstrap of successful block means (500 draws)",
+  "warmups_per_case": 3
+}

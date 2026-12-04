@@ -1,0 +1,35 @@
+{
+  "benchmark_sha256": "9706a4a512c58e840780bfe6fe1445b212c82973e3fab60f45519c1ebb713ec7",
+  "blocks": 1,
+  "broker_version": "mosquitto version 2.0.21",
+  "client_openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "dependencies": {
+    "cryptography": "51.0.0",
+    "paho-mqtt": "2.1.0",
+    "pyOpenSSL": "26.5.1",
+    "pytest": "9.1.1"
+  },
+  "environment": "docker",
+  "experiment": "combined",
+  "limitations": [
+    "forced recovery after graceful stop; utility-only uses normal resync hint before establishment",
+    "process and simulated flash measurements; the flash image survives via a host mapping"
+  ],
+  "observer": "minimal",
+  "openssl_cli": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "profiling": "disabled",
+  "python": "3.13.5",
+  "quantile_method": "nearest rank",
+  "runtime_sha256": "e66c746415a08bacd75a199d400ffa7e12d1a23f740f8e3df884467ec6d8c1ec",
+  "schedule_seed": 301,
+  "schema_version": 1,
+  "scope": "fresh spawned endpoints and real Mosquitto; utility-first when both endpoints restart",
+  "source_commit": "99435af714dc1b62bbea04cd582ebb86c6572c97",
+  "sqlite": "3.46.1",
+  "timed_attempts_per_case": 1,
+  "tls_stream_counts": "per-hop encrypted TCP stream bytes, measured once at the local relay; no TCP/IP framing",
+  "uncertainty_method": "case-wise percentile bootstrap of successful block means (500 draws)",
+  "warmups_per_case": 0,
+  "workload": "live"
+}

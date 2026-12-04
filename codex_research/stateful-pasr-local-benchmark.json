@@ -1,0 +1,134 @@
+{
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "scope": "local E2E only; excludes TCP/TLS/MQTT, network, MCU and device flash costs",
+  "results": [
+    {
+      "mode": "PSK_KEM",
+      "durable_utility": false,
+      "rounds": 100,
+      "e2e_bytes": {
+        "full": [
+          2493,
+          2415,
+          46,
+          99
+        ],
+        "resume": [
+          1386,
+          1226,
+          46,
+          99
+        ]
+      },
+      "local_wall_time": {
+        "full": {
+          "median_ms": 1.883099,
+          "p95_ms": 3.037207
+        },
+        "resume": {
+          "median_ms": 1.2182214999999998,
+          "p95_ms": 1.616902
+        }
+      },
+      "current_credential_rows": 1,
+      "credential_record_bytes": 242
+    },
+    {
+      "mode": "PSK",
+      "durable_utility": false,
+      "rounds": 100,
+      "e2e_bytes": {
+        "full": [
+          2493,
+          2411,
+          46,
+          99
+        ],
+        "resume": [
+          166,
+          106,
+          46,
+          99
+        ]
+      },
+      "local_wall_time": {
+        "full": {
+          "median_ms": 1.7769905000000001,
+          "p95_ms": 4.396267
+        },
+        "resume": {
+          "median_ms": 0.654488,
+          "p95_ms": 0.921442
+        }
+      },
+      "current_credential_rows": 1,
+      "credential_record_bytes": 238
+    },
+    {
+      "mode": "PSK_KEM",
+      "durable_utility": true,
+      "rounds": 100,
+      "e2e_bytes": {
+        "full": [
+          2493,
+          2415,
+          46,
+          99
+        ],
+        "resume": [
+          1386,
+          1226,
+          46,
+          99
+        ]
+      },
+      "local_wall_time": {
+        "full": {
+          "median_ms": 2.188821,
+          "p95_ms": 3.026026
+        },
+        "resume": {
+          "median_ms": 1.821244,
+          "p95_ms": 2.458925
+        }
+      },
+      "current_credential_rows": 1,
+      "credential_record_bytes": 242
+    },
+    {
+      "mode": "PSK",
+      "durable_utility": true,
+      "rounds": 100,
+      "e2e_bytes": {
+        "full": [
+          2493,
+          2411,
+          46,
+          99
+        ],
+        "resume": [
+          166,
+          106,
+          46,
+          99
+        ]
+      },
+      "local_wall_time": {
+        "full": {
+          "median_ms": 1.9892775,
+          "p95_ms": 2.912513
+        },
+        "resume": {
+          "median_ms": 1.0806149999999999,
+          "p95_ms": 1.394867
+        }
+      },
+      "current_credential_rows": 1,
+      "credential_record_bytes": 238
+    }
+  ],
+  "measured_on": "2026-12-03",
+  "baseline_commit": "7b7acfe3cb38c35cfb4550cc67240a3e33ae40c8",
+  "label": "LOCAL SUBSTITUTE ENVIRONMENT; not canonical Docker, MCU, WAN or production benchmark"
+}

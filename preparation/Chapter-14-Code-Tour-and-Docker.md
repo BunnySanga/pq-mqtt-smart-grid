@@ -1,5 +1,11 @@
 # Chapter 14: A Tour of the Code, with Hands-On Runs in Docker
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can:
 
 - find any part of our design in the code, and say how big each part is;
@@ -13,17 +19,17 @@
 and collected in the word list at the end.
 
 **Where the facts come from:** the Objective 1 folder itself: its
-[README.md](<../objective 1/README.md>), the code in [pqgrid/](<../objective 1/pqgrid/>), the tests in
-[tests/](<../objective 1/tests/>), the tools in [tools/](<../objective 1/tools/>), the
-[Dockerfile](<../objective 1/docker/Dockerfile>) and the results report; and the report's Chapter 3 (§3.9) and
+[README.md](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/README.md>), the code in [pqgrid/](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/>), the tests in
+[tests/](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/>), the tools in [tools/](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/tools/>), the
+[Dockerfile](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/docker/Dockerfile>) and the results report; and the report's Chapter 3 (§3.9) and
 Chapter 4 (§4.1, §4.6).
 
 ---
 
 ## 14.1 Where the code is
 
-Our Objective 1 build lives in the folder **`objective 1/`**, next to this `preparation/` folder. It is a complete,
-standalone project with its own (private) git repository:
+The standalone Objective 1 build is in its own private repository, linked above at a pinned commit.
+The tree below describes that repository; it is not a folder present in this checkout:
 
 ```
  objective 1/
@@ -155,8 +161,8 @@ them; it never implements a cipher itself.
 
 ## 14.4 The two main loops
 
-Real devices run forever, so our programs do too ([device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>) and
-[utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>), `run()`): call `tick()`, wait one second, repeat,
+Real devices run forever, so our programs do too ([device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>) and
+[utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>), `run()`): call `tick()`, wait one second, repeat,
 until told to stop. A separate network thread (Paho's) delivers incoming messages at any time.
 
 | The device's `tick()` | The utility's `tick()` |
@@ -184,10 +190,10 @@ sending a reading every 5 seconds until you press Ctrl+C.
 
 Two helpers make them possible:
 
-- [tests/conftest.py](<../objective 1/tests/conftest.py>): our three policy classes (`DEFAULT_CLASSES`), the four rules,
+- [tests/conftest.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/conftest.py>): our three policy classes (`DEFAULT_CLASSES`), the four rules,
   `make_policy`, the offline policy signer, and a `World` (a utility, a registry and devices, with a clock the test
   controls).
-- [tests/integration/harness.py](<../objective 1/tests/integration/harness.py>): starts a **real** Mosquitto with the
+- [tests/integration/harness.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/integration/harness.py>): starts a **real** Mosquitto with the
   generated, validated configuration, a fresh ECDSA P-256 PKI, the hybrid-only pin and a compiled ACL. Outside the
   Docker image (where there is no Mosquitto or OpenSSL 3.5) these tests are skipped, with that reason.
 
@@ -197,7 +203,7 @@ The test names are full sentences, so a failing test explains itself, for exampl
 - `test_a_policy_whose_private_keys_are_not_held_is_refused_and_nothing_changes`
 - `test_df_carries_only_what_its_reply_can_acknowledge_within_the_packet_limit`
 
-**The sizes are tests too.** [tests/unit/test_sizes.py](<../objective 1/tests/unit/test_sizes.py>) checks that CH is
+**The sizes are tests too.** [tests/unit/test_sizes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/unit/test_sizes.py>) checks that CH is
 2,493 B, SH 2,412 B, DF 46 B, FIN 47 B, an ALERT envelope 137 B, a command 3,466 B, a GRANT 3,477 B, a SETPOINT 97 B and
 a status ACK 83 B. If anyone changes a format by accident, a test fails, and the numbers in the report can never drift
 away from the code.
@@ -207,7 +213,7 @@ away from the code.
 ## 14.6 Mutation testing: do the tests really check the security?
 
 A test suite can pass and still miss things: a test might run the code without checking the result that matters. To
-find out, we use **mutation testing** ([tools/mutation_check.py](<../objective 1/tools/mutation_check.py>)):
+find out, we use **mutation testing** ([tools/mutation_check.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/tools/mutation_check.py>)):
 
 1. Make a **mutant**: a copy of the code with **one** security or correctness check disabled. For example, in the
    utility's handling of CH, the check "the identity in CH equals the topic's device" becomes `if False:`, so it never
@@ -301,15 +307,15 @@ That runs one quarter of the mutants (slice 0 of 4); the report ran slices 0 to 
 
 Do these with the code open; each takes 5–10 minutes.
 
-1. **Find the 73 bytes.** Open [envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>), `seal_alert`. Count the fields
+1. **Find the 73 bytes.** Open [envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>), `seal_alert`. Count the fields
    in the `enc([...])` calls (4 bytes of length each) and match them to the table in Chapter 11, §11.3.
-2. **Find the 4,998 bytes.** In [handshake.py](<../objective 1/pqgrid/e2e/handshake.py>), find the four `enc([...])`
+2. **Find the 4,998 bytes.** In [handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>), find the four `enc([...])`
    lines that build CH, SH, DF and FIN. Match each field to Chapter 10, §10.14.
-3. **Find the fail-safe default.** In [engine.py](<../objective 1/pqgrid/policy/engine.py>), find the two places
+3. **Find the fail-safe default.** In [engine.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/engine.py>), find the two places
    `tier_for` returns CONTROL.
-4. **Find the order of command checks.** In [commands/device.py](<../objective 1/pqgrid/commands/device.py>),
+4. **Find the order of command checks.** In [commands/device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/device.py>),
    `_command`, list the `return ack(...)` lines in order and match them to Chapter 12, §12.5.
-5. **Read one mutant.** In [mutation_check.py](<../objective 1/tools/mutation_check.py>), pick a mutant from the first
+5. **Read one mutant.** In [mutation_check.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/tree/c0b168fe9e7768f39f142f37bec6067b08aed652/tools/mutation_check.py>), pick a mutant from the first
    lines of the list `M`, and find the test whose failure would catch it.
 6. **Check a measured number.** Run the benchmark (step 4) and find the line for the command envelope. Is it 3,466?
 
@@ -407,3 +413,10 @@ Try to answer each one out loud before you read the answers below.
 **Next: [Chapter 15, results, limitations, Objectives 2 and 3, and viva preparation](Chapter-15-Results-Limits-and-Viva.md).**
 Everything we measured, both costs side by side, what we have not done, what comes next, and how to answer the
 examiners.
+
+## Current full-project recovery code
+
+The stateful implementation is in `pqgrid/pasr/tickets.py`, `pqgrid/e2e/handshake.py`,
+`pqgrid/persistence/utility_db.py`, `device.py` and `tls_cache.py`. Both MQTT nodes share
+`pqgrid/mqtt/client.py` and the pinned native TLS adapter in `tls.py`. The old production `pasr/stek.py`
+is removed. The standalone Objective 1 repository linked above is a separate frozen comparison.

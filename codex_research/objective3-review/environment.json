@@ -1,0 +1,11 @@
+{
+  "source_sha256": "2f79db33321aa7791238ca76e346286c2b3fb1a97a664fe91ca0e88803af873d",
+  "benchmark_sha256": "5fdaa90a9dc60c05bd52552424720566a62c0cf6437461cfd356cc0bbdcabb0b",
+  "requirements": "# Runtime + test dependencies for the pqgrid implementation (project-local .venv only).\n# SLH-DSA-SHA2-128s is not in `cryptography`; it is reached through ctypes to OpenSSL >= 3.5\n# (see IMPLEMENTATION-ROADMAP.md \u00a76). Canonical runs stay in Docker.\ncryptography==51.0.0\npytest==9.1.1\npaho-mqtt==2.1.0\npyOpenSSL==26.5.1\n",
+  "broker": "Mosquitto 2.0.21",
+  "broker_openssl": "3.5.9",
+  "python": "3.12.16",
+  "client_openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "canonical_docker_built": false,
+  "original_baseline": "7b7acfe3cb38c35cfb4550cc67240a3e33ae40c8"
+}

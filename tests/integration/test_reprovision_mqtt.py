@@ -32,7 +32,7 @@ def test_a_device_with_a_replaced_key_establishes_again_and_its_old_ticket_is_re
     plant.boot(d)                                                      # flash still holds the old ticket
     with loops(plant, d):
         assert wait_for(lambda: d.d.confirmed and d.d.session.sid != old_sid, 30), (d.mq.errors, plant.u.refused)
-        assert any("re-provisioned" in r for r in plant.u.refused)       # the old ticket was refused
+        assert any("superseded" in r for r in plant.u.refused)       # the old ticket was refused
         seq = plant.u.command(D1, b"AFTER", 600)
         assert wait_for(lambda: plant.node.commands.outcome(D1, seq) == b"OK", 15), d.mq.errors
     assert d.applied == [b"AFTER"]

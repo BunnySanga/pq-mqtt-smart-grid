@@ -1,8 +1,12 @@
 # Implementation Roadmap
 
-**Authority:** [BalaMP-Master.md](BalaMP-Master.md) (design v2.2). This file plans **how** that design becomes
+**Authority:** [BalaMP-Master.md](BalaMP-Master.md) (v3 stateful amendment, 2026-12-03). This file plans **how** that design becomes
 code. It settles no design questions; where Master.md is silent on an implementation detail, this file either
 records an engineering choice or raises a **SECURITY-CRITICAL OPEN DECISION** (§6).
+
+**Current recovery contract:** [docs/STATEFUL-PASR.md](docs/STATEFUL-PASR.md). Current implementation, test counts
+and per-file audit: [CLAUDE.md](CLAUDE.md). Earlier slice receipts below describe the v2 baseline; they are not
+recomputed evidence for the new protocol.
 
 **Status vocabulary** (used in §7 and in every later status report):
 `SPECIFIED` → `IMPLEMENTED` → `UNIT-TESTED` → `INTEGRATION-TESTED` → `DOCKER-VALIDATED` → `SIMULATED` →
@@ -40,23 +44,29 @@ records an engineering choice or raises a **SECURITY-CRITICAL OPEN DECISION** (�
 | **Depends on** | `wire`, `suite` (SLH-DSA + SHA-256), **policy model** (class `fota_chunk_size`, `max_packet`), registry (declared maximum) |
 | **Depended on by** | Policy distribution (the policy is a FOTA artifact), firmware version binding in PASR tickets, `activate_at` behaviour |
 
-### PASR-MQTT (Objective 3) — policy-aware resumption
+### PASR-MQTT (Objective 3) — stateful recovery
 
-| Aspect | Content |
+| Aspect | Current implementation |
 |---|---|
-| **Purpose** | Recover a session after outage/reboot without the full handshake, only as the policy allows (§14) |
-| **Components** | `pasr.ticket` (seal/open) · `pasr.stek` (rotation, retirement) · `pasr.server` (9 checks, single-use set, duplicate cache) · `pasr.client` (RH build, identical retransmission) · persistence (SQLite WAL) |
-| **Protocols** | RH → RS → DF(+bundle) → NT (§9.4) |
-| **Crypto** | ChaCha20-Poly1305 ticket sealing under STEK; HKDF (psk, binder); optional fresh HKEM for PSK_KEM |
-| **Data structures** | Ticket plaintext (ticket_id, device, class, POLICY_INFO, fw_version, mode, issued/expires/chain_expires, psk); sealed blob; used-ticket set; STEK table |
-| **Persistent state** | Utility: used tickets, STEK, (with commands) sequences. Device: ticket + psk + expiry + mode, and the stored RH bytes until RS |
-| **Key tests** | P1–P10, E-P1…E-P5, S3/S4 regressions, S5 retransmission rule |
-| **Depends on** | **E2E session + key schedule** (a ticket resumes *that* session), policy (class resume mode, lifetimes), registry (revocation), firmware version (binding), persistence |
-| **Depended on by** | Reconnect behaviour and all measured savings (E2/E4/T6) |
+| Scope | MQTT-only topology; broker untrusted for E2E |
+| Transport | Standard TLS 1.3 PSK + fresh hybrid exchange on both broker-facing links |
+| E2E | RH → RS → DF(+bundle) → NT; selected signed profile PSK_KEM |
+| Credential | 17-byte opaque handle + endpoint-held 32-byte PSK |
+| Utility state | One current row/device; atomic parent-handle CAS; no E2E STEK/spent set |
+| Rotation | After fresh verified DF, before acceptance and NT |
+| Binding | Identity, full policy digest, firmware, provisioning, mode, expiry and inherited chain cap |
+| Crash recovery | Bounded duplicate replies; full authentication if committed NT is unrecoverable |
+| Restore | External fence; mismatch refuses authority, including stale registry state |
+| TLS persistence | Device flash fragments and utility SQLite; context-bound, bounded cache |
+| Evidence | Current tests and local-only benchmark in CLAUDE.md; no new Docker/MCU claims |
+
 
 ---
 
 ## 2. Dependency graph
+
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
 
 ```
                        ┌──────────────┐        ┌──────────────┐
@@ -121,6 +131,9 @@ records an engineering choice or raises a **SECURITY-CRITICAL OPEN DECISION** (�
 
 ## 3. First implementation slice
 
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
+
 **Slice 1 — "trust and session core": `wire` + `suite` + `policy`/registry + the E2E establishment
 (CH/SH/DF/NT) with its key schedule, replay guard and ALERT envelope.**
 
@@ -170,6 +183,9 @@ persistence (persists these states).
 ---
 
 ## 4. Code-readiness for slice 1
+
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
 
 ### 4.1 Cryptographic primitives: exact roles
 
@@ -289,6 +305,9 @@ analysis follows.
 
 ## 5. Repository structure (minimum practical)
 
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
+
 ```
 Major Project/
 ├── BalaMP-Master.md            design authority (unchanged)
@@ -325,6 +344,9 @@ arrives in slice 4 through the stdlib).
 
 ## 6. Execution environment
 
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
+
 | Item | Value |
 |---|---|
 | Interpreter | `.venv/bin/python` — Python 3.14.7 (created at the project root) |
@@ -340,6 +362,9 @@ this laptop or a container is ever reported as MCU hardware.
 ---
 
 ## 7. Slice plan and status ledger
+
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
 
 | Slice | Contents | Status |
 |---|---|---|
@@ -402,6 +427,9 @@ docker build -f docker/pqgrid-tests.Dockerfile -t pqgrid-tests . && docker run -
 ---
 
 ## 8. Slice 2: PASR (policy-aware session resumption)
+
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
 
 **What it is.** After a reboot or an outage, a device holding a ticket skips the full post-quantum handshake.
 It shows the utility a sealed ticket plus proof that it knows the ticket's secret (the *binder*), and both
@@ -530,6 +558,9 @@ device ticket in flash (slice 4); transport signalling of a refused RH (slice 5)
 ---
 
 ## 9. Slice 3: CONTROL commands (CMD, GRANT, SETPOINT, ZONEKEY, DR broadcast, statuses)
+
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
 
 **What it is.** How the utility tells devices what to do, so that nobody without the command key can forge an
 order and no order is applied twice:
@@ -722,6 +753,9 @@ SIMULATED and HARDWARE-VALIDATED: no.
 
 ## 10. Slice 4: Persistence and crash safety
 
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
+
 **What it is.** The promises made in slices 2 and 3 have to survive a power loss or a restart:
 - utility: consumed tickets, STEKs, command sequences, the command queue, registry and zone keys, kept in
   **SQLite (WAL, `synchronous = FULL`)**;
@@ -872,6 +906,9 @@ versions and anchors (slice 6). SIMULATED and HARDWARE-VALIDATED: no.
 
 ## 11. Slice 5: Transport (MQTT 5 over hybrid TLS 1.3)
 
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
+
 **What it is.** Everything from slices 1–4 runs over a real Mosquitto broker for the first time. The link is
 TLS 1.3 pinned to `X25519MLKEM768` (hybrid), with ECDSA P-256 certificates, an ACL compiled from the policy and
 registry, persistent MQTT sessions, per-class packet limits, and back-off. The device side also gets
@@ -1017,6 +1054,9 @@ SIMULATED and HARDWARE-VALIDATED: no.
 
 ## 12. Slice 6: PQC-FOTA (Objective 2)
 
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
+
 **What it is.** Firmware, policies and key revocations travel as **artifacts**, signed offline with
 SLH-DSA-SHA2-128s:
 - the device checks the signature, then every chunk against a Merkle root the signature covers, then the whole
@@ -1129,6 +1169,9 @@ this edit was kept in the session scratchpad.
 ---
 
 ## 13. Remediation after the read-only audit (2026-09-29)
+
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
 
 A read-only correctness/security audit of slices 1–6 found real defects (H1–H4, M1–M9), weak tests and
 self-referential oracles. They were fixed under the eight finalized clarifications (Master Appendix F). Every
@@ -1243,6 +1286,9 @@ ChaCha group) · ZONESYNC 83 (2-character zone; 113 at 32) · signed manifest 8,
   outstanding, and the final read-only audit decides the status.
 
 ## 14. Continuous audit (2026-09-30 onward)
+
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
 
 Iterative review after the final remediation pass. Every entry was first shown by a test that fails on the code
 before the fix (the "before" run is recorded in the commit message), then fixed, then checked with the focused
@@ -1359,6 +1405,9 @@ Recorded: the M4 re-send cost and the unretried ACL hook (C3-2). Final fresh aud
 | Not claimed | hardware validation, formal verification, exactly-once actuation, production readiness, completeness: what remains is in §14.1 |
 
 ## 15. Independent release audit and remediation (2026-09-30)
+
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
 
 An independent, read-only release audit of `main` at `197ef40` (the merge of PR #1) reported 2 high and 5 medium
 findings, 10 low ones, 6 design ambiguities, and lists of requirement gaps, validation gaps, stale material and weak
@@ -1554,6 +1603,9 @@ bootloader swap and TRNG/DRBG. The Master's device figures are [ANALYTICAL] or [
 named) and are never presented as measurements; the prototype's device is Python on a Linux container.
 
 ## 16. Codex audit (2026-10-03)
+
+> **Historical v2 implementation record.** Storage, restart and TLS details in this section are superseded
+> where applicable by §17 and docs/STATEFUL-PASR.md. Old test/measurement receipts retain their original scope.
 
 An independent read-only audit (OpenAI Codex) of `main` at `65f0f80` reported 1 P0 and 3 P1 findings and 3
 improvements. Each was reproduced or checked against `main` before anything changed (branch
@@ -1811,3 +1863,72 @@ over the real broker with the production main loops (S1 connect + handshake, S2 
 S5 GRANT + SETPOINT, S6 broadcast event, S7 four attacks, S8 policy change): **11 of 11 checks passed**
 (`results/objective1-scenarios.md`); `--forever` keeps the system running (a reading every 5 s) until Ctrl+C. The
 report for the final evaluation, `results/OBJECTIVE1-REPORT.md`, collects §16.12 and these scenarios.
+
+## 17. Stateful PASR implementation (3 December 2026)
+
+The user approved documentation **and code implementation**. The new code replaces the old ticket authority;
+this is not a documentation-only proposal. Earlier slice status and mutation counts remain historical.
+
+| Work package | Outcome |
+|---|---|
+| Credential store and indexed CAS | Implemented in RAM simulation and SQLite; one current row/device |
+| Handshake transition and migration | v3 domain, full policy digest, commit-after-DF, old credential rejection |
+| Revocation and full authentication | Revocation blocks both paths; full authentication supersedes prior authority |
+| Device flash and restart | Current credential retained until NT; fresh pending attempt after reboot |
+| Restore protection | External counter checked at startup and authority use; failure window documented |
+| Broker-facing TLS | Both clients share the pinned OpenSSL adapter; durable cold-context resumption tested |
+| Tests | Legacy assumptions replaced by new negative, restart, capacity, restore and TLS cases |
+| Measurement | tools/bench_objective3.py compares the same identity/class, RAM versus durable utility |
+| Documentation | Master, learning chapters, baseline notices and CLAUDE register aligned; reports unchanged |
+
+Release conditions still requiring external work: formal security review, actual MCU resource/endurance tests,
+WAN and fleet-scale outage measurements, operational external-fence deployment and trusted restore exercise.
+Review dependency upgrades against the serialization adapter. Do not merge historical benchmark values into
+new performance claims. A stale handle may indicate lost NT, so it must not automatically revoke a device.
+
+
+### 17.1 Follow-up implementation review (3 December 2026)
+
+The independent reviewer reproduced a flash race between TLS ticket capture and the device application's
+outbox/compaction. Shared record-store locking now serializes both. Unknown/stale handles now produce a
+neutral recovery diagnostic; they are never sufficient evidence of cloning. Both MQTT clients check refused
+CONNACKs, and TLS setup failures close their sockets. Client groups are explicitly pinned as well as checked
+after the handshake.
+
+The advisory check also replaced cryptography 50.0.1 / bundled OpenSSL 4.0.2 with cryptography 51.0.0 /
+OpenSSL 4.1.1. The pyOpenSSL 26.5.1 and paho 2.1.0 pins remain.
+
+Current test receipts, fixed findings, compromise limits, measurement methodology and before/after figures:
+[Objective3-Review-and-Results.md](codex_research/Objective3-Review-and-Results.md). Earlier reports and
+benchmark files remain unchanged; they describe the source and dependencies used for those earlier runs.
+
+### 17.2 Layered measurement coverage audit
+
+The original 26 November plan's full-system metrics are only partially covered. TLS correctness and cold
+resumption are tested; current performance evidence comprises local E2E measurements and combined MQTT/TLS
+recovery. Isolated TLS measurements on each hop, independently enabled TLS/E2E configurations, first protected
+application-message delivery and complete native/process resources remain outstanding.
+
+[Objective3-Layered-Metrics-Plan.md](codex_research/Objective3-Layered-Metrics-Plan.md) specifies the comparison
+matrix, measurement boundaries, metric register and sampling requirements. Before final combined-code results,
+preserve and integrate the user's local F01 telemetry-policy guards: their supplied tests exposed nine failures
+on the published Objective 3 tree. The earlier 723-pass receipt does not include those cases. This audit adds
+no new runtime implementation or benchmark-completion claim.
+
+### 17.3 Detailed evaluation execution plan
+
+[Objective3-Layered-Evaluation-Execution-Plan.md](codex_research/Objective3-Layered-Evaluation-Execution-Plan.md)
+defines ordered packages P0–P8, F01 acceptance cases, proposed benchmark/test files, per-link TLS boundaries,
+E2E and four-way combined measurement, protected-message/ACK completion, CPU/RAM/storage methodology,
+profiling, faults, fleet/load checks, raw-evidence schema and final report gates. Sampling uses fixed attempt
+budgets, retaining fallback, failures and timeouts. The primary software evaluation can run without Docker;
+Mac, Docker, emulated-network and hardware evidence must remain separately labeled.
+
+### 17.4 Software pilot and F01 integration
+
+[Published software pilot evidence](codex_research/objective3-layered/software-pilot/README.md) records the
+F01 integration, 741-test Docker run, isolated TLS/E2E measurements, and 360-attempt combined pilot. The
+benchmark entry point is [bench_recovery_layers.py](tools/bench_recovery_layers.py). The
+[final Docker software evaluation](codex_research/objective3-layered/software-f1cf2ab/README.md)
+records the 12,000-attempt campaign, both broker startup failures, and expanded resource and fleet
+measurements for the frozen `f1cf2ab` build.

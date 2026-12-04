@@ -27,6 +27,9 @@ class Session:
     chain_expires: int
     provisioned_at: int = 0          # utility side: the device record's provisioned_at when it was established; a
     #                                  re-provisioning ends it wherever it is used (second Codex review, finding 2)
+    policy_digest: bytes = b""
+    resume_parent: bytes | None = None
+    credential_handle: bytes = b""
     _keys: dict = field(default_factory=dict, repr=False)
     _send: dict = field(default_factory=dict, repr=False)
     _guards: dict = field(default_factory=dict, repr=False)

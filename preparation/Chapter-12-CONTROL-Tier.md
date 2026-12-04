@@ -1,5 +1,11 @@
 # Chapter 12: The CONTROL Tier
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can explain how our system lets the utility give orders to devices,
 safely:
 
@@ -17,11 +23,11 @@ in **bold** the first time and collected in the word list at the end.
 
 **Where the facts come from:** the report's Chapter 3 (§3.7) and Chapter 4 (scenarios S4–S7, attacks A9, A10); the
 design document BalaMP-Master.md (§11 "Control", §13); and the code:
-[pqgrid/commands/codec.py](<../objective 1/pqgrid/commands/codec.py>),
-[device.py](<../objective 1/pqgrid/commands/device.py>),
-[utility.py](<../objective 1/pqgrid/commands/utility.py>),
-[zones.py](<../objective 1/pqgrid/commands/zones.py>) and
-[pqgrid/e2e/envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>).
+[pqgrid/commands/codec.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/codec.py>),
+[device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/device.py>),
+[utility.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/utility.py>),
+[zones.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/zones.py>) and
+[pqgrid/e2e/envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>).
 
 ---
 
@@ -70,7 +76,7 @@ the same: "forged command applied: no".
                                CMD plaintext,  AAD = H("CONTROL", topic, sid, msg_seq) ) ]
 ```
 
-([codec.py](<../objective 1/pqgrid/commands/codec.py>), [envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>))
+([codec.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/codec.py>), [envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>))
 
 ### Byte by byte: 3,466 B for a 64-byte command [DOCKER]
 
@@ -124,7 +130,7 @@ were **silently lost** (found in the design's audit, design document §13.6). No
 - the **epoch** goes up at every start, so numbers never repeat after a restart, **or** after restoring the utility's
   database from an old backup;
 - the counter and the queued signed command are saved **together, in one database transaction, before the command is
-  sent** ([utility.py](<../objective 1/pqgrid/commands/utility.py>), `allocate_and_enqueue`; design principle P8,
+  sent** ([utility.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/utility.py>), `allocate_and_enqueue`; design principle P8,
   persist then respond). The utility's database is SQLite with write-ahead logging and full synchronisation, so a
   crash leaves either the old state or the new one.
 
@@ -134,7 +140,7 @@ Do not confuse `cmd_seq` (which command, for ever) with `msg_seq` (which envelop
 
 ## 12.5 The device's checks, in their exact order
 
-When a CONTROL envelope arrives on its control topic ([device.py](<../objective 1/pqgrid/commands/device.py>),
+When a CONTROL envelope arrives on its control topic ([device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/device.py>),
 `CommandProcessor`), the device:
 
 | # | Step | If it fails |
@@ -223,7 +229,7 @@ Every unicast CONTROL message gets an answer, on the device's alert topic:
 It ties the answer to the exact envelope (`msg_seq`) **and** the exact command (`cmd_seq`), across redeliveries. The
 status comes last in the MAC input, because it is the only field whose length varies.
 
-**The utility's side** ([utility.py](<../objective 1/pqgrid/commands/utility.py>)):
+**The utility's side** ([utility.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/utility.py>)):
 
 - After every new session of a device (right after FIN), it sends every **open, unexpired** command of that device
   once, in `cmd_seq` order, re-sealed under the new session. Commands that expired unsent are closed as `EXPIRED`;
@@ -403,12 +409,12 @@ signature.
 | A9 | Replayed command → "sequence 1 not newer than 1" | refused |
 | A10 | Command forged with a session key but not the command key → `REJECTED:signature` | refused |
 
-Automated tests: [test_control.py](<../objective 1/tests/security/test_control.py>),
-[test_command_persistence.py](<../objective 1/tests/security/test_command_persistence.py>) (power cuts and the intent
-log), [test_setpoint_ack.py](<../objective 1/tests/unit/test_setpoint_ack.py>),
-[test_zones_logical.py](<../objective 1/tests/security/test_zones_logical.py>),
-[test_zone_sync.py](<../objective 1/tests/security/test_zone_sync.py>) and
-[test_dr_power_loss.py](<../objective 1/tests/security/test_dr_power_loss.py>).
+Automated tests: [test_control.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_control.py>),
+[test_command_persistence.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_command_persistence.py>) (power cuts and the intent
+log), [test_setpoint_ack.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/unit/test_setpoint_ack.py>),
+[test_zones_logical.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_zones_logical.py>),
+[test_zone_sync.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_zone_sync.py>) and
+[test_dr_power_loss.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_dr_power_loss.py>).
 
 ---
 
@@ -465,13 +471,13 @@ records it as a known cost (§22.6).
 
 | What | Where |
 |---|---|
-| CMD, GRANT, SETPOINT and ZONEKEY formats; the signed inputs and their labels | [pqgrid/commands/codec.py](<../objective 1/pqgrid/commands/codec.py>) |
-| The device: order of checks, intent log, GRANT and SETPOINT rules, cumulative ACK | [pqgrid/commands/device.py](<../objective 1/pqgrid/commands/device.py>) |
-| The utility: `cmd_seq` epochs, the redelivery queue, signing, GRANT issue, status handling | [pqgrid/commands/utility.py](<../objective 1/pqgrid/commands/utility.py>) |
-| Zones, groups, key rotation, events, re-sends, zone sync | [pqgrid/commands/zones.py](<../objective 1/pqgrid/commands/zones.py>) |
-| The CONTROL envelope and the status ACK | [pqgrid/e2e/envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>) |
-| The utility's command store in SQLite (WAL, full sync) | [pqgrid/persistence/utility_db.py](<../objective 1/pqgrid/persistence/utility_db.py>) |
-| The device's command state in flash | [pqgrid/persistence/device.py](<../objective 1/pqgrid/persistence/device.py>) |
+| CMD, GRANT, SETPOINT and ZONEKEY formats; the signed inputs and their labels | [pqgrid/commands/codec.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/codec.py>) |
+| The device: order of checks, intent log, GRANT and SETPOINT rules, cumulative ACK | [pqgrid/commands/device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/device.py>) |
+| The utility: `cmd_seq` epochs, the redelivery queue, signing, GRANT issue, status handling | [pqgrid/commands/utility.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/utility.py>) |
+| Zones, groups, key rotation, events, re-sends, zone sync | [pqgrid/commands/zones.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/commands/zones.py>) |
+| The CONTROL envelope and the status ACK | [pqgrid/e2e/envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>) |
+| The utility's command store in SQLite (WAL, full sync) | [pqgrid/persistence/utility_db.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/utility_db.py>) |
+| The device's command state in flash | [pqgrid/persistence/device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/device.py>) |
 
 ---
 

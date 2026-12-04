@@ -1,5 +1,11 @@
 # Chapter 11: The ALERT Tier
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can explain everything that happens to one alarm in our system, from
 the moment the meter notices the cover was opened until the utility's receipt clears it from the meter's flash:
 
@@ -14,11 +20,11 @@ the moment the meter notices the cover was opened until the utility's receipt cl
 
 **Where the facts come from:** the report's Chapter 3 (§3.6) and Chapter 4 (scenario S3, attacks A5–A8, S7a); the
 design document BalaMP-Master.md (§11 "Alert", §16 "Outbox"); and the code:
-[pqgrid/e2e/envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>),
-[pqgrid/e2e/handshake.py](<../objective 1/pqgrid/e2e/handshake.py>),
-[pqgrid/persistence/device.py](<../objective 1/pqgrid/persistence/device.py>) (`Outbox`),
-[pqgrid/mqtt/device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>) and
-[pqgrid/mqtt/utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>).
+[pqgrid/e2e/envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>),
+[pqgrid/e2e/handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>),
+[pqgrid/persistence/device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/device.py>) (`Outbox`),
+[pqgrid/mqtt/device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>) and
+[pqgrid/mqtt/utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>).
 
 ---
 
@@ -79,7 +85,7 @@ waits in the outbox and rides inside the next handshake's DF (§11.8).
                     AAD   = H( "ALERT", topic, sid, msg_seq ) ) ]
 ```
 
-([envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>), `seal_alert`)
+([envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>), `seal_alert`)
 
 | Bytes | Field | Visible to the broker? | Why it is there |
 |---|---|---|---|
@@ -106,7 +112,7 @@ Both give the same sizes.
 
 ## 11.4 The sender's checks
 
-Before the meter seals anything ([handshake.py](<../objective 1/pqgrid/e2e/handshake.py>), `DeviceEndpoint.seal_alert`,
+Before the meter seals anything ([handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>), `DeviceEndpoint.seal_alert`,
 and `envelopes.seal_alert`):
 
 | Check | Why | Attack it stops |
@@ -121,9 +127,9 @@ and `envelopes.seal_alert`):
 
 ## 11.5 The receiver's checks
 
-The utility, for every PUBLISH on an alert topic ([utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>),
-`_alert_topic`; [handshake.py](<../objective 1/pqgrid/e2e/handshake.py>), `UtilityEndpoint.open_alert`;
-[envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>), `open_alert`), in order:
+The utility, for every PUBLISH on an alert topic ([utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>),
+`_alert_topic`; [handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>), `UtilityEndpoint.open_alert`;
+[envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>), `open_alert`), in order:
 
 | # | Check | If it fails | Stops |
 |---|---|---|---|
@@ -178,7 +184,7 @@ key the broker does not have proves the alert reached the utility.
 
 An alert must not be lost if the meter loses power, or the network is down, or the ACK never comes. So **the alert is
 written to flash first**, before anything is sent, and stays there until its end-to-end ACK arrives
-([device.py](<../objective 1/pqgrid/persistence/device.py>), `Outbox`). This is design principle P8, "persist, then
+([device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/device.py>), `Outbox`). This is design principle P8, "persist, then
 respond", applied to the device.
 
 ### How it is stored
@@ -254,7 +260,7 @@ session:
 
 The hint is not authenticated (the utility no longer has the keys), so the meter only ever answers it with a new
 **authenticated** handshake, and at most once every 30 s. Nothing is lost: the alert was never deleted, because no ACK
-came. This is tested in [tests/security/test_restart.py](<../objective 1/tests/security/test_restart.py>).
+came. This is tested in [tests/security/test_restart.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_restart.py>).
 
 ---
 
@@ -269,11 +275,11 @@ came. This is tested in [tests/security/test_restart.py](<../objective 1/tests/s
 | A7 | The device is asked to seal an alert for a TELEMETRY topic | "topic is not ALERT tier under the installed policy" |
 | A8 | The broker replays an alert already delivered | "sequence 1 not newer than 1" |
 
-Automated tests: [test_alerts.py](<../objective 1/tests/security/test_alerts.py>),
-[test_restart.py](<../objective 1/tests/security/test_restart.py>),
-[test_device_flash.py](<../objective 1/tests/unit/test_device_flash.py>) (the outbox in flash),
-[test_flash_capacity.py](<../objective 1/tests/security/test_flash_capacity.py>) (the flash budget; how many alerts DF
-may carry) and the broker tests in [test_mqtt.py](<../objective 1/tests/integration/test_mqtt.py>).
+Automated tests: [test_alerts.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_alerts.py>),
+[test_restart.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_restart.py>),
+[test_device_flash.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/unit/test_device_flash.py>) (the outbox in flash),
+[test_flash_capacity.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_flash_capacity.py>) (the flash budget; how many alerts DF
+may carry) and the broker tests in [test_mqtt.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/integration/test_mqtt.py>).
 
 ---
 
@@ -316,13 +322,13 @@ session (4,998 B, Chapter 10). The only connection-time effect is when alerts we
 
 | What | Where |
 |---|---|
-| Sealing and opening the envelope; the ACK; the tier and ownership checks | [pqgrid/e2e/envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>) |
-| The utility's session lookup, revocation check, resync hint, duplicate memory | [pqgrid/e2e/handshake.py](<../objective 1/pqgrid/e2e/handshake.py>), `UtilityEndpoint.open_alert`, `_dedup` |
-| Alerts inside DF; ACKs inside FIN | [pqgrid/e2e/handshake.py](<../objective 1/pqgrid/e2e/handshake.py>), `finished`, `on_finished` |
-| The flash outbox: merge, drop, `DROPPED:<n>` | [pqgrid/persistence/device.py](<../objective 1/pqgrid/persistence/device.py>), `Outbox` |
-| The flash record store with CRCs and power-loss safety | [pqgrid/persistence/flash.py](<../objective 1/pqgrid/persistence/flash.py>) |
-| `send_alert`, sending live or waiting for DF, handling the ACK | [pqgrid/mqtt/device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>) |
-| Receiving, ACKing, answering with the resync hint | [pqgrid/mqtt/utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>), `_alert_topic` |
+| Sealing and opening the envelope; the ACK; the tier and ownership checks | [pqgrid/e2e/envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>) |
+| The utility's session lookup, revocation check, resync hint, duplicate memory | [pqgrid/e2e/handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>), `UtilityEndpoint.open_alert`, `_dedup` |
+| Alerts inside DF; ACKs inside FIN | [pqgrid/e2e/handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>), `finished`, `on_finished` |
+| The flash outbox: merge, drop, `DROPPED:<n>` | [pqgrid/persistence/device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/device.py>), `Outbox` |
+| The flash record store with CRCs and power-loss safety | [pqgrid/persistence/flash.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/flash.py>) |
+| `send_alert`, sending live or waiting for DF, handling the ACK | [pqgrid/mqtt/device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>) |
+| Receiving, ACKing, answering with the resync hint | [pqgrid/mqtt/utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>), `_alert_topic` |
 
 ---
 

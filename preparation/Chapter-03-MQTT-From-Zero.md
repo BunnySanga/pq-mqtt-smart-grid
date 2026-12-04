@@ -1,5 +1,11 @@
 # Chapter 3: MQTT from Zero
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can explain how MQTT works, packet by packet:
 
 - what a topic is, and how the wildcards `+` and `#` work;
@@ -16,10 +22,10 @@ collected in the word list at the end.
 
 - the MQTT 5.0 standard (OASIS, 2019), cited in the report as [mqtt5];
 - the design document, BalaMP-Master.md: §10 (MQTT and broker security), §27.1 (broker configuration);
-- the code of our build: [pqgrid/mqtt/topics.py](<../objective 1/pqgrid/mqtt/topics.py>),
-  [pqgrid/mqtt/broker.py](<../objective 1/pqgrid/mqtt/broker.py>),
-  [pqgrid/mqtt/device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>) and
-  [pqgrid/mqtt/utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>).
+- the code of our build: [pqgrid/mqtt/topics.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/topics.py>),
+  [pqgrid/mqtt/broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>),
+  [pqgrid/mqtt/device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>) and
+  [pqgrid/mqtt/utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>).
 
 Packet sizes marked [ANALYTICAL] are worked out from the MQTT 5 packet formats; the ones marked [DOCKER] were measured.
 
@@ -72,7 +78,7 @@ grid / smart_meter / meter-0001 / telemetry
  root
 ```
 
-Here is every topic our build uses ([topics.py](<../objective 1/pqgrid/mqtt/topics.py>), design document §10.1):
+Here is every topic our build uses ([topics.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/topics.py>), design document §10.1):
 
 | Topic | Published by | Read by | What travels on it |
 |---|---|---|---|
@@ -89,7 +95,7 @@ direction already fit. For example, the utility's ACK for an alert goes back on 
 the utility may already write and the device may already read. So adding ACKs gave nobody any new right on the broker.
 
 **Device IDs are restricted** to lowercase letters, digits and `-`, at most 32 characters
-(`^[a-z0-9][a-z0-9-]{0,31}$`, [registry.py](<../objective 1/pqgrid/registry.py>)). The reason: a device ID becomes a
+(`^[a-z0-9][a-z0-9-]{0,31}$`, [registry.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/registry.py>)). The reason: a device ID becomes a
 topic level and a name in the broker's access list. If a device could be called `+` or `#` or `a/b`, its name would
 turn into a wildcard or an extra level, and it could gain rights over other devices' topics. This is called an
 **injection** attack, and the restriction blocks it (tested).
@@ -109,7 +115,7 @@ publish to. The utility subscribes with four filters: `pqgrid/hs/+/up`, `grid/+/
 
 The same `+` and `#` appear in our signed policy's rules (Chapter 9): `grid/+/+/alert → ALERT` means "every
 device's alert topic is in the ALERT tier". The matching code is in
-[pqgrid/policy/engine.py](<../objective 1/pqgrid/policy/engine.py>), `topic_matches`.
+[pqgrid/policy/engine.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/engine.py>), `topic_matches`.
 
 ---
 
@@ -161,7 +167,7 @@ You saw this in Chapter 2, §2.8. Here it is once more, now with each field's MQ
 | 2 | **Packet identifier** | The number the PUBACK will refer to. Only for QoS 1 and 2 |
 | 1 | Properties length = 0 | MQTT 5 options (none here) |
 | 64 | The reading | The actual content |
-| **108** | | [DOCKER], and exactly the formula `publish_size` in [topics.py](<../objective 1/pqgrid/mqtt/topics.py>) |
+| **108** | | [DOCKER], and exactly the formula `publish_size` in [topics.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/topics.py>) |
 
 With **QoS 0** there is no packet identifier, so the same reading is **106 B**.
 
@@ -267,7 +273,7 @@ waiting for it. Two CONNECT settings control it:
 - **Session Expiry Interval**: how long the broker keeps the session after the client disconnects.
 
 Our devices connect with **Clean Start = false** and the Session Expiry from their policy class: 604,800 s (7 days)
-in all three of our classes ([device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>), `connect`). The utility
+in all three of our classes ([device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>), `connect`). The utility
 uses 86,400 s (1 day). The effect:
 
 - After a wake-up or a network drop, the broker still has the device's subscriptions, so the device sends **no
@@ -278,7 +284,7 @@ uses 86,400 s (1 day). The effect:
 
 The CONNACK tells the device whether the broker still had its session (**session present**). If not (the first
 connection, or the session expired), the device subscribes again
-([device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>), `_on_connect`).
+([device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>), `_on_connect`).
 
 **Careful: two different "sessions".** The MQTT session (the broker remembers your subscriptions) has nothing to do
 with our **end-to-end session** (the secret keys a device shares with the utility, Chapter 10). They are kept in
@@ -300,7 +306,7 @@ without a clean DISCONNECT. Our devices leave `offline` on their `status` topic.
 The utility counts these `online` messages. MQTT allows only **one connection per client ID**: if a second client
 connects with the same ID, the broker closes the first. A cloned device would cause exactly this, again and again. So
 if one device ID connects 5 times within 10 minutes, the utility raises a **takeover alarm**
-([utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>), `TAKEOVER_LIMIT`). The last will alone cannot show
+([utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>), `TAKEOVER_LIMIT`). The last will alone cannot show
 this: Mosquitto 2.0.21 does not publish the will of a client that was pushed out by a second connection [DOCKER].
 
 ---
@@ -318,9 +324,9 @@ testbed: a 16,405-byte message was never delivered to clients with limits of 8,1
 So the design never sends a device anything larger than its limit:
 
 - the utility checks every PUBLISH against the device's limit before sending it, and refuses a larger one
-  ([utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>), `_publish`);
+  ([utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>), `_publish`);
 - the handshake's FIN carries one 69-byte ACK per alert that DF carried, so DF carries only as many queued alerts as
-  the FIN can acknowledge within the limit ([envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>),
+  the FIN can acknowledge within the limit ([envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>),
   `df_alert_limit`, Chapter 11);
 - the broker itself refuses anything above 300,000 B from anyone (`max_packet_size 300000`), to protect its memory.
 
@@ -336,7 +342,7 @@ Mosquitto has an **access list** (ACL): a file that says which user may read or 
 - the broker learns the **user name** from the device's TLS certificate (`use_identity_as_username`): the certificate
   says `CN = meter-0001`, so the user is `meter-0001`. Nobody types a password;
 - the ACL file is **generated**, never written by hand. The utility's ACL compiler builds it from the **signed
-  policy** and the **device registry** ([broker.py](<../objective 1/pqgrid/mqtt/broker.py>), `compile_acl`), writes it
+  policy** and the **device registry** ([broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>), `compile_acl`), writes it
   in one atomic step, and tells Mosquitto to reload it (a `SIGHUP` signal, no restart needed).
 
 Here is the block it writes for `meter-0001` (from `render_acl`):
@@ -411,7 +417,7 @@ the broker). For ALERT and CONTROL we add protection that runs **through** the b
 
 ## 3.11 Our broker's configuration, line by line
 
-The broker configuration is also generated and checked by code ([broker.py](<../objective 1/pqgrid/mqtt/broker.py>),
+The broker configuration is also generated and checked by code ([broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>),
 `render_config` and `validate_config`), so that a careless edit cannot weaken it:
 
 | Setting | Why |
@@ -480,11 +486,11 @@ of waking up every 15 minutes with a new connection.
 
 | What | Where |
 |---|---|
-| Topic names; the exact PUBLISH size formula; the reconnect delay | [pqgrid/mqtt/topics.py](<../objective 1/pqgrid/mqtt/topics.py>) |
-| The device's connection: Clean Start false, Session Expiry, Maximum Packet Size, keep-alive, last will | [device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>), `DeviceMqtt.__init__` and `connect` |
-| What the device does with each incoming topic | [device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>), `_on_message` |
-| The utility: subscriptions, refusing too-large publishes, takeover alarm | [utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>) |
-| Broker configuration, its validator, the ACL compiler | [pqgrid/mqtt/broker.py](<../objective 1/pqgrid/mqtt/broker.py>) |
+| Topic names; the exact PUBLISH size formula; the reconnect delay | [pqgrid/mqtt/topics.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/topics.py>) |
+| The device's connection: Clean Start false, Session Expiry, Maximum Packet Size, keep-alive, last will | [device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>), `DeviceMqtt.__init__` and `connect` |
+| What the device does with each incoming topic | [device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>), `_on_message` |
+| The utility: subscriptions, refusing too-large publishes, takeover alarm | [utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>) |
+| Broker configuration, its validator, the ACL compiler | [pqgrid/mqtt/broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>) |
 
 The MQTT client library is **Eclipse Paho** (version 2.1.0); the broker is **Eclipse Mosquitto** (version 2.0.21).
 

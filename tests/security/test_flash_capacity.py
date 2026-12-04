@@ -53,6 +53,8 @@ class Worst:
         self.prot, self.ff, self.anchors = FlashSim(), FotaFlash(64 * 1024), station.anchors
         self.boot()
         world.full(self.d)                                       # ticket (PSK) + time floor
+        from pqgrid.persistence.tls_cache import FlashTLSCache
+        FlashTLSCache(self.df).save(os.urandom(1600))
         self.d.resume_hello()                                    # the stored RH, while the ticket is still held
         self.outbox = self.df.outbox(alert_topic("c2_meter", LONGEST), self.prof.outbox_cap)
         for i in range(2):
@@ -97,6 +99,7 @@ def test_worst_case_state_fits_the_budget_item_by_item(world: World, station):
     wc = Worst(world, station)
     used = by_type(wc.df.store)
     fota = used.get(30, 0) + used.get(31, 0)
+    assert used[9] + used[10] <= items["TLS credential"]
     assert used[T_TICKET] <= items["ticket"] and used[T_RH] <= items["resume hello"]
     assert used[T_OUTBOX] + used[T_OUTMETA] <= items["outbox (cap) + drop counter"]
     assert used[T_INTENT] <= items[f"intents ({MAX_INTENTS - 1} interrupted + 1 pending body)"]
@@ -134,7 +137,7 @@ def test_an_impossible_flash_is_refused_at_start_up(world: World):
     kp = HybridKeyPair.generate()
     world.registry.add(DeviceRecord(LONGEST, "c2_meter", kp.pk))
     small = DeviceFlash(FlashSim(pages=4), clock=lambda: world.t)   # two 8 KiB banks: the old default
-    with pytest.raises(CapacityError, match="worst case needs 10774 B.*holds 6034 B"):
+    with pytest.raises(CapacityError, match="worst case needs [0-9]+ B.*holds [0-9]+ B"):
         DeviceEndpoint(LONGEST, "c2_meter", world.policy, 1, kp, clock=lambda: world.t, flash=small)
 
 

@@ -17,6 +17,8 @@ from __future__ import annotations
 import struct
 import time
 import zlib
+from functools import wraps
+from threading import RLock
 from typing import Callable, Iterable, Optional
 
 ERASED = 0xFF
@@ -93,10 +95,20 @@ def _encode(rtype: int, key: bytes, wseq: int, payload: bytes) -> bytes:
     return body + struct.pack(">I", zlib.crc32(body))
 
 
+def _serialized(method):
+    """The MQTT TLS callback and device application share this physical store."""
+    @wraps(method)
+    def call(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return call
+
+
 class RecordStore:
     def __init__(self, flash: FlashSim, clock: Callable[[], float] = time.time,
                  secret_types: Iterable[int] = (), scrub_age: int = 7 * 86400):
         self.f, self.clock = flash, clock
+        self._lock = RLock()  # includes compaction/scrub; writers must never select the same address
         self.secret_types, self.scrub_age = frozenset(secret_types), scrub_age
         self.bank_pages = flash.pages // 2
         self._live: dict[tuple[int, bytes], tuple[int, bytes]] = {}     # (type, key) → (wseq, payload)
@@ -104,23 +116,28 @@ class RecordStore:
         self._boot()
 
     # ------------------------------------------------------------------------------------------ public API
+    @_serialized
     def get(self, rtype: int, key: bytes = b"") -> Optional[bytes]:
         v = self._live.get((rtype, key))
         return v[1] if v else None
 
+    @_serialized
     def items(self, rtype: int) -> dict[bytes, tuple[int, bytes]]:
         """key → (wseq, payload) for every live record of this type."""
         return {k: v for (t, k), v in self._live.items() if t == rtype}
 
+    @_serialized
     def put(self, rtype: int, key: bytes, payload: bytes) -> None:
         if not payload:
             raise ValueError("an empty payload is a deletion: use delete()")
         self._write(rtype, key, payload)
 
+    @_serialized
     def delete(self, rtype: int, key: bytes = b"") -> None:
         if (rtype, key) in self._live:
             self._write(rtype, key, b"")
 
+    @_serialized
     def compact(self) -> None:
         """Copy the live records into the other bank, commit it, erase the old one."""
         old, new, gen, saved = self._active, 1 - self._active, self._gen + 1, (self._active, self._gen, self._pos)
@@ -168,6 +185,7 @@ class RecordStore:
         if self._secret_since is not None and self.clock() - self._secret_since >= self.scrub_age:
             self.compact()
 
+    @_serialized
     def maybe_scrub(self) -> bool:
         """DR-049 without a write (remediation M3): called after every authenticated time update and from the
         device's periodic tick. Returns True if it compacted."""

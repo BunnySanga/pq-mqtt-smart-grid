@@ -1,5 +1,11 @@
 # Chapter 8: The Architecture and the Threat Model
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can:
 
 - draw the architecture of Objective 1 and name every party and every key it holds;
@@ -430,3 +436,10 @@ Try to answer each one out loud before you read the answers below.
 **Next: [Chapter 9, the tiers and the signed policy](Chapter-09-Tiers-and-Signed-Policy.md).** How a topic gets its
 tier, the strongest-rule-wins algorithm, the policy's format and its ten validator rules, why the policy is signed
 and checked by three parties, and how POLICY_INFO stops downgrades.
+
+## Current resumption and device capture
+
+A captured device's unique PSK does not derive another device's keys. It can still impersonate itself,
+falsify its reports, learn authorized group data and attempt DoS. Shared vulnerabilities or excessive
+permissions can cause wider harm. Fresh KEM does not repair a stolen PSK; revoke and recover with independent
+uncompromised credentials, rotating group keys as required. A utility database compromise is a separate fleet-wide risk.

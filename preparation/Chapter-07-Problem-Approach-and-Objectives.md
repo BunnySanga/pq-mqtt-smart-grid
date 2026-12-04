@@ -1,5 +1,11 @@
 # Chapter 7: The Problem, Our Approach, and the Objectives
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can:
 
 - state the problem our project solves, in our own words;
@@ -144,7 +150,7 @@ From the report (§2.4):
 |---|---|---|
 | **1. PCHC-MQTT**, Per-topic Cryptographic Hierarchy Control | Everything in §7.3: tiers from a signed policy, hybrid TLS, the end-to-end session with the policy bound in, signed commands, GRANT + SETPOINT | **Completed** this semester |
 | **2. PQC-FOTA**, Post-Quantum Firmware and policy Over-The-Air | Deliver firmware **and the policy itself** to the whole fleet over MQTT: SLH-DSA-signed manifests from an offline station, chunks checked with a Merkle tree, A/B firmware slots, anti-rollback counters, two signing keys with revocation | Next semester |
-| **3. PASR-MQTT**, Policy-Aware Session Resumption | After an outage, reconnect without repeating the full post-quantum handshake, only as far as the policy allows: single-use tickets, PSK and PSK+KEM modes, a one-round-trip resume | Next semester |
+| **3. PASR-MQTT**, Policy-Aware Session Resumption | After an outage, reconnect without repeating the full post-quantum handshake, only as far as the policy allows: per-device stateful handles, PSK_KEM recovery, bounded rotation and independent full-authentication fallback | Implemented prototype; formal and hardware validation pending |
 
 Chapter 15 previews Objectives 2 and 3.
 

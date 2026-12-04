@@ -1,0 +1,3 @@
+*.pdf binary
+*.csv -text whitespace=cr-at-eol
+docker-test-results.txt -text -whitespace

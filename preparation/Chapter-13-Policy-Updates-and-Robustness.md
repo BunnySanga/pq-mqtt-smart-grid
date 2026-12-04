@@ -1,5 +1,11 @@
 # Chapter 13: Policy Updates and Robustness
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can explain:
 
 - how a new policy reaches the utility and every device in this build, and how they all switch to it at one moment;
@@ -13,11 +19,11 @@
 
 **Where the facts come from:** the report's Chapter 3 (§3.8) and Chapter 4 (scenario S8); the Objective 1 README
 (decisions 2 and 3); the design document BalaMP-Master.md (§9.8, §10.5, §12 "Policy Updates", §16); and the code:
-[pqgrid/persistence/policy_store.py](<../objective 1/pqgrid/persistence/policy_store.py>),
-[pqgrid/persistence/flash.py](<../objective 1/pqgrid/persistence/flash.py>),
-[pqgrid/persistence/utility_db.py](<../objective 1/pqgrid/persistence/utility_db.py>),
-[pqgrid/mqtt/device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>) and
-[pqgrid/mqtt/utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>).
+[pqgrid/persistence/policy_store.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/policy_store.py>),
+[pqgrid/persistence/flash.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/flash.py>),
+[pqgrid/persistence/utility_db.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/utility_db.py>),
+[pqgrid/mqtt/device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>) and
+[pqgrid/mqtt/utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>).
 
 ---
 
@@ -65,7 +71,7 @@ changes. In S8: "verified and pending on the utility and both devices (meter: v2
 
 ## 13.3 What happens at `activate_at`
 
-### On the utility ([utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>), `activate_policy`)
+### On the utility ([utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>), `activate_policy`)
 
 Its main loop checks once a second. At `activate_at`, in this order:
 
@@ -82,7 +88,7 @@ Its main loop checks once a second. At `activate_at`, in this order:
 From this moment the utility refuses anything under an old-policy session: alerts ("session belongs to an old
 policy"), status ACKs, and it seals no commands or zone keys under one.
 
-### On each device ([policy_store.py](<../objective 1/pqgrid/persistence/policy_store.py>), `due`; [device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>), `_install_policy`)
+### On each device ([policy_store.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/policy_store.py>), `due`; [device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>), `_install_policy`)
 
 At `activate_at`, on its authenticated clock:
 
@@ -104,7 +110,7 @@ What if the utility switches to the new policy **between** a device's SH and its
 the old policy. The utility checks this at DF (after verifying `MAC_D`): the session is **not** installed, the alerts
 in the DF are **not** opened (they stay in the device's outbox), and no answer is sent. The device tries again under the
 new policy. This "activation race" is tested in process and over the real broker
-([test_policy_race.py](<../objective 1/tests/security/test_policy_race.py>)).
+([test_policy_race.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_policy_race.py>)).
 
 ---
 
@@ -120,7 +126,7 @@ once. The random delay spreads them out:
 
 The same idea protects every other reconnect: after any failure a device waits a random time between 0 and
 `min(cap, base × 2^attempt)` (**full-jitter exponential back-off**; base 2 s, cap 300 s in our classes;
-[topics.py](<../objective 1/pqgrid/mqtt/topics.py>), `backoff_delay`). After a city-wide power cut, the devices come back
+[topics.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/topics.py>), `backoff_delay`). After a city-wide power cut, the devices come back
 spread out, not all at once.
 
 ---
@@ -139,7 +145,7 @@ spread out, not all at once.
 5. A device still on the old policy encapsulates to the **retired** E2E key. The utility can recognise such a hello,
    only to refuse it as an old-policy hello; it can never establish a session with it.
 
-Tested in [test_key_rotation.py](<../objective 1/tests/security/test_key_rotation.py>), including crashes just before
+Tested in [test_key_rotation.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_key_rotation.py>), including crashes just before
 and just after the activation is saved.
 
 ### Changing the CA
@@ -151,7 +157,7 @@ A device trusts exactly the CA certificates in its installed policy's `ca_set` (
 3. Switch the broker to a certificate from the new CA.
 4. Later, a policy with only the new CA.
 
-Tested over the real broker ([test_ca_rollover.py](<../objective 1/tests/integration/test_ca_rollover.py>)): a device on
+Tested over the real broker ([test_ca_rollover.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/integration/test_ca_rollover.py>)): a device on
 the new policy follows the broker's switch, also after a reboot; a device still on the old policy is refused by TLS.
 This is also the path to post-quantum certificates later (Chapter 5, §5.10).
 
@@ -189,7 +195,7 @@ device runs the factory policy it was provisioned with.
 
 ### The flash record store underneath
 
-([flash.py](<../objective 1/pqgrid/persistence/flash.py>)) The device's flash is used as a **log**: new records are
+([flash.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/flash.py>)) The device's flash is used as a **log**: new records are
 appended; the newest record for a key wins; a deletion is a record too. Each record ends with a **CRC32**, so a record
 cut short by a power failure is detected and ignored. When one half (**bank**) of the flash fills up, the live records
 are copied to the other bank, and that bank counts only once a final **COMMIT** record is written; so an interrupted
@@ -197,14 +203,14 @@ copy is simply finished or undone at the next boot.
 
 The test flash (`FlashSim`) can cut the power at **every single programmed byte**. The policy delivery and the policy
 activation were tested at every byte: the device always came back on a verified policy, old or new
-([test_signed_policy.py](<../objective 1/tests/security/test_signed_policy.py>)).
+([test_signed_policy.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_signed_policy.py>)).
 
 ### Does it all fit?
 
 At start-up, and before adopting a new policy, the device checks that its flash can hold the **worst case** of
 everything that can coexist: the outbox at its cap, 32 command intents, 16 zones, the time floor, the policy
 descriptors. Our default: 32 KiB (2 banks × 4 pages × 4 KiB). A policy that would need more is refused before anything
-changes ([device.py](<../objective 1/pqgrid/persistence/device.py>), `require_capacity`).
+changes ([device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/device.py>), `require_capacity`).
 
 ---
 
@@ -221,7 +227,7 @@ kind of failure, and what our system does:
 | **Utility restart** | In SQLite: the registry, command numbers and queue, zones and their keys, retained events, active and scheduled policies, its private keys. Lost (RAM): sessions, half-open handshakes, the duplicate cache | Devices get a resync hint at their next alert and handshake again; open commands are redelivered; a scheduled policy still activates | 10, 11, 12 |
 | **Utility crash in the middle of a write** | SQLite in WAL mode with full synchronisation: a transaction commits completely or not at all | No torn state | 12 |
 | **Broker restart** | `persistence true`: MQTT sessions and queued messages | Devices reconnect with TLS; their MQTT sessions are still there | 3 |
-| **Network drop** | Everything; the end-to-end session stays in RAM | TLS reconnect only (resumed within 2 hours) | 2, 5 |
+| **Network drop** | Everything; the end-to-end session stays in RAM | TLS reconnect only (resume if still eligible) | 2, 5 |
 
 ### MQTT behaviour
 
@@ -259,10 +265,10 @@ kind of failure, and what our system does:
 then every live session and half-open handshake of the device is closed at once; its alerts, statuses and new commands
 are refused; it leaves every zone and those zones get new keys; finally the broker's ACL is recompiled without it. The
 end-to-end refusal **does not wait** for the ACL. Tested in
-[test_revocation.py](<../objective 1/tests/security/test_revocation.py>), including a crash between steps.
+[test_revocation.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_revocation.py>), including a crash between steps.
 
 **Re-provisioning** (a new key or class for an existing device) works the same way: everything authorised under the
-old record ends ([test_reprovision.py](<../objective 1/tests/security/test_reprovision.py>)).
+old record ends ([test_reprovision.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_reprovision.py>)).
 
 ---
 
@@ -308,14 +314,14 @@ three flash writes per command, and the HMAC-protected ACKs.
 
 | What | Where |
 |---|---|
-| The device's two policy areas, descriptors, staging and activation | [pqgrid/persistence/policy_store.py](<../objective 1/pqgrid/persistence/policy_store.py>) |
-| The flash model and the log-structured record store | [pqgrid/persistence/flash.py](<../objective 1/pqgrid/persistence/flash.py>) |
-| The device's records: time floor, command state, zones, outbox, flash budget | [pqgrid/persistence/device.py](<../objective 1/pqgrid/persistence/device.py>) |
-| The utility's SQLite: commands, registry, zones, events, policies, keys | [pqgrid/persistence/utility_db.py](<../objective 1/pqgrid/persistence/utility_db.py>) |
-| `receive_policy`, activation, random delay, planned reconnect, back-off | [pqgrid/mqtt/device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>) |
-| `schedule_policy`, `activate_policy`, ACL recompilation, weekly zone-key rotation | [pqgrid/mqtt/utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>) |
-| Revocation, re-provisioning, policy install at the endpoint | [pqgrid/e2e/handshake.py](<../objective 1/pqgrid/e2e/handshake.py>), `UtilityEndpoint` |
-| The callback error boundaries and bounded logs | [pqgrid/mqtt/guard.py](<../objective 1/pqgrid/mqtt/guard.py>) |
+| The device's two policy areas, descriptors, staging and activation | [pqgrid/persistence/policy_store.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/policy_store.py>) |
+| The flash model and the log-structured record store | [pqgrid/persistence/flash.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/flash.py>) |
+| The device's records: time floor, command state, zones, outbox, flash budget | [pqgrid/persistence/device.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/device.py>) |
+| The utility's SQLite: commands, registry, zones, events, policies, keys | [pqgrid/persistence/utility_db.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/persistence/utility_db.py>) |
+| `receive_policy`, activation, random delay, planned reconnect, back-off | [pqgrid/mqtt/device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>) |
+| `schedule_policy`, `activate_policy`, ACL recompilation, weekly zone-key rotation | [pqgrid/mqtt/utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>) |
+| Revocation, re-provisioning, policy install at the endpoint | [pqgrid/e2e/handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>), `UtilityEndpoint` |
+| The callback error boundaries and bounded logs | [pqgrid/mqtt/guard.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/guard.py>) |
 
 ---
 
@@ -412,3 +418,10 @@ Try to answer each one out loud before you read the answers below.
 **Next: [Chapter 14, a tour of the code, with hands-on runs in Docker](Chapter-14-Code-Tour-and-Docker.md).** Where
 everything lives in `pqgrid`, how one message flows through the code, and how to run the tests, the live demo and the
 benchmark yourself.
+
+## Current Objective 3 crash behavior
+
+RH/RS no longer consumes the current credential. After a reboot, use a fresh attempt. A verified DF commits
+the replacement before NT; if NT is lost beyond the retry cache, use independent full authentication.
+An external restore-fence mismatch stops utility authority until trusted reconciliation. Revoked devices
+cannot use full authentication as a bypass. See the current contract for the complete recovery matrix.

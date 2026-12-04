@@ -1,5 +1,11 @@
 # Chapter 9: The Tiers and the Signed Policy
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can explain the heart of Objective 1:
 
 - the three tiers, what each adds, and why there are exactly three;
@@ -13,13 +19,13 @@
 **Reading time:** about 55 minutes. New words are in **bold** the first time and collected in the word list at the end.
 
 **Where the facts come from:** the report's Chapter 3 (§3.3); the design document BalaMP-Master.md (§11, §12); the
-results ([OBJECTIVE1-REPORT.md](<../objective 1/results/OBJECTIVE1-REPORT.md>) §6–§8); and the code:
-[pqgrid/policy/model.py](<../objective 1/pqgrid/policy/model.py>),
-[engine.py](<../objective 1/pqgrid/policy/engine.py>),
-[validator.py](<../objective 1/pqgrid/policy/validator.py>),
-[codec.py](<../objective 1/pqgrid/policy/codec.py>),
-[signed.py](<../objective 1/pqgrid/policy/signed.py>) and
-[pqgrid/mqtt/broker.py](<../objective 1/pqgrid/mqtt/broker.py>).
+results ([OBJECTIVE1-REPORT.md](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/results/OBJECTIVE1-REPORT.md>) §6–§8); and the code:
+[pqgrid/policy/model.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/model.py>),
+[engine.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/engine.py>),
+[validator.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/validator.py>),
+[codec.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/codec.py>),
+[signed.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/signed.py>) and
+[pqgrid/mqtt/broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>).
 
 ---
 
@@ -62,7 +68,7 @@ many bytes a meter spends. Both matter, for different reasons.
 
 ## 9.2 How a topic gets its tier
 
-Our policy has four rules (the same in the demo and the tests, [conftest.py](<../objective 1/tests/conftest.py>)):
+Our policy has four rules (the same in the demo and the tests, [conftest.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/conftest.py>)):
 
 ```
  grid/+/+/telemetry     →  TELEMETRY
@@ -74,7 +80,7 @@ Our policy has four rules (the same in the demo and the tests, [conftest.py](<..
 
 ### The algorithm
 
-From [engine.py](<../objective 1/pqgrid/policy/engine.py>), `tier_for` (the report's Algorithm 3.1):
+From [engine.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/engine.py>), `tier_for` (the report's Algorithm 3.1):
 
 ```
  tier(topic):
@@ -112,7 +118,7 @@ In the code the tiers are numbers (TELEMETRY = 1, ALERT = 2, CONTROL = 3), so "t
 ## 9.3 Every receiver checks the tier itself
 
 A tier is useless if the receiver simply trusts what arrives. So **each side looks up the tier in its own installed
-policy** before it accepts or sends anything ([envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>)):
+policy** before it accepts or sends anything ([envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>)):
 
 | Check | Where | Stops | Test |
 |---|---|---|---|
@@ -129,7 +135,7 @@ the other's word for it.
 ## 9.4 What is inside our policy
 
 A **policy** is a small document the utility writes and the offline signer signs. Its fields
-([model.py](<../objective 1/pqgrid/policy/model.py>), `Policy`), with our build's values:
+([model.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/model.py>), `Policy`), with our build's values:
 
 | Field | Our value | What it is for |
 |---|---|---|
@@ -160,7 +166,7 @@ Two different versions can never share a POLICY_INFO (the validator requires the
 ## 9.5 How the policy is encoded: one way only
 
 The policy uses the same strict length-prefixed encoding as every message (Chapter 4, §4.10)
-([codec.py](<../objective 1/pqgrid/policy/codec.py>)):
+([codec.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/codec.py>)):
 
 ```
  policy = enc[ "PQPOL2", policy_id, u64 version, u64 activate_at, u8 default_tier,
@@ -184,7 +190,7 @@ exact signed bytes are verified and installed; nothing is ever re-encoded before
 ## 9.6 The ten checks a policy must pass
 
 A correctly signed policy can still be a bad policy (a typing mistake by the utility, or an old release). So before any
-policy is installed, the code runs the **validator** ([validator.py](<../objective 1/pqgrid/policy/validator.py>)). A
+policy is installed, the code runs the **validator** ([validator.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/validator.py>)). A
 policy that fails any rule is never installed:
 
 | # | Rule | Why |
@@ -218,7 +224,7 @@ An attacker who saved last year's signed policy cannot bring it back.
  σ = SLH-DSA-SHA2-128s( policy-signing private key,  "pqgrid-policy-v1" ‖ policy )
 ```
 
-([signed.py](<../objective 1/pqgrid/policy/signed.py>)). The **offline policy signer** (`PolicySigner`) holds the
+([signed.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/signed.py>)). The **offline policy signer** (`PolicySigner`) holds the
 private key and signs with OpenSSL 3.5's command-line tool, once per policy release, on a computer that never touches a
 network. Every device, the utility and the broker's ACL compiler hold the matching **32-byte public key**, put in at
 provisioning.
@@ -241,7 +247,7 @@ protection and names the keys.** Three parties use the policy for three differen
 |---|---|---|
 | **The device** | Which tier each topic gets; its own class settings; the utility's **two public keys**; the trusted CA | Replace `utility_cmd_pk` → the attacker's commands verify. Replace `utility_kem_pk` → the device encapsulates to the attacker, who reads its alerts. Move `control` to TELEMETRY → commands travel unprotected. Add a CA → a fake broker passes TLS |
 | **The utility** | Tiers; class settings; which policy is current (POLICY_INFO) | Accept weaker sessions or wrong class limits |
-| **The broker's ACL compiler** | Generates the access list: which topics each device may use ([broker.py](<../objective 1/pqgrid/mqtt/broker.py>), `compile_acl` verifies the signature first) | Grant a meter read access to other meters' commands, or write access to their topics |
+| **The broker's ACL compiler** | Generates the access list: which topics each device may use ([broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>), `compile_acl` verifies the signature first) | Grant a meter read access to other meters' commands, or write access to their topics |
 
 Each party verifies the signature itself, because each is attacked separately: the device's policy travels to it and
 sits in its flash; the utility's sits in its database; the ACL compiler reads a file. Wherever the policy is kept or
@@ -374,15 +380,15 @@ Binding the policy into every session costs less than 1% of the handshake.
 
 | What | Where |
 |---|---|
-| Tiers, the `Policy` and `ClassProfile` records, POLICY_INFO | [pqgrid/policy/model.py](<../objective 1/pqgrid/policy/model.py>) |
-| Topic matching and `tier_for` | [pqgrid/policy/engine.py](<../objective 1/pqgrid/policy/engine.py>) |
-| The ten validator rules | [pqgrid/policy/validator.py](<../objective 1/pqgrid/policy/validator.py>) |
-| The canonical binary format | [pqgrid/policy/codec.py](<../objective 1/pqgrid/policy/codec.py>) |
-| Signing (offline) and verifying | [pqgrid/policy/signed.py](<../objective 1/pqgrid/policy/signed.py>) |
-| Tier checks on every envelope | [pqgrid/e2e/envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>) |
-| POLICY_INFO in CH and SH | [pqgrid/e2e/handshake.py](<../objective 1/pqgrid/e2e/handshake.py>) |
-| The ACL compiler, which verifies the signed policy first | [pqgrid/mqtt/broker.py](<../objective 1/pqgrid/mqtt/broker.py>), `compile_acl` |
-| Tests of the signed policy (forged, tampered, re-used and unlabelled signatures; old and invalid policies) | [tests/security/test_signed_policy.py](<../objective 1/tests/security/test_signed_policy.py>) |
+| Tiers, the `Policy` and `ClassProfile` records, POLICY_INFO | [pqgrid/policy/model.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/model.py>) |
+| Topic matching and `tier_for` | [pqgrid/policy/engine.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/engine.py>) |
+| The ten validator rules | [pqgrid/policy/validator.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/validator.py>) |
+| The canonical binary format | [pqgrid/policy/codec.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/codec.py>) |
+| Signing (offline) and verifying | [pqgrid/policy/signed.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/policy/signed.py>) |
+| Tier checks on every envelope | [pqgrid/e2e/envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>) |
+| POLICY_INFO in CH and SH | [pqgrid/e2e/handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>) |
+| The ACL compiler, which verifies the signed policy first | [pqgrid/mqtt/broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>), `compile_acl` |
+| Tests of the signed policy (forged, tampered, re-used and unlabelled signatures; old and invalid policies) | [tests/security/test_signed_policy.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_signed_policy.py>) |
 
 ---
 

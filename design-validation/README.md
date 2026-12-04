@@ -1,5 +1,10 @@
 # design-validation
 
+> **Historical baseline.** This document retains its original design/experiment context. The current
+> stateful recovery implementation is [documented here](../docs/STATEFUL-PASR.md); updated-file and evidence status is in
+> [CLAUDE.md](../CLAUDE.md). Old STEK, ticket-consumption, byte-count and timing statements are not current v3 results.
+
+
 Evidence behind the design decisions in [`../BalaMP.md`](../BalaMP.md) and
 [`../BalaMP-Rationale.md`](../BalaMP-Rationale.md). This folder is **not** the product code. It is a small reference implementation and a set of broker experiments that prove the design works
 before the team builds it properly in Semester 2.

@@ -6,7 +6,8 @@
 # it must be labelled SUBSTITUTE (IMPLEMENTATION-ROADMAP §15).
 ARG BASE=pqgrid-validation
 FROM ${BASE}
-RUN /opt/venv/bin/pip install --no-cache-dir -q pytest==9.1.1
+COPY requirements.txt /tmp/requirements.txt
+RUN /opt/venv/bin/pip install --no-cache-dir -q -r /tmp/requirements.txt
 WORKDIR /app
 COPY pytest.ini /app/pytest.ini
 COPY pqgrid /app/pqgrid

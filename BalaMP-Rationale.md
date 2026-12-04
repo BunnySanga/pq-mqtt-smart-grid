@@ -1,5 +1,10 @@
 # BalaMP-Rationale — Why Every Design Choice, and What Happens When Things Go Wrong
 
+> **Historical baseline.** This document retains its original design/experiment context. The current
+> stateful recovery implementation is [documented here](docs/STATEFUL-PASR.md); updated-file and evidence status is in
+> [CLAUDE.md](CLAUDE.md). Old STEK, ticket-consumption, byte-count and timing statements are not current v3 results.
+
+
 **Companion to [BalaMP.md](BalaMP.md).** BalaMP.md says *what* we build. This document says:
 
 - **why** each choice beats its alternatives, and what it costs (Part B)
