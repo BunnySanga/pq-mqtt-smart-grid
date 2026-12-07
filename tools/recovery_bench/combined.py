@@ -36,7 +36,7 @@ from pqgrid.suite.sig import mldsa_from_private_bytes, mldsa_keygen, mldsa_priva
 from pqgrid.wire import peek_tag
 
 from .e2e import DEVICE_CLASS, DID, flash_counts
-from .evidence import collect
+from .evidence import collect, recovery_outcome
 from .tls import GROUPS, ObservedCache, observe_required_suback
 from .resources import Sampler
 
@@ -563,10 +563,7 @@ class Fixture:
                 or restart == "warm" and tags):
             raise RuntimeError("missing or unexpected establishment flights")
         expected_mode = "reused-live" if restart == "warm" else "resumed" if expected_e2e else "full"
-        if (not expected_tls and any(reused.values())) or (actual_e2e == "resumed" and expected_mode != actual_e2e):
-            outcome = "failure"
-        else:
-            outcome = "success" if all(v == expected_tls for v in reused.values()) and actual_e2e == expected_mode else "fallback"
+        outcome = recovery_outcome(reused, actual_e2e, expected_tls, expected_mode, missing)
         ack_time = next(e["time_ns"] for e in events
                         if e["event"] == "alert_ack_verified" and e.get("workload") == workload)
         durability = max(acks[0]["time_ns"], *commits, start)

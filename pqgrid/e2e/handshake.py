@@ -555,12 +555,18 @@ class UtilityEndpoint:
         except PolicyError as e:
             raise HandshakeError("device class not in the current policy") from e
 
+    def _pending_reply(self, device_id: bytes, request_hash: bytes, now: int) -> bytes | None:
+        pending = self._pending.get(device_id)
+        if pending is not None and pending.request_hash == request_hash and now <= pending.expires:
+            return self._dup.get(request_hash, now)
+        return None
+
     def on_client_hello(self, topic_id: bytes, ch: bytes) -> bytes:
         now = self.now()
         rec, prof = self._profile_for(topic_id)
         key = h(b"CH", topic_id, ch)
-        cached = self._dup.get(key, now)
-        if cached is not None and topic_id in self._pending and self._pending[topic_id].request_hash == key:
+        cached = self._pending_reply(topic_id, key, now)
+        if cached is not None:
             return cached
         try:
             tag, pk_e, ct_u, n_d, nonce, ct_body = dec(ch, 6)
@@ -627,7 +633,6 @@ class UtilityEndpoint:
         now = self.now()
         self._profile_for(topic_id)                                          # unknown/revoked: cheapest refusal
         key = h(b"RH", topic_id, rh)
-        cached = self._dup.get(key, now)
         if self.tickets is None:
             raise HandshakeError("resumption is not offered")
         try:
@@ -641,7 +646,8 @@ class UtilityEndpoint:
         t = self.tickets.redeem(blob=blob, topic_id=topic_id, claimed_id=did, policy_info=pinfo, fw_version=fw,
                                 mode=mode_b, pk_e=pk_e, binder=binder, binder_input=h(keys.SALT, *f[:9], self.policy.digest()),
                                 registry=self.registry, policy=self.policy, now=now)
-        if cached is not None and topic_id in self._pending and self._pending[topic_id].request_hash == key:
+        cached = self._pending_reply(topic_id, key, now)
+        if cached is not None:
             return cached
         try:
             ss_e, ct_e = hkem.encaps(pk_e) if t.resume_mode is ResumeMode.PSK_KEM else (b"", b"")
@@ -800,7 +806,7 @@ class UtilityEndpoint:
         """Drop expired half-open states from the oldest end: O(1) amortised per message.
 
         TTLs differ per class, so an unexpired entry can shield newer expired ones for a while; those are
-        still refused exactly at lookup (on_finished checks `expires`), so correctness never depends on this."""
+        checked at lookup by _pending_reply and on_finished, so expiry does not depend on sweeping."""
         while self._pending:
             did, p = next(iter(self._pending.items()))
             if now <= p.expires:

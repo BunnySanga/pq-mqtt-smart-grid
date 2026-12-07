@@ -17,6 +17,16 @@ from traceback import extract_tb
 from OpenSSL import SSL
 
 
+def recovery_outcome(tls_reused, e2e_mode, expected_tls, expected_e2e, missing=None):
+    """Classify a completed combined recovery from the observed TLS and E2E modes."""
+    if (not expected_tls and any(tls_reused.values())) or (e2e_mode == "resumed" and e2e_mode != expected_e2e):
+        return "failure"
+    # Removing a requested credential deliberately exercises full-auth fallback.
+    if missing is not None or e2e_mode != expected_e2e or any(reused != expected_tls for reused in tls_reused.values()):
+        return "fallback"
+    return "success"
+
+
 @contextmanager
 def attempt_deadline(seconds):
     if not seconds:

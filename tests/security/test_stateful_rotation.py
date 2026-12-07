@@ -16,6 +16,29 @@ def ready(world):
     return d
 
 
+@pytest.mark.parametrize("resume", [False, True], ids=["full", "resume"])
+def test_duplicate_hello_after_pending_expiry_gets_a_completable_exchange(world, resume):
+    d = world.device(b"der-0001", "der_ctrl")
+    if resume:
+        world.full(d)
+    parent = d.ticket.blob if resume else None
+    hello = d.resume_hello if resume else d.client_hello
+    answer = world.utility.on_resume_hello if resume else world.utility.on_client_hello
+    accept = d.on_resume_server if resume else d.on_server_hello
+    request = hello()
+    first = answer(d.id, request)
+    world.t += d.profile.pending_ttl_s
+    assert answer(d.id, request) == first
+    world.t += 1
+    assert d.profile.pending_ttl_s + 1 < d.profile.dup_window_s
+    assert hello() == request
+    fresh = answer(d.id, request)  # the first response was lost, no maintenance sweep intervened
+    assert fresh != first, "expired pending state supplied its cached reply"
+    accept(fresh)
+    d.on_final(world.utility.on_finished(d.id, d.finished()).final)
+    assert d.confirmed and world.utility.current_session(d.id).resume_parent == parent
+
+
 def test_recorded_rh_does_not_consume_and_old_df_fails_fresh_challenge(world):
     d = ready(world)
     old_df = d.finished()

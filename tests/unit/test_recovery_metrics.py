@@ -3,7 +3,30 @@ from collections import Counter
 import json
 from types import SimpleNamespace
 
-from tools.recovery_bench.evidence import collect, matched_effects, schedule, summarize
+import pytest
+
+from tools.recovery_bench.evidence import collect, matched_effects, recovery_outcome, schedule, summarize
+
+
+@pytest.mark.parametrize("missing,observed_tls,observed_e2e,outcome", [
+    (None, True, "resumed", "success"),
+    (None, False, "resumed", "fallback"),
+    (None, True, "full", "fallback"),
+    ("tls", False, "resumed", "fallback"),
+    ("e2e", True, "full", "fallback"),
+    ("tls", True, "resumed", "failure"),
+    ("e2e", True, "resumed", "failure"),
+])
+def test_combined_recovery_counts_fallback_separately(missing, observed_tls, observed_e2e, outcome):
+    # The combined failure cases request both layers, then remove one device credential.
+    expected_tls = missing != "tls"
+    expected_e2e = "full" if missing == "e2e" else "resumed"
+    assert recovery_outcome({"device": observed_tls}, observed_e2e, expected_tls, expected_e2e, missing) == outcome
+
+
+def test_intended_full_and_warm_modes_remain_successful():
+    assert recovery_outcome({"device": False}, "full", False, "full") == "success"
+    assert recovery_outcome({"device": True}, "reused-live", True, "reused-live") == "success"
 
 
 def test_schedule_balances_every_case_per_block_and_records_warmups():
