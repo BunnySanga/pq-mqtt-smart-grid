@@ -1,0 +1,100 @@
+{
+  "commit": "5601a31751ecec9b22132b253a8614b939e56087",
+  "archive_tree": "8c995d6a7f1eac1a924fd8972a2665be7229351d",
+  "archive_files_verified": 204,
+  "raw_stage_counts": {
+    "pilot": {
+      "rows": 331,
+      "phase_fixtures": 3,
+      "phase_observations": 18
+    },
+    "final": {
+      "rows": 589,
+      "phase_fixtures": 30,
+      "phase_observations": 180
+    }
+  },
+  "matched_tier_triplets": 90,
+  "primary_final_observations": 570,
+  "final_modes": [
+    [
+      "live/A",
+      "full",
+      "full",
+      "full",
+      "success",
+      30
+    ],
+    [
+      "live/D",
+      "resumed",
+      "resumed",
+      "resumed",
+      "success",
+      30
+    ],
+    [
+      "loss-e2e/D",
+      "resumed",
+      "retained",
+      "full",
+      "fallback",
+      30
+    ],
+    [
+      "loss-tls/D",
+      "full",
+      "retained",
+      "resumed",
+      "fallback",
+      30
+    ],
+    [
+      "queued/A",
+      "full",
+      "full",
+      "full",
+      "success",
+      30
+    ],
+    [
+      "queued/B",
+      "resumed",
+      "resumed",
+      "full",
+      "success",
+      30
+    ],
+    [
+      "queued/C",
+      "full",
+      "full",
+      "resumed",
+      "success",
+      30
+    ],
+    [
+      "queued/D",
+      "resumed",
+      "resumed",
+      "resumed",
+      "success",
+      30
+    ],
+    [
+      "warm/D",
+      "resumed",
+      "retained",
+      "reused-live",
+      "success",
+      30
+    ]
+  ],
+  "tls_ciphers": [
+    "TLS_AES_256_GCM_SHA384"
+  ],
+  "tls_groups": [
+    "X25519MLKEM768"
+  ],
+  "policy_digests": 300
+}

@@ -1,0 +1,7 @@
+{
+  "fixtures": 30,
+  "elapsed_s": 40.374963686,
+  "product": "/candidate/pqgrid/__init__.py",
+  "commit": "5601a31751ecec9b22132b253a8614b939e56087",
+  "archive_sha256": "e7773e1a5f127938cc6e9f6a25b81915e6d8f80955338b8522e072de2781c2b9"
+}

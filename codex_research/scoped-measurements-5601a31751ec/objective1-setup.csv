@@ -1,0 +1,16 @@
+measure,n,median_ms,p95_ms
+e2e_elapsed_ns,30,5.2829999999999995,5.877625
+startup_to_first_accept_ns,30,342.5703545,384.752959
+startup_to_app_ack_ns,30,342.7785,384.992126
+first_alert_puback_after_start_ns,30,339.9108125,381.885751
+utility_tcp_connect_ns,30,0.6655,0.835417
+utility_tls_ns,30,1.0273750000000001,1.215458
+utility_connack_after_tls_ns,30,2.1764585,4.475541
+utility_suback_after_connack_ns,30,0.230187,0.265833
+utility_ready_from_connect_ns,30,4.1923745,6.542542
+device_tcp_connect_ns,30,0.65575,0.694542
+device_tls_ns,30,0.965646,1.081458
+device_connack_after_tls_ns,30,0.5686455,0.615417
+device_suback_after_connack_ns,30,0.24375,0.28775
+device_ready_from_connect_ns,30,2.5011875000000003,2.79675
+both_ready_to_final_ns,30,5.410875000000001,6.076459

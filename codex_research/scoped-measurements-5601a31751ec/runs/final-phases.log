@@ -1,0 +1,6 @@
+/tmp/candidate.tar: OK
+004673319db83d7fc183b8a9c60b9735a020d6a57022bc594952014fd2c22582  /instrument/observe.py
+52538dc4e2665df8a90c0c957f1eb6045282c3bdd659748873501fd4b78f7300  /instrument/sample.py
+09731fb90d7db52179931491322cdd5c3cefaa08ffb646642c0801866897c825  /instrument/run.py
+20cca65d03aaafaa889dba3e54a39adb81a4e622cc359e94306662f28660aa5b  /instrument/phases.py
+{"fixtures": 30, "elapsed_s": 40.374963686, "product": "/candidate/pqgrid/__init__.py", "commit": "5601a31751ecec9b22132b253a8614b939e56087", "archive_sha256": "e7773e1a5f127938cc6e9f6a25b81915e6d8f80955338b8522e072de2781c2b9"}

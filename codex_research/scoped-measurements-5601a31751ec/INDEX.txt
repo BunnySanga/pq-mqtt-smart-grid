@@ -1,0 +1,67 @@
+Objective 1 and 3 benchmark evidence
+===================================
+
+Measured code: 5601a31751ecec9b22132b253a8614b939e56087
+Docker image: sha256:6f18acfbff373e206ec54cd18c2606660091e9540a235e879b603fd0f9fabdf0
+Darwin arm64 host, Linux arm64 container, Mosquitto 2.0.21, broker OpenSSL 3.5.9
+and application OpenSSL 4.1.1. Both links negotiated TLS 1.3, X25519MLKEM768
+and TLS_AES_256_GCM_SHA384. Each workload carried a matched 64-byte body.
+
+Finding the data
+----------------
+RESULTS.txt gives the main results. objective1-setup.csv and objective1-tiers.csv
+cover live setup and steady-state messages. objective1-byte-storage-attribution.csv
+covers separate setup and storage fixtures. objective3-recovery.csv compares
+observed recovery modes. runs/final/matched-differences.csv pairs cases by block.
+
+runs/final/samples.jsonl contains the primary event timestamps, counts and
+endpoint observations. The adjacent fixtures.jsonl, manifest.json, counts.csv
+and policies-and-modes.csv give fixture clocks, software versions, denominators
+and the 300 fixture-specific policy SHA-256 digests. Both endpoints agreed in
+each fixture. runs/final-phases/samples.jsonl contains the attribution data.
+runs/*.log records acquisition progress and instrumentation hashes. METHODS.txt
+defines each boundary. COMMANDS.txt and instrumentation/ preserve the commands
+and measurement hooks.
+
+Offline reproduction
+--------------------
+From the repository root, run these commands with Python 3 and shasum.
+
+  E=codex_research/scoped-measurements-5601a31751ec
+  (cd "$E" && shasum -a 256 -c SHA256SUMS)
+  python3 -B "$E/instrumentation/summarize.py" "$E/runs/pilot"
+  python3 -B "$E/instrumentation/summarize.py" "$E/runs/final"
+  python3 -B "$E/instrumentation/tables.py" "$E"
+  python3 -B "$E/instrumentation/audit.py" "$E"
+  (cd "$E" && shasum -a 256 -c SHA256SUMS)
+
+Counts and interpretation
+-------------------------
+The final population is 30 setups, 90 messages per tier and 30 attempts in each
+of nine recovery cases. Of 570 observations, 510 completed in the intended mode
+and 60 used expected fallback. Failures, timeouts and invalid observations were
+all zero. Excluded were 19 final warm-up rows, 331 primary pilot rows and the
+separate attribution ledgers (18 pilot and 180 final rows).
+
+Both required SUBACKs precede E2E establishment. T1 ends at receipt in utility
+RAM. T2 ends at durable SQLite acceptance. T3 ends at durable APPLIED on the
+device. Publisher PUBACK, authenticated application ACK and device outbox
+settlement have separate timestamps. T1 has no application ACK. Warm recovery
+retains the live E2E session. Each credential-loss case falls back at the
+missing layer.
+
+Queued median traffic across both links fell from 24,273 to 15,768 bytes
+(8,505 bytes, 35.04%). The median of 30 within-block differences in verified
+ACK time was +3.053188 ms for resumed minus full. The difference of the row
+medians was +2.6861035 ms. Times are stored in ns and reported in ms.
+
+The nearest-rank p95 is observation 29 of 30 or 86 of 90. Each tier's 90
+messages share 30 sessions. Tails describe this single-host loopback workload.
+Simulated NOR programming and logical fenced SQLite transactions are available.
+Physical disk writes, hardware energy and exclusive or peak per-message memory
+are unavailable. RSS is a process snapshot. The inbound reply queue drained in
+the tested workload and has no configured hard cap.
+
+The historical 12,000 timed attempts remain on build f1cf2ab8e88de27c6004729f2771a41bc0c0a6ab.
+Its separate 20 credential-loss observations show 10 full-TLS fallbacks and
+10 full-E2E fallbacks. Both historical datasets are excluded from these results.

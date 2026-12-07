@@ -1,0 +1,20 @@
+{
+  "elapsed_s": 300.325760971,
+  "rows": {
+    "loss-e2e/D": 20,
+    "loss-tls/D": 20,
+    "setup": 21,
+    "T3": 42,
+    "T1": 42,
+    "T2": 42,
+    "live/A": 21,
+    "queued/D": 20,
+    "live/D": 21,
+    "queued/A": 21,
+    "queued/B": 20,
+    "warm/D": 20,
+    "queued/C": 21
+  },
+  "blocks_started": 21,
+  "finished": "2026-12-07T11:10:58.919550+00:00"
+}

@@ -1,0 +1,28 @@
+Working directory
+/Users/sangabalanarsimha/.codex/worktrees/f02-f09-f10/pq-mqtt-smart-grid
+
+Starting revision
+git rev-parse --show-toplevel HEAD
+git symbolic-ref --short HEAD
+git --no-optional-locks status --porcelain=v1 --untracked-files=all
+docker image inspect --format '{{.Id}} {{json .RepoDigests}} {{.Os}}/{{.Architecture}}' sha256:6f18acfbff373e206ec54cd18c2606660091e9540a235e879b603fd0f9fabdf0
+
+Acquisition commands, in execution order
+bash codex_research/scoped-measurements-5601a31751ec/run-docker.sh pilot pilot --pilot-seconds 300 --tiers-per-block 2 --seed 560131
+bash codex_research/scoped-measurements-5601a31751ec/run-docker.sh phase pilot-phases --fixtures 3
+bash codex_research/scoped-measurements-5601a31751ec/run-docker.sh final final --blocks 30 --tiers-per-block 3 --seed 560132
+bash codex_research/scoped-measurements-5601a31751ec/run-docker.sh phase final-phases --fixtures 30
+
+run-docker.sh contains the full Git archive, Docker invocation, mount options, working directory, SHA-256 verification and Python command. The pilot used the same primary driver and worker hashes as the final. Each stage log records those hashes. The phase driver was added while the primary pilot ran. The first launcher reported shell syntax exit 2 after its container had completed and written completion.json. The host shell encountered the edited dispatch at end of file. The 300.326-second output includes a complete terminal record and passed independent count, boundary and mode validation. The phase-pilot launcher then passed bash -n and returned exit 0. No pilot timings are included in the final distributions.
+
+Analysis, from the same worktree
+PYTHONDONTWRITEBYTECODE=1 python3 codex_research/scoped-measurements-5601a31751ec/instrumentation/summarize.py codex_research/scoped-measurements-5601a31751ec/runs/pilot
+PYTHONDONTWRITEBYTECODE=1 python3 codex_research/scoped-measurements-5601a31751ec/instrumentation/summarize.py codex_research/scoped-measurements-5601a31751ec/runs/final
+PYTHONDONTWRITEBYTECODE=1 python3 codex_research/scoped-measurements-5601a31751ec/instrumentation/tables.py codex_research/scoped-measurements-5601a31751ec
+PYTHONDONTWRITEBYTECODE=1 python3 codex_research/scoped-measurements-5601a31751ec/instrumentation/audit.py codex_research/scoped-measurements-5601a31751ec
+
+Plan disclosed between pilot and final
+The final primary schedule has 30 measured blocks and one excluded warm-up block, with 30 live cold setups, 90 64-byte observations in each of T1/T2/T3, and 30 independent attempts per recovery case. The nine cases are queued/A, queued/B, queued/C, queued/D, live/A, live/D, warm/D, loss-tls/D and loss-e2e/D. Each setup-by-phase sample has its own enrollment and uses a separate ledger. The projection from the 205 pilot fixtures was 8–11 minutes including 30 attribution fixtures.
+
+Environment
+Host Darwin 27.2.0 arm64. Docker Engine 29.9.1, Linux aarch64, 8 virtual CPUs and 8319770624 bytes of VM memory at acquisition. The broker and both endpoints run as distinct processes on one Docker host, with no external network or simulated WAN delay. The socket-negotiation fields and actual per-fixture policy hashes are in the stage ledgers. Each result directory is created exclusively to preserve prior evidence.

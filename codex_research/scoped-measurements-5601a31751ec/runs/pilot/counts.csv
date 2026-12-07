@@ -1,0 +1,14 @@
+case,attempted,success,fallback,failure,invalid,timeout,warmup
+setup,21,21,0,0,0,0,0
+T1,42,42,0,0,0,0,0
+T2,42,42,0,0,0,0,0
+T3,42,42,0,0,0,0,0
+queued/A,21,21,0,0,0,0,0
+queued/B,20,20,0,0,0,0,0
+queued/C,21,21,0,0,0,0,0
+queued/D,20,20,0,0,0,0,0
+live/A,21,21,0,0,0,0,0
+live/D,21,21,0,0,0,0,0
+warm/D,20,20,0,0,0,0,0
+loss-tls/D,20,0,20,0,0,0,0
+loss-e2e/D,20,0,20,0,0,0,0

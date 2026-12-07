@@ -1,0 +1,25 @@
+/tmp/candidate.tar: OK
+004673319db83d7fc183b8a9c60b9735a020d6a57022bc594952014fd2c22582  /instrument/observe.py
+52538dc4e2665df8a90c0c957f1eb6045282c3bdd659748873501fd4b78f7300  /instrument/sample.py
+09731fb90d7db52179931491322cdd5c3cefaa08ffb646642c0801866897c825  /instrument/run.py
+pilot block 1, 16 rows, 16.01s
+pilot block 2, 32 rows, 30.74s
+pilot block 3, 48 rows, 45.43s
+pilot block 4, 64 rows, 60.56s
+pilot block 5, 80 rows, 76.74s
+pilot block 6, 96 rows, 92.62s
+pilot block 7, 112 rows, 107.41s
+pilot block 8, 128 rows, 122.00s
+pilot block 9, 144 rows, 136.42s
+pilot block 10, 160 rows, 150.69s
+pilot block 11, 176 rows, 166.10s
+pilot block 12, 192 rows, 180.02s
+pilot block 13, 208 rows, 194.02s
+pilot block 14, 224 rows, 207.82s
+pilot block 15, 240 rows, 221.64s
+pilot block 16, 256 rows, 235.51s
+pilot block 17, 272 rows, 249.40s
+pilot block 18, 288 rows, 263.42s
+pilot block 19, 304 rows, 277.33s
+pilot block 20, 320 rows, 292.18s
+pilot block 21, 331 rows, 300.33s

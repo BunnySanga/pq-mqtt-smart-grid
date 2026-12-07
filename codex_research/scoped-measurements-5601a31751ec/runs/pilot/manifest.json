@@ -1,0 +1,41 @@
+{
+  "commit": "5601a31751ecec9b22132b253a8614b939e56087",
+  "image": "sha256:6f18acfbff373e206ec54cd18c2606660091e9540a235e879b603fd0f9fabdf0",
+  "archive": "e7773e1a5f127938cc6e9f6a25b81915e6d8f80955338b8522e072de2781c2b9",
+  "host_arch": "Darwin arm64",
+  "container": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "python": "3.13.5",
+  "pytest": "9.1.1",
+  "mosquitto": "mosquitto version 2.0.21",
+  "system_openssl": "OpenSSL 3.5.9 29 Sep 2026",
+  "client_openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "pkg": {
+    "paho-mqtt": "2.1.0",
+    "pyOpenSSL": "26.5.1",
+    "cryptography": "51.0.0"
+  },
+  "product": "/candidate/pqgrid/__init__.py",
+  "harness": "/candidate/tools/recovery_bench/combined.py",
+  "cause": "independent PKI and enrollments per fixture",
+  "started": "2026-12-07T11:05:58.580663+00:00",
+  "seed": 560131,
+  "case_order": [
+    "queued/A",
+    "queued/B",
+    "queued/C",
+    "queued/D",
+    "live/A",
+    "live/D",
+    "warm/D",
+    "loss-tls/D",
+    "loss-e2e/D"
+  ],
+  "settings": {
+    "stage": "pilot",
+    "directory": "/results/pilot",
+    "pilot_seconds": 300,
+    "blocks": 30,
+    "tiers_per_block": 2,
+    "seed": 560131
+  }
+}

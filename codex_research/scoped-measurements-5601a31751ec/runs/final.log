@@ -1,0 +1,36 @@
+/tmp/candidate.tar: OK
+004673319db83d7fc183b8a9c60b9735a020d6a57022bc594952014fd2c22582  /instrument/observe.py
+52538dc4e2665df8a90c0c957f1eb6045282c3bdd659748873501fd4b78f7300  /instrument/sample.py
+09731fb90d7db52179931491322cdd5c3cefaa08ffb646642c0801866897c825  /instrument/run.py
+20cca65d03aaafaa889dba3e54a39adb81a4e622cc359e94306662f28660aa5b  /instrument/phases.py
+final block 1, 19 rows, 15.04s
+final block 2, 38 rows, 29.90s
+final block 3, 57 rows, 45.57s
+final block 4, 76 rows, 60.76s
+final block 5, 95 rows, 74.99s
+final block 6, 114 rows, 89.28s
+final block 7, 133 rows, 103.32s
+final block 8, 152 rows, 117.51s
+final block 9, 171 rows, 131.75s
+final block 10, 190 rows, 145.62s
+final block 11, 209 rows, 159.61s
+final block 12, 228 rows, 173.58s
+final block 13, 247 rows, 187.62s
+final block 14, 266 rows, 201.81s
+final block 15, 285 rows, 215.82s
+final block 16, 304 rows, 229.86s
+final block 17, 323 rows, 244.06s
+final block 18, 342 rows, 258.32s
+final block 19, 361 rows, 272.27s
+final block 20, 380 rows, 286.28s
+final block 21, 399 rows, 300.32s
+final block 22, 418 rows, 314.41s
+final block 23, 437 rows, 328.51s
+final block 24, 456 rows, 342.90s
+final block 25, 475 rows, 356.87s
+final block 26, 494 rows, 371.08s
+final block 27, 513 rows, 385.23s
+final block 28, 532 rows, 399.49s
+final block 29, 551 rows, 413.81s
+final block 30, 570 rows, 427.80s
+final block 31, 589 rows, 441.94s

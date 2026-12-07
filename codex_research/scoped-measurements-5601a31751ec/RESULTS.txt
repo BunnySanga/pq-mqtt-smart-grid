@@ -1,0 +1,49 @@
+FINAL SCOPED DOCKER MEASUREMENTS
+
+Commit 5601a31751ecec9b22132b253a8614b939e56087
+Final counts: 570 primary observations, 510 successes in the intended mode, 60 fallbacks, zero failures, timeouts or invalid observations.
+Primary acquisition: 441.9 s. Separate attribution: 30 fixtures, 40.4 s. Warm-up exclusions: 19 primary rows.
+Read METHODS.txt for timing, resources, case selection and limits.
+Read COMMANDS.txt for the pilot and final commands. Raw records and logs are in runs/.
+
+Cold setup on the live broker (median / p95, ms)
+e2e_elapsed                            5.283 / 5.878
+startup_to_first_accept                342.570 / 384.753
+startup_to_app_ack                     342.779 / 384.992
+first_alert_puback_after_start         339.911 / 381.886
+utility_tcp_connect                    0.665 / 0.835
+utility_tls                            1.027 / 1.215
+utility_connack_after_tls              2.176 / 4.476
+utility_suback_after_connack           0.230 / 0.266
+utility_ready_from_connect             4.192 / 6.543
+device_tcp_connect                     0.656 / 0.695
+device_tls                             0.966 / 1.081
+device_connack_after_tls               0.569 / 0.615
+device_suback_after_connack            0.244 / 0.288
+device_ready_from_connect              2.501 / 2.797
+both_ready_to_final                    5.411 / 6.076
+
+Objective 1. One 64-byte body per tier in each matched triplet.
+Tier    n   Receiver ms (median/p95)   App ACK ms (median/p95)   Device MQTT/TLS B   Utility MQTT/TLS B
+T1     90   0.214/0.351                    none by design       107/151                 107/151
+T2     90   2.014/3.171                    2.223/3.617          283/371                 283/371
+T3     90   5.022/6.136                    7.145/8.274          3630/3718                 3630/3718
+
+The receiver events are the utility RAM telemetry callback, utility SQLite alert commit, and device durable APPLIED.
+The CSV tier table includes broker PUBACK, sign and verify, endpoint CPU, RSS, and storage statistics.
+
+Objective 3. SQLite acceptance and authenticated ACK, ms (median/p95).
+Case          n  Device TLS  Utility TLS  E2E           SQLite commit     Verified ACK       Success/fallback/failure
+queued/A      30  full        full         full          302.33/305.83      302.79/306.30       30/0/0
+queued/B      30  resumed     resumed      full          305.77/323.52      306.29/324.01       30/0/0
+queued/C      30  full        full         resumed       302.18/313.26      302.69/313.77       30/0/0
+queued/D      30  resumed     resumed      resumed       304.94/329.93      305.48/330.66       30/0/0
+live/A        30  full        full         full          303.95/325.95      304.14/326.14       30/0/0
+live/D        30  resumed     resumed      resumed       308.44/316.65      308.66/316.86       30/0/0
+warm/D        30  resumed     retained     reused-live   3.50/5.96      3.71/6.18       30/0/0
+loss-tls/D    30  full        retained     resumed       153.75/181.84      153.95/182.12       0/30/0
+loss-e2e/D    30  resumed     retained     full          153.32/163.58      153.52/163.79       0/30/0
+
+p95 is nearest-rank. Each recovery and cold-setup row has 30 independent primary fixtures.
+Each tier has 90 observations in 30 sessions. Pilot, warm-up and phase-attribution ledgers are separate.
+The earlier 12,000 attempts and credential-loss supplement contribute zero observations to these tables.
