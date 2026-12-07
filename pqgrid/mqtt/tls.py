@@ -11,6 +11,7 @@ import ipaddress
 import select
 import socket
 import ssl
+import struct
 import time
 from pathlib import Path
 
@@ -18,14 +19,14 @@ from OpenSSL import SSL, crypto
 from cryptography import x509
 from cryptography.hazmat.primitives.serialization import Encoding
 
-from ..wire import dec, enc, r64, u64
-from ..errors import WireError
+from ..wire import enc
 
-X509_V_FLAG_NO_CHECK_TIME = 0x200000
 HYBRID_GROUPS = "X25519MLKEM768:SecP256r1MLKEM768"
 TLS_CIPHERS = b"TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256"
 MAX_SESSION_DER = 1536
-MAX_CACHE_BYTES = MAX_SESSION_DER + 64
+# Peer binding, full-auth time and ticket expiry (protocol clock), and certificate interval (host UTC).
+CACHE_HEADER = struct.Struct("!32sQQqq")
+MAX_CACHE_BYTES = MAX_SESSION_DER + CACHE_HEADER.size
 CACHE_LIFETIME_S, FULL_AUTH_MAX_S = 86400, 604800
 
 
@@ -62,9 +63,8 @@ class TLSContext:
     check_hostname = True
     minimum_version = maximum_version = ssl.TLSVersion.TLSv1_3
 
-    def __init__(self, cas, cert, key, *, ignore_time=False):
+    def __init__(self, cas, cert, key):
         self._ca_der = tuple(cas)
-        self.verify_flags = X509_V_FLAG_NO_CHECK_TIME if ignore_time else 0
         self._ctx = SSL.Context(SSL.TLS_CLIENT_METHOD)
         self._ctx.set_min_proto_version(SSL.TLS1_3_VERSION)
         self._ctx.set_max_proto_version(SSL.TLS1_3_VERSION)
@@ -88,11 +88,10 @@ class TLSContext:
         if self._ctx.set_options(0) & (1 << 10):
             raise ssl.SSLError("PSK-only TLS resumption is not permitted")
         SSL._lib.SSL_CTX_set_max_early_data(self._ctx._context, 0)
-        if ignore_time:
-            SSL._lib.X509_VERIFY_PARAM_set_flags(SSL._lib.SSL_CTX_get0_param(self._ctx._context),
-                                                 X509_V_FLAG_NO_CHECK_TIME)
-        self.fingerprint = hashlib.sha256(enc([b"pqgrid/tls/v1", *cas, Path(cert).read_bytes(),
-                                               str(self.verify_flags).encode(), HYBRID_GROUPS.encode(), TLS_CIPHERS])).digest()
+        identity = Path(cert).read_bytes()
+        self._identity_chain = x509.load_pem_x509_certificates(identity)
+        self.fingerprint = hashlib.sha256(enc([b"pqgrid/tls/v2", *cas, identity,
+                                               HYBRID_GROUPS.encode(), TLS_CIPHERS])).digest()
         self.cache = None
         self.clock = time.time
 
@@ -131,32 +130,38 @@ class TLSSocket:
                                             str(raw.getpeername()[1]).encode()])).digest()
         self._last_der = None
         self._full_at = int(ctx.clock())
+        self._cert_window = None
         self._handshaken = False
+        authority = getattr(session, "_pqgrid_authority", None)
         cached = ctx.cache.load() if ctx.cache is not None else None
         if cached:
             try:
-                binding, full, exp, der = dec(cached, 4)
-                now = int(ctx.clock())
-                if binding != self._binding or not r64(full) <= now < min(r64(exp), r64(full) + FULL_AUTH_MAX_S):
-                    raise ValueError("TLS cache context or lifetime changed")
-                session = _deserialize(der, ctx._ctx)
-                self._full_at = r64(full)
-            except (ValueError, WireError, SSL.Error):
-                # Cache corruption/expiry cannot select a weaker TLS mode; do full TLS.
-                session = None
+                authority = CACHE_HEADER.unpack_from(cached)
+            except struct.error:
+                authority = None
             ctx.cache.clear()
-        if session is not None:
-            try:
-                self._conn.set_session(session)
-            except (SSL.Error, ValueError):
-                pass
+        if authority is not None:
+            binding, full, exp, not_before, not_after = authority
+            if (binding == self._binding and full <= ctx.clock() < min(exp, full + FULL_AUTH_MAX_S)
+                    and not_before <= time.time() < not_after):
+                try:
+                    if cached:
+                        session = _deserialize(cached[CACHE_HEADER.size:], ctx._ctx)
+                    self._conn.set_session(session)
+                    self._full_at, self._cert_window = full, (not_before, not_after)
+                except (SSL.Error, ValueError):
+                    pass  # unusable credential: do a full authenticated handshake
 
     def __getattr__(self, name):
         return getattr(self._raw, name)
 
     @property
     def session(self):
-        return self._conn.get_session()
+        session = self._conn.get_session()
+        if session is not None and self._cert_window is not None:
+            expiry = min(int(self.context.clock()) + CACHE_LIFETIME_S, self._full_at + FULL_AUTH_MAX_S)
+            session._pqgrid_authority = (self._binding, self._full_at, expiry, *self._cert_window)
+        return session
 
     @property
     def session_reused(self):
@@ -203,18 +208,29 @@ class TLSSocket:
         if self.version() != "TLSv1.3" or self.get_group_name() not in HYBRID_GROUPS.split(":"):
             self.close()
             raise ssl.SSLError("TLS 1.3 with fresh hybrid key exchange required")
-        self._handshaken = True
-        if not self.session_reused:
+        if self.session_reused:
+            # TLS 1.3 resumption does not repeat X.509 verification. Also cover expiry during the handshake.
+            before, after = self._cert_window
+            now = time.time()
+            if not before <= now < after:
+                self.close()
+                if now < before:
+                    raise ssl.SSLCertVerificationError(9, "certificate is not yet valid")
+                raise ssl.SSLCertVerificationError(10, "certificate has expired")
+        else:
+            chain = self._conn.get_verified_chain(as_cryptography=True) + self.context._identity_chain
+            self._cert_window = (max(int(cert.not_valid_before_utc.timestamp()) for cert in chain),
+                                 min(int(cert.not_valid_after_utc.timestamp()) for cert in chain))
             self._full_at = int(self.context.clock())
+        self._handshaken = True
 
     def _capture(self):
         if self.context.cache is None or not self._handshaken:
             return
-        der = _serialize(self.session)
+        session = self.session
+        der = _serialize(session)
         if der and der != self._last_der:
-            now = int(self.context.clock())
-            self.context.cache.save(enc([self._binding, u64(self._full_at),
-                                         u64(min(now + CACHE_LIFETIME_S, self._full_at + FULL_AUTH_MAX_S)), der]))
+            self.context.cache.save(CACHE_HEADER.pack(*session._pqgrid_authority) + der)
             self._last_der = der
 
     def recv(self, size, flags=0):
@@ -249,11 +265,11 @@ def _ca_files(files):
 
 
 def device_context(ca_files, cert, key):
-    return TLSContext(_ca_files(ca_files), cert, key, ignore_time=True)
+    return TLSContext(_ca_files(ca_files), cert, key)
 
 
 def device_context_from_policy(policy, cert, key):
-    return TLSContext(policy.ca_set, cert, key, ignore_time=True)
+    return TLSContext(policy.ca_set, cert, key)
 
 
 def utility_context(ca_files, cert, key):

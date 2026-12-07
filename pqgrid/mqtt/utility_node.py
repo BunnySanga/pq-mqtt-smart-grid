@@ -41,7 +41,6 @@ from ..wire import peek_tag
 from . import topics
 from .guard import BoundedLog, guarded
 from .topics import publish_size
-from .device_node import TransportError
 
 TAKEOVER_WINDOW_S, TAKEOVER_LIMIT = 600, 5
 EARLY_ACKS_KEPT = 4096         # PUBACKs that arrived before their publish was registered (or of untracked publishes)
@@ -55,7 +54,7 @@ FIRMWARE_T, POLICY_T = 1, 2                                         # fota.artif
 ZONE_ROTATE_EVERY_S = 7 * 86400                                     # key table §4.7: … and weekly
 
 
-from .client import ResumingClient
+from .client import ResumingClient, Subscriptions, TransportError
 from ..persistence.tls_cache import SqlTLSCache
 
 
@@ -76,11 +75,14 @@ class UtilityMqtt:
         self.internal_errors: list[tuple] = BoundedLog()               # unexpected: type + locations only (M8)
         self.c.suppress_exceptions = True
         self.c.on_connect = guarded(self, "connect", self._on_connect, self.refused, self.internal_errors)
+        self.c.on_subscribe = guarded(self, "subscribe", self._on_suback, self.refused, self.internal_errors)
+        self.c.on_disconnect = guarded(self, "disconnect", self._on_disc, self.refused, self.internal_errors)
         self.c.on_message = guarded(self, "message", self._on_message, self.refused, self.internal_errors)
         self.c.on_publish = guarded(self, "publish", self._on_publish, self.refused, self.internal_errors)
         self._props = Properties(PacketTypes.CONNECT)
         self._props.SessionExpiryInterval = 86400
-        self.connected = threading.Event()
+        self._subscriptions = Subscriptions(self.refused)
+        self.connected = self._subscriptions.ready
         # What the utility hands its application, bounded (Codex audit C): the application drains them; an overflow
         # drops the oldest entries and counts them (`dropped`), so valid traffic cannot grow the utility's memory.
         self.alerts: list[tuple[bytes, bytes, bool]] = BoundedLog(INBOX_CAP)   # (device, payload, duplicate)
@@ -110,11 +112,10 @@ class UtilityMqtt:
 
     # ------------------------------------------------------------------------------------------ connection
     def start(self, timeout: float = 10.0) -> None:
-        self.connected.clear()
+        self._subscriptions.reset()
         self.c.connect(self.host, self.port, keepalive=60, clean_start=False, properties=self._props)
         self.c.loop_start()
-        if not self.connected.wait(timeout):
-            raise TransportError("utility: no CONNACK")
+        self._subscriptions.wait(self.c, timeout)
 
     def stop(self, flush_timeout: float = 2.0) -> None:
         """Graceful: wait (briefly) until the broker has stored what was published, so a command queued just
@@ -124,12 +125,17 @@ class UtilityMqtt:
         self.c.loop_stop()
 
     def _on_connect(self, client, userdata, flags, rc, props):
+        self._subscriptions.reset()
         if rc.is_failure:
-            self.connected.clear()
-            self.refused.append(f"MQTT CONNECT refused: {rc}")
+            self._subscriptions.refused(f"MQTT CONNECT refused: {rc}")
             return
-        client.subscribe([(t, 1) for t in topics.UTILITY_SUBSCRIPTIONS])
-        self.connected.set()
+        self._subscriptions.subscribe(client, [(t, 1) for t in topics.UTILITY_SUBSCRIPTIONS], required=True)
+
+    def _on_suback(self, client, userdata, mid, reason_codes, props):
+        self._subscriptions.acknowledge(mid, reason_codes)
+
+    def _on_disc(self, client, userdata, flags, rc, props):
+        self._subscriptions.disconnected()
 
     def _max_packet(self, device_id: bytes) -> int:
         rec = self.n.endpoint.registry.get(device_id)

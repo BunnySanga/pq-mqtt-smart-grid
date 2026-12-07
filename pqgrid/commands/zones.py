@@ -26,6 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
+from ..e2e.envelopes import require_tier
 from ..errors import CommandError, CryptoError, EnvelopeError, PolicyError, ReplayError, WireError
 from ..policy.model import Tier
 from ..suite import aead
@@ -309,6 +310,7 @@ class ZoneManager:
         return out
 
     def _seal(self, z: Zone, alg: AeadAlg, ev: LogicalEvent) -> bytes:
+        require_tier(self.svc.u.policy, event_topic(z.name, alg), Tier.CONTROL)
         g = self._group_key(z, alg)
         signed = bcast_signed_input(ev.zone, ev.bseq, ev.expires_at, ev.event)
         if not mldsa_verify(self.svc.u.policy.utility_cmd_pk, ev.sig, signed):   # retained across a command-key

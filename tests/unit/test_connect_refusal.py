@@ -11,12 +11,14 @@ from paho.mqtt.reasoncodes import ReasonCode
 
 from pqgrid.mqtt.device_node import DeviceMqtt
 from pqgrid.mqtt.utility_node import UtilityMqtt
-from pqgrid.mqtt.client import ResumingClient
+from pqgrid.mqtt.client import ResumingClient, Subscriptions
 
 
 @pytest.mark.parametrize("owner,log", [(DeviceMqtt, "errors"), (UtilityMqtt, "refused")])
 def test_refused_connect_never_sets_ready_or_sends_application_messages(owner, log):
-    state = SimpleNamespace(connected=Event(), **{log: []})
+    errors = []
+    subscriptions = Subscriptions(errors)
+    state = SimpleNamespace(connected=subscriptions.ready, _subscriptions=subscriptions, **{log: errors})
     if owner is DeviceMqtt:
         state._zones, state.cls, state.did, state.fota = set(), "smart_meter", b"meter-0001", None
         state._subscribe = Mock()

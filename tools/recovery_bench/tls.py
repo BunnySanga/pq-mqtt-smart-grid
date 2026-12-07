@@ -16,6 +16,19 @@ CASES = ("device-full", "device-resumed", "utility-full", "utility-resumed")
 GROUPS = {"X25519MLKEM768", "SecP256r1MLKEM768"}
 
 
+def observe_required_suback(node, on_ready):
+    """Record the SUBACK that actually made this endpoint ready on this connection."""
+    suback = node.c.on_subscribe
+
+    def subscribed(*args):
+        was_ready = node.connected.is_set()
+        suback(*args)
+        if not was_ready and node.connected.is_set():
+            on_ready()
+
+    node.c.on_subscribe = subscribed
+
+
 class ObservedCache:
     def __init__(self, backend, record):
         self.backend = backend
@@ -66,16 +79,17 @@ class Fixture:
             if self.connected_before:
                 self.plant.boot(self.device)
             mq = self.device.mq
-            return mq.c, mq.connect, mq.disconnect
+            return mq, mq.connect, mq.disconnect
         p = self.plant
         if self.connected_before:
             p.node.db.close()
             p.node = open_utility(p.db_path, p.policy, p.u_static, p.cmd_sk, time)
             p.u = UtilityMqtt(p.node, self.broker.utility_ctx(), "localhost", self.relay.port)
-        return p.u.c, p.u.start, p.u.stop
+        return p.u, p.u.start, p.u.stop
 
     def probe(self, resume):
-        client, connect, disconnect = self.rebuild()
+        node, connect, disconnect = self.rebuild()
+        client = node.c
         self.connected_before = True
         ctx = client._ssl_context
         if not resume:
@@ -98,7 +112,6 @@ class Fixture:
         ctx.cache = observed_cache
         wrap = ctx.wrap_socket
         handler = client.on_connect
-        suback = client.on_subscribe
         handshake_cpu_ns = 0
 
         def wrap_socket(*args, **kwargs):
@@ -120,18 +133,14 @@ class Fixture:
         def accepted(paho, userdata, flags, reason, properties):
             if not reason.is_failure:
                 record("mqtt_connack_peer_accept_observed")
-                if flags.session_present and self.role == "device":
-                    ready.set()
             return handler(paho, userdata, flags, reason, properties)
 
-        def subscribed(paho, userdata, mid, reasons, properties):
-            if reasons and all(not reason.is_failure for reason in reasons):
-                record("successful_suback")
-                ready.set()
-            if suback is not None:
-                suback(paho, userdata, mid, reasons, properties)
+        def subscriptions_ready():
+            record("successful_suback")
+            ready.set()
 
-        ctx.wrap_socket, client.on_connect, client.on_subscribe = wrap_socket, accepted, subscribed
+        ctx.wrap_socket, client.on_connect = wrap_socket, accepted
+        observe_required_suback(node, subscriptions_ready)
         record("tcp_start")
         try:
             connect(timeout=6)

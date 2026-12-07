@@ -1,8 +1,8 @@
 """A device on the broker (Master §10.4, §10.5, §9.4, §9.8, §8.9; IMPLEMENTATION-ROADMAP §11).
 
   * MQTT 5, clean_start = false with the class Session Expiry: the broker keeps subscriptions and queues QoS 1
-    CONTROL while the device sleeps, so a wake needs no SUBSCRIBE (§10.4); Maximum Packet Size = class max_packet
-    (§10.2); keep-alive from the class; Last Will "offline" on the status topic.
+    CONTROL while the device sleeps. Each connection confirms the required filters at QoS 1. The class supplies
+    Maximum Packet Size (§10.2) and keep-alive. The Last Will is "offline" on the status topic.
   * Establishment: 1-RTT resume when the ticket allows, else a full handshake. On a timeout the IDENTICAL CH/RH
     is resent (S5); a refused resume is never answered (E49), so the device falls back to a full handshake.
     DF carries the outbox (I-19); NT/FIN acknowledges it; recovery reports are sent afterwards (§13.7).
@@ -37,19 +37,16 @@ from typing import Callable, Optional
 import paho.mqtt.client as mqtt
 from paho.mqtt.packettypes import PacketTypes
 from paho.mqtt.properties import Properties
+from paho.mqtt.subscribeoptions import SubscribeOptions
 
 from ..commands.zones import ZoneKeyMissing
-from ..e2e.envelopes import df_alert_limit, verify_alert_ack, zone_sync
+from ..e2e.envelopes import df_alert_limit, require_tier, verify_alert_ack, zone_sync
 from ..errors import EnvelopeError, HandshakeError, PqgridError, ReplayError
 from ..policy.model import Tier
 from ..suite.rand import random_bytes
 from ..wire import dec, peek_tag, r64
 from . import topics
 from .guard import BoundedLog, guarded
-
-
-class TransportError(PqgridError):
-    pass
 
 
 SETPOINT_ACK_EVERY_S = 30.0      # E-3 (§13.5): the cumulative SETPOINT ACK interval; a transport default
@@ -61,7 +58,7 @@ QUEUE_HEADROOM = 64              # paho's queue = the most outbox entries the cl
 UNACKED_TRACKED = 256            # bound on the QoS 1 publishes tracked for that wait
 
 
-from .client import ResumingClient as _Client
+from .client import ResumingClient as _Client, Subscriptions, TransportError
 from ..persistence.tls_cache import FlashTLSCache, MemoryTLSCache
 
 
@@ -98,13 +95,13 @@ class DeviceMqtt:
         self.c.on_message = guarded(self, "message", self._on_message, self.errors, self.internal_errors)
         self.c.on_disconnect = guarded(self, "disconnect", self._on_disc, self.errors, self.internal_errors)
         self.c.on_subscribe = guarded(self, "subscribe", self._on_suback, self.errors, self.internal_errors)
-        self._sub_pending: dict[int, list[str]] = {}          # SUBSCRIBE mid → topics (paho thread only)
-        self.subscribed: set[str] = set()                     # granted by the broker (SUBACK)
+        self._subscriptions = Subscriptions(self.errors)
+        self.connected, self.subscribed = self._subscriptions.ready, self._subscriptions.granted
         self._props = Properties(PacketTypes.CONNECT)
         self._props.SessionExpiryInterval = prof.session_expiry_s
         self._props.MaximumPacketSize = prof.max_packet
         self.lock = threading.RLock()
-        self.connected, self.resync_requested = threading.Event(), threading.Event()
+        self.resync_requested = threading.Event()
         self.session_present = False
         self._replies: "queue.Queue[bytes]" = queue.Queue()
         self._live: dict[int, bytes] = {}                    # msg_seq → alert_id of alerts sent in this session
@@ -157,11 +154,10 @@ class DeviceMqtt:
             self._queue_bound = self._queue_cap()               # only on a closed connection (it raises otherwise),
         except RuntimeError:                                    # so a new policy's bound applies from here
             pass
-        self.connected.clear()
+        self._subscriptions.reset()
         self.c.connect(self.host, self.port, keepalive=prof.keepalive_s, clean_start=False, properties=self._props)
         self.c.loop_start()
-        if not self.connected.wait(timeout):
-            raise TransportError("no CONNACK")
+        self._subscriptions.wait(self.c, timeout)
         self._declared = want                                 # what the broker now enforces for this connection
         sock = self.c.socket()
         self.c.tls_session = getattr(sock, "session", None)  # diagnostic; durable cache drives TLS recovery
@@ -187,7 +183,7 @@ class DeviceMqtt:
 
     def _reconnect_step(self) -> bool:
         """§10.5 across main-loop ticks (final remediation): before every (re)connect a full-jitter delay whose
-        window doubles with each consecutive failure, up to the class cap; a successful CONNACK resets it. The
+        window doubles with each consecutive failure, up to the class cap; a fully subscribed connection resets it. The
         state lives here, not in one call, so it keeps growing across ticks; the loop never sleeps in it.
         Returns True when connected."""
         if self.connected.is_set():
@@ -256,39 +252,34 @@ class DeviceMqtt:
         return all(i.is_published() for i in pending)
 
     def _on_connect(self, client, userdata, flags, rc, props):
+        self._subscriptions.reset()
         if rc.is_failure:
-            self.connected.clear()
-            self.errors.append(f"MQTT CONNECT refused: {rc}")
+            self._subscriptions.refused(f"MQTT CONNECT refused: {rc}")
             return
         self.session_present = bool(flags.session_present)
-        if not self.session_present:                         # first connect, or the broker lost the session
-            subs = [(topics.hs_down(self.did), 1), (topics.control(self.cls, self.did), 1)]
-            self._dr_topics = {topics.dr_event(z, self.d.profile.aead) for z in self._zones}
-            subs += [(t, 1) for t in sorted(self._dr_topics)]
-            self._subscribe(subs)
-        client.publish(topics.status(self.cls, self.did), b"online", qos=1)   # E52: the utility counts these
-        if self.fota is not None and not self._fota_subscribed:
-            # After every boot: retained manifests, and the chunks of any download that survived in flash (E-F1).
-            # Retained messages come only with a SUBSCRIBE, so a reboot must subscribe even in a kept session.
-            self._fota_subscribed = True
-            subs = [(f"pqgrid/fota/{self.cls}/+/+/manifest/+", 1)]
-            subs += [(self._chunk_topic(dl.manifest), 1) for dl in self.fota.downloads.values()]
-            self._subscribe(subs)
-        self.connected.set()
+        subs = [(topics.hs_down(self.did), 1), (topics.control(self.cls, self.did), 1)]
+        with self.lock:
+            wanted = {topics.dr_event(z, self.d.profile.aead) for z in self._zones}
+            if self.session_present and self._dr_topics - wanted:
+                client.unsubscribe(sorted(self._dr_topics - wanted))
+            self._dr_topics = wanted
+            subs.extend((topic, 1) for topic in sorted(wanted))
+            if self.fota is not None:
+                # Replay retained data on boot or a packet-limit increase. A warm reconnect only needs it
+                # for filters the broker had lost (MQTT 5 Retain Handling = 1).
+                options = SubscribeOptions(qos=1, retainHandling=int(self.session_present and self._fota_subscribed))
+                subs.append((f"pqgrid/fota/{self.cls}/+/+/manifest/+", options))
+                subs.extend((self._chunk_topic(dl.manifest), options) for dl in self.fota.downloads.values())
+        self._subscriptions.subscribe(client, subs, required=True)
 
     def _subscribe(self, subs: list[tuple[str, int]]) -> None:
         """Called on paho's thread only, so the SUBACK cannot be handled before the mid is recorded."""
-        _, mid = self.c.subscribe(subs)
-        self._sub_pending[mid] = [t for t, _ in subs]
+        self._subscriptions.subscribe(self.c, subs)
 
     def _on_suback(self, client, userdata, mid, reason_codes, props):
-        """A subscription the broker refuses (e.g. an ACL not yet updated) would silently cut the device off from
-        its DR events: record it."""
-        for topic, rc in zip(self._sub_pending.pop(mid, []), reason_codes):
-            if rc.is_failure:
-                self.errors.append(f"subscription refused: {topic}: {rc}")
-            else:
-                self.subscribed.add(topic)
+        if self._subscriptions.acknowledge(mid, reason_codes):
+            self._fota_subscribed = self.fota is not None
+            client.publish(topics.status(self.cls, self.did), b"online", qos=1)
 
     def _chunk_topic(self, m) -> str:
         from ..fota.artifact import TYPE_NAMES
@@ -299,7 +290,7 @@ class DeviceMqtt:
         self._publish(topics.fota_request(self.cls, self.did), b"")
 
     def _on_disc(self, client, userdata, flags, rc, props):
-        self.connected.clear()
+        self._subscriptions.disconnected()
 
     def _publish(self, topic: str, payload: bytes) -> None:
         info = self.c.publish(topic, payload, qos=1)
@@ -340,7 +331,7 @@ class DeviceMqtt:
                     continue
                 raise TransportError("no answer to the client hello")
             with self.lock:
-                sent = self.outbox.queued()[:df_alert_limit(d.profile.max_packet)]   # the reply must fit
+                sent = self._pending_alerts()[:df_alert_limit(d.profile.max_packet)]   # the reply must fit
                 df = d.finished(sent)
             acked = self._exchange(df, d.on_final)
             if acked is None:
@@ -350,7 +341,7 @@ class DeviceMqtt:
                 self._live.clear()
                 reports = self.proc.recover()                 # INTERRUPTED / re-applied commands (§13.7)
                 in_df = {aid for _, aid, _ in sent}
-                for topic, aid, payload in self.outbox.queued():
+                for topic, aid, payload in self._pending_alerts():
                     if aid not in in_df:                      # what did not fit in DF goes live now
                         self._send_live(topic, aid, payload)
             for r in reports:
@@ -474,11 +465,19 @@ class DeviceMqtt:
     def send_alert(self, kind: bytes, payload: bytes) -> bytes:
         """Durable in the outbox first; sent now if the session is confirmed, otherwise inside the next DF."""
         with self.lock:
+            topic = topics.alert(self.cls, self.did)
+            require_tier(self.d.policy, topic, Tier.ALERT)
             aid = random_bytes(16)
             self.outbox.add(aid, payload, kind)
             if self.d.session is not None and self.d.confirmed and not self.d.end_expired_chain():
-                self._send_live(topics.alert(self.cls, self.did), aid, payload)
+                self._send_live(topic, aid, payload)
             return aid
+
+    def _pending_alerts(self):
+        """An alert queued under an earlier policy stays durable until its topic permits delivery."""
+        if self.d.policy.tier(topics.alert(self.cls, self.did)) is Tier.ALERT:
+            return self.outbox.queued()
+        return []
 
     def _send_live(self, topic: str, aid: bytes, payload: bytes) -> None:
         env = self.d.seal_alert(topic, aid, payload)

@@ -1,9 +1,8 @@
 """Real TLS resumption after both TLS context and E2E RAM are discarded."""
 from harness import plant, broker, requires_broker
 from pqgrid.persistence.tls_cache import FlashTLSCache, SqlTLSCache
-from pqgrid.wire import dec
 from pqgrid.wire import enc, u64
-from pqgrid.mqtt.tls import FULL_AUTH_MAX_S
+from pqgrid.mqtt.tls import CACHE_HEADER, FULL_AUTH_MAX_S
 import pytest
 
 pytestmark = requires_broker
@@ -43,7 +42,7 @@ def test_corrupted_tls_cache_falls_back_to_full_hybrid_tls(plant):
     assert d.mq.c.socket().get_group_name() == "X25519MLKEM768"
 
 
-@pytest.mark.parametrize("invalid", ["expired", "chain_age", "binding", "der_trailing"])
+@pytest.mark.parametrize("invalid", ["expired", "chain_age", "binding", "der_trailing", "legacy"])
 def test_invalid_persisted_tls_authority_requires_full_hybrid_tls(plant, invalid):
     d = plant.add(b"der-0001", "der_ctrl")
     plant.publish_acl()
@@ -52,17 +51,22 @@ def test_invalid_persisted_tls_authority_requires_full_hybrid_tls(plant, invalid
     d.mq.establish()
     d.mq.disconnect()
     cache = FlashTLSCache(d.d.flash)
-    binding, full, exp, der = dec(cache.load(), 4)
+    raw = cache.load()
+    binding, full, exp, not_before, not_after = CACHE_HEADER.unpack_from(raw)
+    der = raw[CACHE_HEADER.size:]
     now = d.d.now()
     if invalid == "expired":
-        exp = u64(now)
+        exp = now
     elif invalid == "chain_age":
-        full, exp = u64(now - FULL_AUTH_MAX_S), u64(now + 3600)
+        full, exp = now - FULL_AUTH_MAX_S, now + 3600
     elif invalid == "binding":
         binding = bytes([binding[0] ^ 1]) + binding[1:]
-    else:
+    elif invalid == "der_trailing":
         der += b"trailing"
-    cache.save(enc([binding, full, exp, der]))
+    if invalid == "legacy":  # pre-date-check credential: fall back once, even with a current binding
+        cache.save(enc([binding, u64(full), u64(exp), der]))
+    else:
+        cache.save(CACHE_HEADER.pack(binding, full, exp, not_before, not_after) + der)
     plant.boot(d)
     d.mq.connect()
     assert not d.mq.tls_resumed()

@@ -13,10 +13,10 @@ import copy
 from dataclasses import dataclass, replace
 from typing import Callable, Optional
 
-from ..e2e.envelopes import control_topic, seal_control, status_sid, verify_status_ack
+from ..e2e.envelopes import control_topic, require_tier, seal_control, status_sid, verify_status_ack
 from ..e2e.session import Session
 from ..errors import CommandError, EnvelopeError, PolicyError, WireError
-from ..policy.model import CmdType
+from ..policy.model import CmdType, Tier
 from ..suite.kdf import ct_eq
 from ..suite.rand import random_bytes
 from ..suite.sig import mldsa_sign, mldsa_verify
@@ -131,7 +131,9 @@ class CommandService:
         prof = self.class_profile(device_id)
         if ctype is not None and not (prof.unicast_control and ctype in prof.cmd_types):
             raise CommandError(f"class {prof.name} does not accept {ctype.value} (E32)")
-        return control_topic(prof.name, device_id)
+        topic = control_topic(prof.name, device_id)
+        require_tier(self.u.policy, topic, Tier.CONTROL)
+        return topic
 
     def _live(self, device_id: bytes) -> Session:
         s = self.u.current_session(device_id)

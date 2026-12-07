@@ -46,9 +46,13 @@ def alert_topic(dclass: str, device_id: bytes) -> str:
     return f"grid/{dclass}/{device_id.decode()}/alert"
 
 
+def require_tier(policy, topic: str, expected: Tier) -> None:
+    if policy.tier(topic) is not expected:
+        raise EnvelopeError(f"topic is not {expected.name} tier under the installed policy")
+
+
 def _check_alert_topic(policy, topic: str, s: Session) -> None:
-    if policy.tier(topic) is not Tier.ALERT:
-        raise EnvelopeError("topic is not ALERT tier under the installed policy")
+    require_tier(policy, topic, Tier.ALERT)
     parts = topic.split("/")
     if len(parts) != 4 or parts[0] != "grid" or parts[3] != "alert":
         raise EnvelopeError("not an alert topic")
@@ -147,8 +151,7 @@ def control_topic(dclass: str, device_id: bytes) -> str:
 
 
 def _check_control_topic(policy, topic: str, s: Session) -> None:
-    if policy.tier(topic) is not Tier.CONTROL:
-        raise EnvelopeError("topic is not CONTROL tier under the installed policy")
+    require_tier(policy, topic, Tier.CONTROL)
     parts = topic.split("/")
     if len(parts) != 4 or parts[0] != "grid" or parts[3] != "control":
         raise EnvelopeError("not a unicast control topic")

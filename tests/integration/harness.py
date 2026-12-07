@@ -70,7 +70,7 @@ def wait_for(cond, timeout: float = 10.0, step: float = 0.02) -> bool:
 
 
 class Broker:
-    def __init__(self, tmp):
+    def __init__(self, tmp, *, not_before=None, not_after=None):
         self.dir = str(tmp)
         os.makedirs(f"{self.dir}/pki", exist_ok=True)
         os.makedirs(f"{self.dir}/db", exist_ok=True)
@@ -80,7 +80,8 @@ class Broker:
         self.trust_bundle = f"{P}/ca-bundle.crt"             # what the broker and the utility trust during it
         with open(self.trust_bundle, "w") as f:
             f.write(open(self.ca.crt).read() + open(self.ca_next.crt).read())
-        self.cert = pki.issue(self.ca, P, "broker", "broker", "serverAuth", san="DNS:localhost,IP:127.0.0.1")
+        self.cert = pki.issue(self.ca, P, "broker", "broker", "serverAuth", san="DNS:localhost,IP:127.0.0.1",
+                              not_before=not_before, not_after=not_after)
         self.future = pki.issue(self.ca, P, "broker-future", "broker", "serverAuth", san="DNS:localhost",
                                 not_before="20400101000000Z", not_after="20410101000000Z")
         self.utility = pki.issue(self.ca, P, "utility", "utility", "clientAuth")

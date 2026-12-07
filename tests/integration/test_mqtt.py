@@ -6,15 +6,18 @@ import dataclasses
 import os
 import ssl
 import socket
+from datetime import datetime, timedelta, timezone
 from threading import Event
+from types import SimpleNamespace
 
 import pytest
 
-from harness import broker, plant, requires_broker, wait_for          # noqa: F401  (fixtures)
+from harness import Broker, broker, plant, requires_broker, wait_for          # noqa: F401  (fixtures)
 from pqgrid.e2e.handshake import StoredTicket
 from pqgrid.mqtt import pki, topics, tls
 from pqgrid.errors import CommandError
 from pqgrid.mqtt.device_node import TransportError
+from pqgrid.persistence.tls_cache import MemoryTLSCache
 from pqgrid.suite.aead import AeadAlg
 from pqgrid.wire import peek_tag
 
@@ -70,7 +73,7 @@ def test_lifecycle_over_the_broker(plant):
     seq2 = plant.u.command(D1, b"CLOSE BREAKER 3", 300)                        # queues QoS 1 CONTROL
     assert plant.u.flush()                                                     # stored by the broker
     der.mq.connect()
-    assert der.mq.session_present                                             # no SUBSCRIBE on wake (§10.4)
+    assert der.mq.session_present
     assert wait_for(lambda: plant.node.commands.outcome(D1, seq2) == b"OK")
     assert der.applied == [b"CURTAIL 50%", b"CLOSE BREAKER 3"]
 
@@ -150,7 +153,7 @@ def test_N5_broker_restart_keeps_the_persistent_session_and_its_queue(plant, bro
     seq = plant.u.command(D1, b"TRIP", 600)                                    # queued for the sleeping device
     assert plant.u.flush()                                                     # PUBACK: the broker has it
     broker.restart()                                                           # persistence true
-    assert wait_for(lambda: plant.u.c.is_connected(), 15)                      # paho reconnects the utility
+    assert plant.u.connected.wait(15)                                         # the utility's required SUBACK
     der.mq.connect()
     assert der.mq.session_present
     assert wait_for(lambda: plant.node.commands.outcome(D1, seq) == b"OK", 15)
@@ -192,12 +195,12 @@ def test_N3_T7_only_hybrid_tls13_is_accepted(broker):
         assert f"Ciphersuite: {suite}" in broker.s_client("-ciphersuites", suite)
 
 
-def _tls_connect(ctx, port):
-    s = ctx.wrap_socket(socket.create_connection(("127.0.0.1", port), 5), server_hostname="localhost")
-    s.sendall(b"\x10\x14\x00\x04MQTT\x04\x02\x00\x3c\x00\x08tls-test")
-    ok = s.recv(4)
-    s.close()
-    return ok
+def _tls_connect(ctx, port, *, resumed=None):
+    with ctx.wrap_socket(socket.create_connection(("127.0.0.1", port), 5), server_hostname="localhost") as s:
+        if resumed is not None:
+            assert s.session_reused is resumed
+        s.sendall(b"\x10\x14\x00\x04MQTT\x04\x02\x00\x3c\x00\x08tls-test")
+        return s.recv(4)
 
 
 def _tls_refused(ctx, port):
@@ -212,20 +215,91 @@ def _tls_refused(ctx, port):
         s.close()
 
 
-def test_T4_device_tls_ignores_certificate_time_but_not_the_chain(broker, tmp_path):
+def broker_tls_context(broker, role, tmp_path, cert=None):
+    if role == "utility":
+        identity = cert or broker.utility
+        return tls.utility_context([broker.trust_bundle], identity.crt, identity.key)
+    dev = cert or pki.device_cert(broker.ca, str(tmp_path), b"der-0009")
+    if role == "device-files":
+        return broker.device_ctx(dev)
+    policy = SimpleNamespace(ca_set=(broker.ca_der(broker.ca),))
+    return tls.device_context_from_policy(policy, dev.crt, dev.key)
+
+
+def cert_date(when):
+    return when.strftime("%Y%m%d%H%M%SZ")
+
+
+@pytest.mark.parametrize("role", ["device-files", "device-policy", "utility"])
+@pytest.mark.parametrize("before,after,error", [(-1, 1, None), (-2, -1, "expired"), (1, 2, "not yet valid")],
+                         ids=["valid", "expired", "not-yet-valid"])
+def test_broker_certificate_dates_use_host_clock(tmp_path, role, before, after, error):
+    now = datetime.now(timezone.utc)
+    b = Broker(tmp_path / "broker", not_before=cert_date(now + timedelta(days=before)),
+               not_after=cert_date(now + timedelta(days=after)))
+    try:
+        ctx = broker_tls_context(b, role, tmp_path)
+        ctx.clock = lambda: 1    # protocol/ticket clock must not set certificate verification time
+        if error:
+            with pytest.raises(ssl.SSLCertVerificationError, match=error):
+                _tls_connect(ctx, b.port)
+        else:
+            assert _tls_connect(ctx, b.port) == b"\x20\x02\x00\x00"
+    finally:
+        b.stop()
+
+
+@pytest.mark.parametrize("role", ["device-policy", "utility"])
+@pytest.mark.parametrize("expires", ["broker", "client"])
+def test_cached_tls_sessions_cannot_outlive_certificate(tmp_path, role, expires):
+    now = datetime.now(timezone.utc)
+    expiry = (now + timedelta(seconds=8)).replace(microsecond=0)
+    dates = dict(not_before=cert_date(now - timedelta(days=1)), not_after=cert_date(expiry))
+    b = Broker(tmp_path / "broker", **(dates if expires == "broker" else {}))
+    try:
+        cert = None
+        if expires == "client":
+            identity = "utility" if role == "utility" else "der-0009"
+            cert = pki.issue(b.ca, str(tmp_path), "short-lived", identity, "clientAuth", **dates)
+        ctx = broker_tls_context(b, role, tmp_path, cert)
+        ctx.cache = MemoryTLSCache()
+        ctx.clock = lambda: 1
+        assert _tls_connect(ctx, b.port, resumed=False) == b"\x20\x02\x00\x00" and ctx.cache.load()
+        assert _tls_connect(ctx, b.port, resumed=True) == b"\x20\x02\x00\x00"
+        # X.509 times have one-second resolution. The entire notAfter second must have elapsed.
+        assert wait_for(lambda: datetime.now(timezone.utc) >= expiry + timedelta(seconds=1), 11)
+        if expires == "broker":
+            with pytest.raises(ssl.SSLCertVerificationError, match="expired"):
+                _tls_connect(ctx, b.port)
+        else:
+            with pytest.raises(ssl.SSLError, match="ALERT_CERTIFICATE_EXPIRED"):
+                _tls_refused(ctx, b.port)
+    finally:
+        b.stop()
+
+
+def test_T4_untrusted_chain_is_refused(broker, tmp_path):
     dev = pki.device_cert(broker.ca, str(tmp_path), b"der-0009")
-    with pytest.raises(ssl.SSLCertVerificationError, match="not yet valid"):
-        _tls_connect(tls.utility_context([broker.ca.crt], dev.crt, dev.key), broker.port_future)
-    assert _tls_connect(broker.device_ctx(dev), broker.port_future)            # dates ignored (§8.8)
     other_ca = pki.make_ca(str(tmp_path), "rogue-ca")
     with pytest.raises(ssl.SSLCertVerificationError):                           # chain still verified
         _tls_connect(tls.device_context([other_ca.crt], dev.crt, dev.key), broker.port)
-    expired = pki.issue(broker.ca, str(tmp_path), "old", "der-0010", "clientAuth",
-                        not_before="20200101000000Z", not_after="20210101000000Z")
-    assert _tls_connect(broker.device_ctx(dev), broker.port)                   # the broker is reachable …
+
+
+@pytest.mark.parametrize("role,identity", [("device", "der-0010"), ("utility", "utility")])
+@pytest.mark.parametrize("before,after,valid", [(-1, 1, True), (-2, -1, False), (1, 2, False)],
+                         ids=["valid", "expired", "not-yet-valid"])
+def test_broker_checks_client_certificate_dates(broker, tmp_path, role, identity, before, after, valid):
+    now = datetime.now(timezone.utc)
+    cert = pki.issue(broker.ca, str(tmp_path), role, identity, "clientAuth",
+                     not_before=cert_date(now + timedelta(days=before)), not_after=cert_date(now + timedelta(days=after)))
+    context = tls.device_context if role == "device" else tls.utility_context
+    ctx = context([broker.ca.crt], cert.crt, cert.key)
+    if valid:
+        assert _tls_connect(ctx, broker.port) == b"\x20\x02\x00\x00"
+        return
     failures = open(broker.log).read().count("certificate verify failed")
-    with pytest.raises(ssl.SSLError, match="(?:SSLV3|TLS)_ALERT_CERTIFICATE_EXPIRED"):  # … and refuses an expired cert
-        _tls_refused(broker.device_ctx(expired), broker.port)
+    with pytest.raises(ssl.SSLError, match="ALERT_(CERTIFICATE_EXPIRED|BAD_CERTIFICATE)"):
+        _tls_refused(ctx, broker.port)
     assert wait_for(lambda: open(broker.log).read().count("certificate verify failed") == failures + 1, 5)
 
 

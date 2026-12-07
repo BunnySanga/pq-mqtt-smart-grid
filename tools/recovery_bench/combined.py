@@ -37,7 +37,7 @@ from pqgrid.wire import peek_tag
 
 from .e2e import DEVICE_CLASS, DID, flash_counts
 from .evidence import collect
-from .tls import GROUPS, ObservedCache
+from .tls import GROUPS, ObservedCache, observe_required_suback
 from .resources import Sampler
 
 MODES = {"A": (False, False), "B": (True, False), "C": (False, True), "D": (True, True)}
@@ -232,7 +232,7 @@ class Runtime:
 
     def observe_transport(self, ctx):
         wrap = ctx.wrap_socket
-        connack, suback = self.mq.c.on_connect, self.mq.c.on_subscribe
+        connack = self.mq.c.on_connect
 
         def wrap_socket(*args, **kwargs):
             self.mark("tcp_connected")
@@ -250,19 +250,14 @@ class Runtime:
         def accepted(paho, userdata, flags, reason, props):
             if not reason.is_failure:
                 self.mark("mqtt_connack")
-                if self.role == "device" and flags.session_present:
-                    self.mark("required_subscriptions_ready", retained=True)
-                    self.ready.set()
             connack(paho, userdata, flags, reason, props)
 
-        def subscribed(paho, userdata, mid, reasons, props):
-            if suback is not None:
-                suback(paho, userdata, mid, reasons, props)
-            if reasons and all(not reason.is_failure for reason in reasons):
-                self.mark("required_subscriptions_ready", retained=False)
-                self.ready.set()
+        def subscriptions_ready():
+            self.mark("required_subscriptions_ready", retained=False)
+            self.ready.set()
 
-        ctx.wrap_socket, self.mq.c.on_connect, self.mq.c.on_subscribe = wrap_socket, accepted, subscribed
+        ctx.wrap_socket, self.mq.c.on_connect = wrap_socket, accepted
+        observe_required_suback(self.mq, subscriptions_ready)
 
     def connect(self):
         self.ready.clear()
