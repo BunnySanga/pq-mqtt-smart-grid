@@ -16,8 +16,7 @@ from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
 from pqgrid.commands.codec import (Command, Grant, Setpoint, ZoneKey, bcast_signed_input, cmd_signed_input, decode,
                                    encode, grant_signed_input)
 from pqgrid.fota.artifact import FIRMWARE, Manifest, decode_manifest
-from pqgrid.pasr.stek import StekTable
-from pqgrid.pasr.tickets import Ticket, seal_ticket
+from pqgrid.pasr.tickets import Ticket
 from pqgrid.policy import ClassProfile, Policy, Profile, Reconnect, ResumeMode, Rule, Tier, decode_policy, encode_policy
 from pqgrid.suite.aead import AeadAlg
 from pqgrid.suite.hkem import HybridKeyPair, decaps
@@ -113,27 +112,12 @@ def test_setpoint_and_zonekey_fixtures():
 
 
 # ================================================================================================ ticket (§14.3)
-def test_ticket_plaintext_and_blob_layout_opened_with_an_independent_cipher():
-    stek = StekTable()
-    now = 1_790_000_000
-    t = Ticket(bytes(range(16)), b"der-0001", "der_ctrl", b"nitk-grid|\x00\x00\x00\x01", 1, ResumeMode.PSK_KEM,
-               now, now + 86400, now + 604800, bytes(range(100, 132)))
-    blob = seal_ticket(stek, t, now)
-    k = stek.current(now)
-    head = b"\x01" + k.kid.to_bytes(2, "big")                                 # version ‖ kid
-    assert blob[:3] == head
-    pt = ChaCha20Poly1305(k.key).decrypt(blob[3:15], blob[15:], head)         # AAD = head
-    assert pt == bytes.fromhex(
-        "00000010" + bytes(range(16)).hex() +     # ticket_id (16 B)
-        "00000008" "6465722d30303031"             # device_id "der-0001"
-        "00000008" "6465725f6374726c"             # class "der_ctrl"
-        "0000000e" "6e69746b2d677269647c00000001"  # POLICY_INFO "nitk-grid|" ‖ u32 version 1
-        "00000008" "0000000000000001"             # u64 fw_version 1
-        "00000007" "50534b5f4b454d"               # resume_mode "PSK_KEM"
-        "00000008" + now.to_bytes(8, "big").hex() +              # u64 issued_at
-        "00000008" + (now + 86400).to_bytes(8, "big").hex() +    # u64 expires_at
-        "00000008" + (now + 604800).to_bytes(8, "big").hex() +   # u64 chain_expires_at
-        "00000020" + bytes(range(100, 132)).hex())               # psk (32 B)
+def test_stateful_handle_wire_layout(world):
+    d = world.device(b"meter-0001", "smart_meter")
+    world.full(d)
+    assert d.ticket.blob == bytes([2]) + d.ticket.ticket_id
+    assert len(d.ticket.blob) == 17
+
 
 
 # =========================================================================================== FOTA manifest (§15)

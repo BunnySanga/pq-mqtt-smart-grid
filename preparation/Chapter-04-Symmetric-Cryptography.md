@@ -1,5 +1,11 @@
 # Chapter 4: Symmetric Cryptography
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can explain the tools that protect every message **after** the
 handshake:
 
@@ -17,12 +23,12 @@ alert add only 73 bytes?"). Once you finish this chapter, the answer will be obv
 collected in the word list at the end.
 
 **Where the facts come from:** the design document BalaMP-Master.md (§6.5–§6.8, §7.8–§7.11, §9.5–§9.7) and the code:
-[pqgrid/suite/aead.py](<../objective 1/pqgrid/suite/aead.py>),
-[pqgrid/suite/kdf.py](<../objective 1/pqgrid/suite/kdf.py>),
-[pqgrid/e2e/keys.py](<../objective 1/pqgrid/e2e/keys.py>),
-[pqgrid/e2e/replay.py](<../objective 1/pqgrid/e2e/replay.py>),
-[pqgrid/e2e/envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>) and
-[pqgrid/wire.py](<../objective 1/pqgrid/wire.py>).
+[pqgrid/suite/aead.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/aead.py>),
+[pqgrid/suite/kdf.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/kdf.py>),
+[pqgrid/e2e/keys.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/keys.py>),
+[pqgrid/e2e/replay.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/replay.py>),
+[pqgrid/e2e/envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>) and
+[pqgrid/wire.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/wire.py>).
 
 ---
 
@@ -111,7 +117,7 @@ simply compute the new fingerprint. A hash is a building block, not a seal.
 | SHA-256 | The handshake **transcript** hash; the "associated data" of every envelope (§4.6); inside HKDF and HMAC; inside SLH-DSA | Standard, fast, often in hardware |
 | SHA3-256 | The X-Wing combiner of our hybrid key exchange (Chapter 6); inside ML-KEM | Already needed by ML-KEM, so it costs no extra code |
 
-**A detail in our code.** Our helper `h(*parts)` ([kdf.py](<../objective 1/pqgrid/suite/kdf.py>)) hashes several
+**A detail in our code.** Our helper `h(*parts)` ([kdf.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/kdf.py>)) hashes several
 parts, and puts each part's 4-byte length in front of it. Why? Without lengths, the parts `"ab"` + `"c"` and `"a"` +
 `"bc"` would give the same bytes, `abc`, and so the same fingerprint. With lengths they never can. An attacker cannot
 move bytes from one field into the next and keep the same fingerprint.
@@ -191,7 +197,7 @@ exactly. The TLS hop uses the library's default suite, AES-256-GCM, because Pyth
 
 ### How we use the associated data: binding an envelope to its place
 
-Every ALERT is sealed with this associated data ([envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>),
+Every ALERT is sealed with this associated data ([envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>),
 `seal_alert`):
 
 ```
@@ -222,7 +228,7 @@ both secrecy and the tamper seal.
 ### Our nonces are counters, worked out and never sent
 
 For ALERT and CONTROL envelopes, the 12-byte nonce is built from the message number
-([aead.py](<../objective 1/pqgrid/suite/aead.py>), `counter_nonce`):
+([aead.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/aead.py>), `counter_nonce`):
 
 ```
  nonce = direction (1 B) ‖ 0x00 0x00 0x00 (3 B) ‖ msg_seq (8 B, big-endian)      = 12 B
@@ -272,7 +278,7 @@ come from the same blank, but none of them opens another's lock.
 
 ### The keys of one end-to-end session
 
-From [keys.py](<../objective 1/pqgrid/e2e/keys.py>) (labels are the exact texts in the code):
+From [keys.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/keys.py>) (labels are the exact texts in the code):
 
 | Key | Made from | Label | Used for |
 |---|---|---|---|
@@ -303,7 +309,7 @@ accepted in this session and direction, and refuses anything not higher.
 
 ### The two-phase check
 
-The order of the steps matters ([replay.py](<../objective 1/pqgrid/e2e/replay.py>), used in `open_alert` and
+The order of the steps matters ([replay.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/replay.py>), used in `open_alert` and
 `open_control`):
 
 ```
@@ -329,7 +335,7 @@ number. Picture a ticket inspector who stamps a ticket only after checking that 
 ## 4.10 The length-prefixed encoding
 
 Every protocol message in our build, from the handshake to the policy, is encoded the same way
-([wire.py](<../objective 1/pqgrid/wire.py>)):
+([wire.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/wire.py>)):
 
 ```
  field = length (4 bytes, big-endian) ‖ the field's bytes
@@ -375,7 +381,7 @@ keys are paid **once**, in the handshake.
 
 ### The ALERT envelope: 73 bytes on top of the content
 
-For a 64-byte alert the envelope is 137 B [DOCKER]. Its format ([envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>)):
+For a 64-byte alert the envelope is 137 B [DOCKER]. Its format ([envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>)):
 
 ```
  ALERT = enc[ 0x02, sid, msg_seq, AEAD( enc[alert_id, payload] ) ]
@@ -491,13 +497,13 @@ symmetric cryptography is never the slow part: Chapter 2 showed that for battery
 
 | What | Where |
 |---|---|
-| AES-256-GCM / ChaCha20-Poly1305, the counter nonce | [pqgrid/suite/aead.py](<../objective 1/pqgrid/suite/aead.py>) |
-| SHA-256 with length prefixes `h()`, HKDF, HMAC, constant-time compare, SHA3-256 | [pqgrid/suite/kdf.py](<../objective 1/pqgrid/suite/kdf.py>) |
-| The session's key schedule and labels | [pqgrid/e2e/keys.py](<../objective 1/pqgrid/e2e/keys.py>) |
-| Per-session keys and message counters (RAM only) | [pqgrid/e2e/session.py](<../objective 1/pqgrid/e2e/session.py>) |
-| The two-phase replay guard | [pqgrid/e2e/replay.py](<../objective 1/pqgrid/e2e/replay.py>) |
-| ALERT, CONTROL, ACK, STATUS and ZONESYNC envelopes | [pqgrid/e2e/envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>) |
-| The strict length-prefixed encoding | [pqgrid/wire.py](<../objective 1/pqgrid/wire.py>) |
+| AES-256-GCM / ChaCha20-Poly1305, the counter nonce | [pqgrid/suite/aead.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/aead.py>) |
+| SHA-256 with length prefixes `h()`, HKDF, HMAC, constant-time compare, SHA3-256 | [pqgrid/suite/kdf.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/kdf.py>) |
+| The session's key schedule and labels | [pqgrid/e2e/keys.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/keys.py>) |
+| Per-session keys and message counters (RAM only) | [pqgrid/e2e/session.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/session.py>) |
+| The two-phase replay guard | [pqgrid/e2e/replay.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/replay.py>) |
+| ALERT, CONTROL, ACK, STATUS and ZONESYNC envelopes | [pqgrid/e2e/envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>) |
+| The strict length-prefixed encoding | [pqgrid/wire.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/wire.py>) |
 
 The AEADs, HKDF-Expand and HMAC come from the Python `cryptography` library (version 50.0.1) and Python's standard
 library; we did not write any cipher ourselves. Never writing your own cipher is itself a security rule.

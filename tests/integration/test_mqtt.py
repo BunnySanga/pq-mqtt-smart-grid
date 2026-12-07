@@ -6,6 +6,7 @@ import dataclasses
 import os
 import ssl
 import socket
+from threading import Event
 
 import pytest
 
@@ -15,6 +16,7 @@ from pqgrid.mqtt import pki, topics, tls
 from pqgrid.errors import CommandError
 from pqgrid.mqtt.device_node import TransportError
 from pqgrid.suite.aead import AeadAlg
+from pqgrid.wire import peek_tag
 
 pytestmark = requires_broker
 D1, D2, M1, C2 = b"der-0001", b"der-0002", b"meter-0001", b"c2-0001"
@@ -78,6 +80,56 @@ def test_lifecycle_over_the_broker(plant):
 
 
 # ================================================================================ restarts (E-P2, N5)
+def test_durable_alerts_over_broker_live_full_and_resumed(plant, monkeypatch):
+    dev = plant.add(D1, "der_ctrl")
+    online(plant)
+    dev.mq.connect()
+    hellos = []
+    publish_device = dev.mq._publish
+
+    def observe_hello(topic, packet):
+        if topic == topics.hs_up(D1) and peek_tag(packet) in (b"CH", b"RH"):
+            hellos.append(peek_tag(packet))
+        publish_device(topic, packet)
+
+    monkeypatch.setattr(dev.mq, "_publish", observe_hello)
+    first = dev.mq.send_alert(b"TAMPER", b"full bundle")
+    dev.mq.establish()
+    assert not dev.outbox.queued() and set(hellos) == {b"CH"}
+    hellos.clear()
+
+    # Withhold only the end-to-end alert ACK. Mosquitto still PUBACKs the device's QoS 1 publish.
+    publish_utility = plant.u._publish
+    withheld = Event()
+
+    def withhold_ack(did, topic, packet):
+        if topic == topics.control(dev.dclass, D1) and peek_tag(packet) == b"\x05":
+            withheld.set()
+        else:
+            return publish_utility(did, topic, packet)
+
+    with monkeypatch.context() as pause:
+        pause.setattr(plant.u, "_publish", withhold_ack)
+        live = dev.mq.send_alert(b"SAG", b"live")
+        assert dev.mq.flush(5) and withheld.wait(5)
+        assert plant.node.db.alert_payload(D1, live) == b"live"
+        assert dev.outbox.queued() == [(topics.alert(dev.dclass, D1), live, b"live")]
+    with dev.mq.lock:
+        dev.mq._send_live(*dev.outbox.queued()[0])
+    assert wait_for(lambda: not dev.outbox.queued())
+    plant.restart_utility()
+    assert plant.node.db.alert_payload(D1, first) == b"full bundle"
+    assert plant.node.db.alert_payload(D1, live) == b"live"
+
+    recovered = dev.mq.send_alert(b"TAMPER", b"resumed bundle")
+    assert wait_for(lambda: dev.mq.resync_requested.is_set())
+    dev.mq.establish()
+    assert not dev.outbox.queued() and set(hellos) == {b"RH"}
+    plant.restart_utility()
+    assert plant.node.db.execute("SELECT alert_id, payload FROM alert_inbox WHERE device_id=? ORDER BY rowid",
+                                 (D1,)) == [(first, b"full bundle"), (live, b"live"), (recovered, b"resumed bundle")]
+
+
 def test_EP2_utility_restart_resync_and_outbox_over_mqtt(plant):
     der = plant.add(D1, "der_ctrl")
     online(plant, der)
@@ -172,7 +224,7 @@ def test_T4_device_tls_ignores_certificate_time_but_not_the_chain(broker, tmp_pa
                         not_before="20200101000000Z", not_after="20210101000000Z")
     assert _tls_connect(broker.device_ctx(dev), broker.port)                   # the broker is reachable …
     failures = open(broker.log).read().count("certificate verify failed")
-    with pytest.raises(ssl.SSLError, match="SSLV3_ALERT_CERTIFICATE_EXPIRED"):  # … and refuses an expired cert
+    with pytest.raises(ssl.SSLError, match="(?:SSLV3|TLS)_ALERT_CERTIFICATE_EXPIRED"):  # … and refuses an expired cert
         _tls_refused(broker.device_ctx(expired), broker.port)
     assert wait_for(lambda: open(broker.log).read().count("certificate verify failed") == failures + 1, 5)
 
@@ -263,7 +315,7 @@ def test_refused_resume_falls_back_to_a_full_handshake(plant):
     online(plant, m)
     t = m.d.ticket
     blob = bytearray(t.blob)
-    blob[20] ^= 1
+    blob[-1] ^= 1
     m.d.ticket = dataclasses.replace(t, blob=bytes(blob))                       # a ticket the utility refuses
     m.d.session, m.d.confirmed = None, False
     m.mq.reply_timeout, m.mq.tries = 0.5, 2

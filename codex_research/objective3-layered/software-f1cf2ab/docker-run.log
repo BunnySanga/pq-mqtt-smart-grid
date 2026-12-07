@@ -1,0 +1,175 @@
+Starting regression
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.1.1, pluggy-1.7.0
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+collected 743 items
+
+tests/integration/test_ca_rollover.py .                                  [  0%]
+tests/integration/test_composed_attack.py .                              [  0%]
+tests/integration/test_connect_properties.py .......                     [  1%]
+tests/integration/test_fota_mqtt.py ........                             [  2%]
+tests/integration/test_mqtt.py ........................                  [  5%]
+tests/integration/test_orchestration.py ...........                      [  6%]
+tests/integration/test_publish_outage.py ...                             [  7%]
+tests/integration/test_reprovision_mqtt.py ..                            [  7%]
+tests/integration/test_telemetry_policy_mqtt.py ..                       [  7%]
+tests/integration/test_tls_resumption.py ......                          [  8%]
+tests/security/test_adversarial_pasr_review.py .....                     [  9%]
+tests/security/test_alerts.py ..........                                 [ 10%]
+tests/security/test_anchor_lifecycle.py ....                             [ 11%]
+tests/security/test_anchors.py ......                                    [ 12%]
+tests/security/test_chain_expiry.py .....                                [ 12%]
+tests/security/test_command_persistence.py .....                         [ 13%]
+tests/security/test_control.py ......................................... [ 18%]
+..............                                                           [ 20%]
+tests/security/test_db_permissions.py .....                              [ 21%]
+tests/security/test_dr_power_loss.py ...........................         [ 25%]
+tests/security/test_flash_capacity.py ..........                         [ 26%]
+tests/security/test_fota.py ......................................       [ 31%]
+tests/security/test_fota_recovery.py .................                   [ 33%]
+tests/security/test_fuzz.py ...................                          [ 36%]
+tests/security/test_handshake.py ..............................          [ 40%]
+tests/security/test_hygiene.py .....                                     [ 41%]
+tests/security/test_key_rotation.py .............                        [ 42%]
+tests/security/test_policy_race.py ...                                   [ 43%]
+tests/security/test_reprovision.py ............                          [ 44%]
+tests/security/test_republish.py .....                                   [ 45%]
+tests/security/test_restart.py ................                          [ 47%]
+tests/security/test_restore_generation.py ....                           [ 48%]
+tests/security/test_resume.py .........................................  [ 53%]
+tests/security/test_review_flash_concurrency.py ..                       [ 54%]
+tests/security/test_revocation.py .......                                [ 55%]
+tests/security/test_revocation_authority.py ......                       [ 55%]
+tests/security/test_secret_scrub.py ......                               [ 56%]
+tests/security/test_stateful_rotation.py ..........                      [ 58%]
+tests/security/test_telemetry_policy.py .............                    [ 59%]
+tests/security/test_time_freshness.py ............                       [ 61%]
+tests/security/test_utility_publish.py ..................                [ 63%]
+tests/security/test_zone_sync.py ....                                    [ 64%]
+tests/security/test_zones_logical.py ........                            [ 65%]
+tests/unit/test_ca_trust.py .......                                      [ 66%]
+tests/unit/test_commands.py ........................                     [ 69%]
+tests/unit/test_connect_refusal.py .....                                 [ 70%]
+tests/unit/test_device_flash.py .......                                  [ 71%]
+tests/unit/test_device_loop.py .                                         [ 71%]
+tests/unit/test_device_queue.py ...                                      [ 71%]
+tests/unit/test_flash.py .........                                       [ 72%]
+tests/unit/test_identifiers.py ......................................... [ 78%]
+....                                                                     [ 79%]
+tests/unit/test_keys.py .....                                            [ 79%]
+tests/unit/test_merkle.py .............................................. [ 85%]
+                                                                         [ 85%]
+tests/unit/test_pasr.py ....                                             [ 86%]
+tests/unit/test_policy.py .........................                      [ 89%]
+tests/unit/test_recovery_metrics.py ....                                 [ 90%]
+tests/unit/test_setpoint_ack.py ....                                     [ 90%]
+tests/unit/test_sizes.py ....                                            [ 91%]
+tests/unit/test_suite.py ................                                [ 93%]
+tests/unit/test_tls_cache.py ..                                          [ 93%]
+tests/unit/test_transport_units.py ........                              [ 94%]
+tests/unit/test_utility_db.py .........                                  [ 96%]
+tests/unit/test_utility_inbox.py .....                                   [ 96%]
+tests/unit/test_utility_loop.py ..........                               [ 98%]
+tests/unit/test_vectors.py .......                                       [ 99%]
+tests/unit/test_wire.py .......                                          [100%]
+
+======================= 743 passed in 240.27s (0:04:00) ========================
+Finished regression
+Starting tls
+device-full {'success': 100, 'fallback': 0, 'failure': 0, 'timeout': 0}
+device-resumed {'success': 100, 'fallback': 0, 'failure': 0, 'timeout': 0}
+utility-full {'success': 100, 'fallback': 0, 'failure': 0, 'timeout': 0}
+utility-resumed {'success': 100, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Finished tls
+Starting e2e
+enrollment {'success': 100, 'fallback': 0, 'failure': 0, 'timeout': 0}
+full {'success': 100, 'fallback': 0, 'failure': 0, 'timeout': 0}
+resume {'success': 100, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Finished e2e
+Starting tls-resources
+device-full {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+device-resumed {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+utility-full {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+utility-resumed {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Finished tls-resources
+Starting fleet
+1 {'success': 3, 'fallback': 0, 'failure': 0, 'timeout': 0}
+10 {'success': 3, 'fallback': 0, 'failure': 0, 'timeout': 0}
+100 {'success': 3, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Finished fleet
+Starting credential-loss
+missing-device-e2e {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+missing-device-tls {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Finished credential-loss
+Starting combined-resources
+A/both {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+A/device {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+A/utility {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/both {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/device {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/utility {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/both {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/device {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/utility {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/both {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/device {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/utility {'success': 30, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Finished combined-resources
+Starting profiling
+A/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+A/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+A/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Finished profiling
+Starting observer-standard
+A/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+A/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+A/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Finished observer-standard
+Starting observer-minimal
+A/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+A/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+A/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/both {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/device {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/utility {'success': 10, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Finished observer-minimal
+Starting primary
+A/both {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+A/device {'success': 999, 'fallback': 0, 'failure': 1, 'timeout': 0}
+A/utility {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/both {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/device {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+B/utility {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/both {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+C/device {'success': 999, 'fallback': 0, 'failure': 1, 'timeout': 0}
+C/utility {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/both {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/device {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+D/utility {'success': 1000, 'fallback': 0, 'failure': 0, 'timeout': 0}
+Run primary exited 1. Examine the evidence before continuing.

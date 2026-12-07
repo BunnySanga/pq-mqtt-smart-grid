@@ -11,7 +11,6 @@ from pqgrid.e2e.keys import MasterKeys
 from pqgrid.e2e.session import Session
 from pqgrid.errors import CryptoError
 from pqgrid.mqtt.guard import BoundedLog
-from pqgrid.pasr.stek import StekKey
 from pqgrid.pasr.tickets import Ticket
 from pqgrid.policy import ResumeMode
 from pqgrid.suite import sig as sigmod
@@ -25,7 +24,7 @@ def test_no_secret_in_any_repr():
     objs = [s, MasterKeys(SECRET, SECRET, SECRET, b"sid"), _Pending(s, SECRET, b"th", b"mu", 0),
             StoredTicket(b"t", b"blob", SECRET, 0, ResumeMode.PSK, b"p", 1),
             Ticket(b"t", b"d", "c", b"p", 1, ResumeMode.PSK, 0, 0, 0, SECRET),
-            StekKey(1, SECRET, 0, 0), ZoneKey("z", 1, AeadAlg.AES256GCM, SECRET), GroupKey(1, SECRET, 0)]
+            ZoneKey("z", 1, AeadAlg.AES256GCM, SECRET), GroupKey(1, SECRET, 0)]
     for o in objs:
         r = repr(o)
         assert repr(SECRET) not in r and SECRET.hex() not in r and "5ec2e7" not in r, type(o).__name__

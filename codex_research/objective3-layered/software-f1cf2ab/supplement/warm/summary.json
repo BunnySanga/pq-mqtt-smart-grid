@@ -1,0 +1,346 @@
+{
+  "D/warm": {
+    "attempts": 10,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 10,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "alert_accept_ns": {
+        "max": 2581417,
+        "mean": 2026491.8,
+        "mean_block_bootstrap_95": null,
+        "median": 2054021.0,
+        "min": 1615459,
+        "n": 10,
+        "p95": 2581417
+      },
+      "alert_ack_verified_ns": {
+        "max": 2809917,
+        "mean": 2237624.8,
+        "mean_block_bootstrap_95": null,
+        "median": 2263583.0,
+        "min": 1791917,
+        "n": 10,
+        "p95": 2809917
+      },
+      "broker_cpu_ns": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0.0,
+        "min": 0,
+        "n": 10,
+        "p95": 0
+      },
+      "device_credential_bytes": {
+        "max": 166,
+        "mean": 166,
+        "mean_block_bootstrap_95": null,
+        "median": 166.0,
+        "min": 166,
+        "n": 10,
+        "p95": 166
+      },
+      "device_erases": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0.0,
+        "min": 0,
+        "n": 10,
+        "p95": 0
+      },
+      "device_flash_non_erased_bytes": {
+        "max": 3198,
+        "mean": 3196,
+        "mean_block_bootstrap_95": null,
+        "median": 3197.0,
+        "min": 3192,
+        "n": 10,
+        "p95": 3198
+      },
+      "device_flash_reserved": {
+        "max": 32768,
+        "mean": 32768,
+        "mean_block_bootstrap_95": null,
+        "median": 32768.0,
+        "min": 32768,
+        "n": 10,
+        "p95": 32768
+      },
+      "device_from_broker_stream_bytes": {
+        "max": 2235,
+        "mean": 2235,
+        "mean_block_bootstrap_95": null,
+        "median": 2235.0,
+        "min": 2235,
+        "n": 10,
+        "p95": 2235
+      },
+      "device_live_flash_bytes": {
+        "max": 1602,
+        "mean": 1601.1,
+        "mean_block_bootstrap_95": null,
+        "median": 1601.0,
+        "min": 1600,
+        "n": 10,
+        "p95": 1602
+      },
+      "device_programmed": {
+        "max": 1573,
+        "mean": 1572.1,
+        "mean_block_bootstrap_95": null,
+        "median": 1572.0,
+        "min": 1571,
+        "n": 10,
+        "p95": 1573
+      },
+      "device_system_cpu_ns": {
+        "max": 1078000,
+        "mean": 433800,
+        "mean_block_bootstrap_95": null,
+        "median": 136000.0,
+        "min": 0,
+        "n": 10,
+        "p95": 1078000
+      },
+      "device_tls_cache_bytes": {
+        "max": 1300,
+        "mean": 1299.1,
+        "mean_block_bootstrap_95": null,
+        "median": 1299.0,
+        "min": 1298,
+        "n": 10,
+        "p95": 1300
+      },
+      "device_tls_serialize_calls": {
+        "max": 12,
+        "mean": 12,
+        "mean_block_bootstrap_95": null,
+        "median": 12.0,
+        "min": 12,
+        "n": 10,
+        "p95": 12
+      },
+      "device_tls_serialize_wall_ns": {
+        "max": 180377,
+        "mean": 73775.5,
+        "mean_block_bootstrap_95": null,
+        "median": 49812.5,
+        "min": 36002,
+        "n": 10,
+        "p95": 180377
+      },
+      "device_to_broker_stream_bytes": {
+        "max": 2618,
+        "mean": 2618,
+        "mean_block_bootstrap_95": null,
+        "median": 2618.0,
+        "min": 2618,
+        "n": 10,
+        "p95": 2618
+      },
+      "device_user_cpu_ns": {
+        "max": 2522000,
+        "mean": 1584300,
+        "mean_block_bootstrap_95": null,
+        "median": 1672500.0,
+        "min": 583000,
+        "n": 10,
+        "p95": 2522000
+      },
+      "duplicate_alert_deliveries": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0.0,
+        "min": 0,
+        "n": 10,
+        "p95": 0
+      },
+      "durable_recovery_ns": {
+        "max": 2822833,
+        "mean": 2250645.7,
+        "mean_block_bootstrap_95": null,
+        "median": 2284479.0,
+        "min": 1802625,
+        "n": 10,
+        "p95": 2822833
+      },
+      "e2e_payload_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0.0,
+        "min": 0,
+        "n": 10,
+        "p95": 0
+      },
+      "handshake_publish_mqtt_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0.0,
+        "min": 0,
+        "n": 10,
+        "p95": 0
+      },
+      "intentional_stop_ns": {
+        "max": 356083,
+        "mean": 284225,
+        "mean_block_bootstrap_95": null,
+        "median": 280896.0,
+        "min": 212291,
+        "n": 10,
+        "p95": 356083
+      },
+      "new_tls_links": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1.0,
+        "min": 1,
+        "n": 10,
+        "p95": 1
+      },
+      "restart_inclusive_durable_ns": {
+        "max": 3131916,
+        "mean": 2534870.7,
+        "mean_block_bootstrap_95": null,
+        "median": 2602416.5,
+        "min": 2014916,
+        "n": 10,
+        "p95": 3131916
+      },
+      "total_both_links_stream_bytes": {
+        "max": 5329,
+        "mean": 5329,
+        "mean_block_bootstrap_95": null,
+        "median": 5329.0,
+        "min": 5329,
+        "n": 10,
+        "p95": 5329
+      },
+      "utility_credential_bytes": {
+        "max": 242,
+        "mean": 242,
+        "mean_block_bootstrap_95": null,
+        "median": 242.0,
+        "min": 242,
+        "n": 10,
+        "p95": 242
+      },
+      "utility_db_bytes": {
+        "max": 4096,
+        "mean": 4096,
+        "mean_block_bootstrap_95": null,
+        "median": 4096.0,
+        "min": 4096,
+        "n": 10,
+        "p95": 4096
+      },
+      "utility_device_rows": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1.0,
+        "min": 1,
+        "n": 10,
+        "p95": 1
+      },
+      "utility_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1.0,
+        "min": 1,
+        "n": 10,
+        "p95": 1
+      },
+      "utility_fenced_transactions": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0.0,
+        "min": 0,
+        "n": 10,
+        "p95": 0
+      },
+      "utility_from_broker_stream_bytes": {
+        "max": 295,
+        "mean": 295,
+        "mean_block_bootstrap_95": null,
+        "median": 295.0,
+        "min": 295,
+        "n": 10,
+        "p95": 295
+      },
+      "utility_system_cpu_ns": {
+        "max": 632000,
+        "mean": 108500,
+        "mean_block_bootstrap_95": null,
+        "median": 59500.0,
+        "min": 0,
+        "n": 10,
+        "p95": 632000
+      },
+      "utility_tls_cache_bytes": {
+        "max": 1301,
+        "mean": 1299.2,
+        "mean_block_bootstrap_95": null,
+        "median": 1299.0,
+        "min": 1298,
+        "n": 10,
+        "p95": 1301
+      },
+      "utility_tls_serialize_calls": {
+        "max": 10,
+        "mean": 10,
+        "mean_block_bootstrap_95": null,
+        "median": 10.0,
+        "min": 10,
+        "n": 10,
+        "p95": 10
+      },
+      "utility_tls_serialize_wall_ns": {
+        "max": 38209,
+        "mean": 34795.8,
+        "mean_block_bootstrap_95": null,
+        "median": 34353.5,
+        "min": 31916,
+        "n": 10,
+        "p95": 38209
+      },
+      "utility_to_broker_stream_bytes": {
+        "max": 181,
+        "mean": 181,
+        "mean_block_bootstrap_95": null,
+        "median": 181.0,
+        "min": 181,
+        "n": 10,
+        "p95": 181
+      },
+      "utility_user_cpu_ns": {
+        "max": 759000,
+        "mean": 530400,
+        "mean_block_bootstrap_95": null,
+        "median": 557500.0,
+        "min": 20000,
+        "n": 10,
+        "p95": 759000
+      },
+      "utility_wal_bytes": {
+        "max": 317272,
+        "mean": 317272,
+        "mean_block_bootstrap_95": null,
+        "median": 317272.0,
+        "min": 317272,
+        "n": 10,
+        "p95": 317272
+      }
+    }
+  }
+}

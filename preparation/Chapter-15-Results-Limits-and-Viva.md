@@ -1,5 +1,11 @@
 # Chapter 15: Results, Limitations, Objectives 2 and 3, and Viva Preparation
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** This is the chapter to read the night before the viva. After it you can:
 
 - state every result of Objective 1 with its evidence and its label;
@@ -13,9 +19,9 @@
 **Reading time:** about 60 minutes. Then practise §15.11 out loud.
 
 **Where the facts come from:** the report's Chapters 4 and 5; the results
-([OBJECTIVE1-REPORT.md](<../objective 1/results/OBJECTIVE1-REPORT.md>),
-[objective1.md](<../objective 1/results/objective1.md>),
-[objective1-scenarios.md](<../objective 1/results/objective1-scenarios.md>)); and, for the preview of Objectives 2 and 3,
+([OBJECTIVE1-REPORT.md](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/results/OBJECTIVE1-REPORT.md>),
+[objective1.md](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/results/objective1.md>),
+[objective1-scenarios.md](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/results/objective1-scenarios.md>)); and, for the preview of Objectives 2 and 3,
 the design document BalaMP-Master.md (§14, §15). Every number keeps its label: **[DOCKER]** measured in our testbed on a
 laptop, **[LIT]** from published measurements, **[ANALYTICAL]** calculated, **[SIM]** simulated.
 
@@ -91,7 +97,7 @@ This is the table you asked for in Chapter 1: what a device pays **to get online
 |---|---|---|---|
 | TLS 1.3 full handshake (hybrid, mutual ECDSA) | **4,695 B** [DOCKER T5] | 217 ms [ANALYTICAL from LIT] | Every TLS connection without a valid ticket |
 | … with MQTT CONNECT/CONNACK and two tickets | **6,262 B** [DOCKER T5] | | |
-| TLS resumed (still hybrid) | **3,613 B**; 4,438 B with CONNECT [DOCKER T5] | 41 ms | A reconnect within 2 hours |
+| TLS resumed (still hybrid) | **3,613 B**; 4,438 B with CONNECT [DOCKER T5] | 41 ms | An eligible reconnect in the historical two-hour-ticket experiment |
 | End-to-end handshake (CH + SH + DF + FIN) | **4,998 B** [DOCKER]; about 5.3 KB with MQTT and TLS [ANALYTICAL] | 91 ms | Every new end-to-end session |
 | **Cold start** (TLS + MQTT + end to end) | **about 11.6 KB** on the device's link [ANALYTICAL] | **308 ms** (1.05 s on a 125 MHz Cortex-M0+) | First start, reboot, power cut, policy change, every 7 days |
 
@@ -228,18 +234,19 @@ chunk sizes are already validated by validator rule 7), and the same SLH-DSA sig
 **The problem it solves:** every new end-to-end session is a full 4,998-byte, two-round-trip handshake (limitation 6).
 After a feeder-wide outage, thousands of devices do this at once.
 
-**The idea:** **policy-aware session resumption** (design document §14):
+**Current implementation:** stateful policy-aware resumption, with standard TLS hybrid recovery at both hops.
 
-| Part | What it does |
+| Part | Current behavior |
 |---|---|
-| **Tickets** | At the end of a full handshake the utility gives the device a ticket, sealed with a key only the utility holds; the device keeps it in flash |
-| **Single use** | Each ticket works once; the utility records "used" in its database **before** answering, so a replay after a crash is impossible. A ticket used twice raises a clone alarm |
-| **Two modes** | **PSK**: cheapest, no new key exchange, no forward secrecy. **PSK+KEM**: adds a fresh hybrid KEM, so forward secrecy is kept |
-| **Policy-aware** | The policy's `resume` field (today always `NONE`) says which mode each class may use. A class that receives commands may resume only with PSK+KEM, or not at all |
-| **Bound and capped** | A ticket is tied to the device, the current POLICY_INFO, the firmware version and the mode; any change invalidates it. Every chain of resumptions still ends with a full handshake within 7 days |
-| **One round trip** | Combined with persistent MQTT sessions and "finished carries data" |
+| Credential | Random public handle + secret PSK; one utility record per device |
+| Selected profile | PSK_KEM with fresh X-Wing; PSK-only is an explicit comparison |
+| Policy binding | Complete policy digest, identity, firmware, provisioning, expiry and inherited chain cap |
+| Rotation | Replace only after valid fresh DF; device stores only after verified NT |
+| Crash | Bounded retries; full independent authentication after unrecoverable NT loss |
+| Revocation | Blocks full and resumed authentication; stale backup also requires trusted reconciliation |
+| Timing | E2E data may travel in DF; total recovery includes TLS, MQTT, NT and durable commits |
 
-**Numbers from the full project** [DOCKER, full project; laptop]: full handshake 5,221 B; **PSK resume 761 B**
+**Historical sealed-ticket numbers from the full project, not the current v3 implementation** [DOCKER, full project; laptop]: full handshake 5,221 B; **PSK resume 761 B**
 (−85%); **PSK+KEM resume 3,097 B** (−41%). Time to the first protected message on a modelled NB-IoT link fell from
 8.25 s to 6.02 s (−27%) [SIM]. Note the honesty rule: the report's original "60–70% faster reconnection" was **not**
 confirmed (round trips, not computation, dominate latency), so no single percentage is claimed.
@@ -384,7 +391,7 @@ binding, and reads the `resume` field our policy format already has.
 | Anti-rollback counter | A version number in protected storage that only moves forward |
 | Trust anchor | A signing key built into every device's bootloader |
 | PASR-MQTT | Objective 3: policy-aware session resumption |
-| Ticket | A sealed token from the utility that allows one cheap resumption |
+| E2E resumption credential | A public random handle plus secret PSK; the utility holds one current record per device |
 | PSK / PSK+KEM | Resumption modes: without / with a fresh key exchange (forward secrecy) |
 
 ---

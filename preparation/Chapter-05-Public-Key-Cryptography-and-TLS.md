@@ -1,5 +1,11 @@
 # Chapter 5: Public-Key Cryptography and TLS 1.3
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can explain:
 
 - how two sides that have never met agree on a secret key over a network anyone can listen to;
@@ -17,11 +23,11 @@ at the end.
 
 **Where the facts come from:** the design document BalaMP-Master.md (§4.5, §6.1–§6.2, §7.1–§7.7, §8, §22.1), the
 report's Table 2.1 of algorithm sizes, and the code:
-[pqgrid/suite/hkem.py](<../objective 1/pqgrid/suite/hkem.py>),
-[pqgrid/suite/sig.py](<../objective 1/pqgrid/suite/sig.py>),
-[pqgrid/mqtt/tls.py](<../objective 1/pqgrid/mqtt/tls.py>),
-[pqgrid/mqtt/pki.py](<../objective 1/pqgrid/mqtt/pki.py>) and
-[pqgrid/mqtt/broker.py](<../objective 1/pqgrid/mqtt/broker.py>). TLS sizes marked [DOCKER T5] come from the full
+[pqgrid/suite/hkem.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/hkem.py>),
+[pqgrid/suite/sig.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/sig.py>),
+[pqgrid/mqtt/tls.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/tls.py>),
+[pqgrid/mqtt/pki.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/pki.py>) and
+[pqgrid/mqtt/broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>). TLS sizes marked [DOCKER T5] come from the full
 project's testbed, which used the same TLS setup as this build.
 
 ---
@@ -192,7 +198,7 @@ The answer is a **certificate**: a small document that says "this public key bel
 Each side checks the other's certificate against the CA's public key, which it already holds. This is called the
 **chain of trust**: you trust the CA, the CA vouches for the key, so you trust the key.
 
-### Our certificates (design document §4.5; [pki.py](<../objective 1/pqgrid/mqtt/pki.py>))
+### Our certificates (design document §4.5; [pki.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/pki.py>))
 
 | Certificate | Algorithm | Name | Lifetime | Notes |
 |---|---|---|---|---|
@@ -204,7 +210,7 @@ Each side checks the other's certificate against the CA's public key, which it a
 A leaf certificate (broker or device) is **394–426 bytes** [DOCKER]. Both sides send one in every full TLS handshake.
 
 **Pinned** means the device does not trust the long list of public CAs that a web browser trusts. It trusts only the
-CA certificates listed in its installed, signed policy ([tls.py](<../objective 1/pqgrid/mqtt/tls.py>),
+CA certificates listed in its installed, signed policy ([tls.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/tls.py>),
 `device_context_from_policy`). A new CA can be introduced later through a new signed policy (Chapter 13).
 
 ### The certificate-date problem, and our answer
@@ -298,7 +304,7 @@ library would offer only its class's suite (Chapter 4, §4.6).
 
 ## 5.8 Resumption: a cheaper reconnect
 
-A device that reconnects within **2 hours** (the ticket lifetime, 7,200 s [DOCKER T2]) can **resume**: it sends the
+In the historical experiment, a device with a still-valid **two-hour TLS ticket** (7,200 s [DOCKER T2]) could **resume**: it sends the
 ticket back in its ClientHello, and both sides skip the certificates and signatures. Two points matter:
 
 - Our resumption mode is **psk_dhe_ke**: it still runs a fresh hybrid key exchange. So a resumed connection is still
@@ -312,9 +318,9 @@ ticket back in its ClientHello, and both sides skip the certificates and signatu
 | Resumed handshake only | **3,613 B** |
 | Resumed + CONNECT/CONNACK + new tickets | **4,438 B** |
 
-After 2 hours the ticket has expired and the device pays the full handshake again. This is a standard TLS feature on
-the hop. It is **not** Objective 3: Objective 3 is about resuming our **end-to-end** session, which TLS knows nothing
-about.
+After that ticket expires, full TLS is required. TLS resumption belongs to each broker-facing hop. Current
+Objective 3 coordinates this standard mechanism with independent stateful E2E recovery; MQTT session persistence
+is a third, separate kind of state. Offline duration alone does not establish eligibility.
 
 ---
 
@@ -328,7 +334,7 @@ is caught by TLS 1.3 itself: the transcript, which both sides sign and MAC, woul
 client that never offered the hybrid group in the first place.)
 
 So the broker is **pinned**: its OpenSSL configuration offers and accepts only the hybrid groups
-`X25519MLKEM768:SecP256r1MLKEM768`, and only TLS 1.3 ([broker.py](<../objective 1/pqgrid/mqtt/broker.py>),
+`X25519MLKEM768:SecP256r1MLKEM768`, and only TLS 1.3 ([broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>),
 `hybrid_openssl_cnf`). Python's `ssl` module cannot choose TLS 1.3 groups, so the pin at the broker is what enforces
 it; OpenSSL 3.5 already offers X25519MLKEM768 first by default.
 
@@ -414,12 +420,12 @@ CONTROL messages. Chapter 12 shows how GRANT + SETPOINT avoids paying it for fre
 
 | What | Where |
 |---|---|
-| The hybrid KEM: KeyGen, Encaps, Decaps (ML-KEM-768 + X25519, X-Wing combiner) | [pqgrid/suite/hkem.py](<../objective 1/pqgrid/suite/hkem.py>) |
-| ML-DSA-65 sign and verify; SLH-DSA-SHA2-128s verify (through OpenSSL 3.5) | [pqgrid/suite/sig.py](<../objective 1/pqgrid/suite/sig.py>) |
-| TLS contexts: TLS 1.3 minimum, pinned CA set, no date check on devices | [pqgrid/mqtt/tls.py](<../objective 1/pqgrid/mqtt/tls.py>) |
-| The ECDSA P-256 CA, broker and device certificates | [pqgrid/mqtt/pki.py](<../objective 1/pqgrid/mqtt/pki.py>) |
-| The broker's hybrid-only OpenSSL configuration | [pqgrid/mqtt/broker.py](<../objective 1/pqgrid/mqtt/broker.py>), `hybrid_openssl_cnf` |
-| TLS session reuse on the device | [pqgrid/mqtt/device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>), `_Client` |
+| The hybrid KEM: KeyGen, Encaps, Decaps (ML-KEM-768 + X25519, X-Wing combiner) | [pqgrid/suite/hkem.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/hkem.py>) |
+| ML-DSA-65 sign and verify; SLH-DSA-SHA2-128s verify (through OpenSSL 3.5) | [pqgrid/suite/sig.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/sig.py>) |
+| TLS contexts: TLS 1.3 minimum, pinned CA set, no date check on devices | [pqgrid/mqtt/tls.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/tls.py>) |
+| The ECDSA P-256 CA, broker and device certificates | [pqgrid/mqtt/pki.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/pki.py>) |
+| The broker's hybrid-only OpenSSL configuration | [pqgrid/mqtt/broker.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/broker.py>), `hybrid_openssl_cnf` |
+| TLS session reuse on the device | [pqgrid/mqtt/device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>), `_Client` |
 
 The algorithms themselves come from the `cryptography` library (ML-KEM, ML-DSA, X25519, ECDSA) and from OpenSSL 3.5
 (TLS, and SLH-DSA, which `cryptography` does not provide yet).

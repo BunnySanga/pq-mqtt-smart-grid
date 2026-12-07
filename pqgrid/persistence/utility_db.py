@@ -2,8 +2,9 @@
 
 journal_mode = WAL, synchronous = FULL: a transaction commits entirely or not at all, and is on disk when the
 commit returns. Every promise is committed before it is communicated (P8):
-  * a consumed ticket before RS is built (I-8);
-  * a new STEK before a ticket is sealed under it;
+  * one current per-device credential, replaced after verified DF and before acceptance/NT;
+  * accepted alert IDs and payloads before the utility acknowledges them, live or in a handshake;
+  * an external restore generation before each SQLite commit (mismatch fails closed);
   * a command's sequence together with the queued, signed command, before it is sent (§13.6);
   * a revocation, a zone membership change and its new group keys;
   * a DR event before it is published (it is re-sent after a member re-establishes: M4);
@@ -30,13 +31,13 @@ from ..commands.codec import Command
 from ..commands.utility import CommandService, QueuedCommand, UtilityCommandStore
 from ..commands.zones import GroupKey, LogicalEvent, Zone, ZoneManager
 from ..e2e.handshake import UtilityEndpoint
-from ..errors import PolicyError
+from ..errors import EnvelopeError, PolicyError
 from ..fota.artifact import MAX_CHUNKS, MAX_PARTS, decode_manifest, split_signed
 from ..fota.publisher import Published, Publisher, Removal
 from ..fota.station import Artifact
 from ..keyring import UtilityKeyring
-from ..pasr.stek import StekKey, StekTable
-from ..pasr.tickets import TicketIssuer, UsedTickets
+from ..pasr.tickets import Ticket, TicketIssuer
+from ..errors import TicketReusedError
 from ..registry import DeviceRecord, Registry
 from ..suite.aead import AeadAlg
 from ..suite.hkem import HybridKeyPair
@@ -46,16 +47,18 @@ from ..wire import dec, dec_list, enc, enc_list, r8, r64, u8, u64
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS utility_epoch(id INTEGER PRIMARY KEY CHECK (id = 1), last_epoch INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS device_seq(device_id BLOB PRIMARY KEY, counter INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS alert_inbox(device_id BLOB NOT NULL, alert_id BLOB NOT NULL, payload BLOB NOT NULL,
+                                       PRIMARY KEY (device_id, alert_id));
 CREATE TABLE IF NOT EXISTS commands(
     device_id BLOB NOT NULL, cmd_seq BLOB NOT NULL, topic TEXT NOT NULL, body BLOB NOT NULL, sig BLOB NOT NULL,
     expires_at INTEGER NOT NULL, idempotent INTEGER NOT NULL, status BLOB,
     sends INTEGER NOT NULL DEFAULT 0, last_sid BLOB NOT NULL DEFAULT x'', provisioned_at INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (device_id, cmd_seq));
 CREATE INDEX IF NOT EXISTS commands_open ON commands(device_id, cmd_seq) WHERE status IS NULL;
-CREATE TABLE IF NOT EXISTS used_tickets(ticket_id BLOB PRIMARY KEY, expires_at INTEGER NOT NULL);
-CREATE INDEX IF NOT EXISTS used_tickets_expiry ON used_tickets(expires_at);
-CREATE TABLE IF NOT EXISTS stek(kid INTEGER PRIMARY KEY, key BLOB NOT NULL, created_at INTEGER NOT NULL,
-                                retire_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS pasr_credentials(device_id BLOB PRIMARY KEY, handle BLOB NOT NULL UNIQUE,
+                                           record BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS tls_cache(id INTEGER PRIMARY KEY CHECK (id = 1), credential BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS restore_fence(id INTEGER PRIMARY KEY CHECK (id = 1), value INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS registry(device_id BLOB PRIMARY KEY, dclass TEXT NOT NULL, e2e_pk BLOB NOT NULL,
                                     active INTEGER NOT NULL, max_packet INTEGER,
                                     provisioned_at INTEGER NOT NULL DEFAULT 0);
@@ -81,11 +84,11 @@ CREATE TABLE IF NOT EXISTS utility_keys(kind TEXT NOT NULL CHECK (kind IN ('kem'
                                         sk BLOB NOT NULL, PRIMARY KEY (kind, pk));
 """
 MAX_ANCHORS = 16
-DB_MODE = 0o600                                   # the database holds private keys and STEKs (P1-3)
+DB_MODE = 0o600                                   # the database holds private keys and per-device PSKs (P1-3)
 
 
 def require_owner_only(path: str) -> None:
-    """Codex audit P1-3: the utility database holds the utility's private keys and the STEKs, so its file and the
+    """Codex audit P1-3: the utility database holds the utility's private keys and per-device PSKs, so its file and the
     files SQLite keeps beside it (-wal, -shm, -journal) must belong to this process's user and be readable or
     writable by nobody else. Checked when a database (or a restored backup) is opened and when a backup is written;
     raises PermissionError otherwise."""
@@ -96,14 +99,18 @@ def require_owner_only(path: str) -> None:
             continue
         if st.st_uid != os.getuid() or stat.S_IMODE(st.st_mode) & 0o077:
             raise PermissionError(f"{f}: mode {stat.S_IMODE(st.st_mode):04o}, owner uid {st.st_uid}: the utility "
-                                  f"database holds private keys and STEKs and must be owner-only (chmod 600)")
+                                  f"database holds private keys and per-device PSKs and must be owner-only (chmod 600)")
 MAX_TOPICS = MAX_PARTS + MAX_CHUNKS
 
 
 class UtilityDB:
-    def __init__(self, path: str):
+    def __init__(self, path: str, *, fence_path: str | None = None):
         self.path = path
-        if not os.path.exists(path):                          # holds the STEK: owner-only (0600)
+        # Deployments MUST place this outside the database backup/rollback domain.
+        # The adjacent default is for local prototypes and does not fence whole-disk rollback.
+        self.fence_path = fence_path or path + ".fence"
+        self._poisoned = False
+        if not os.path.exists(path):                          # holds secrets: owner-only (0600)
             os.close(os.open(path, os.O_CREAT | os.O_RDWR, DB_MODE))
         require_owner_only(path)                              # an existing file, or a restored backup (P1-3)
         # One connection shared by the MQTT thread and the application: every statement and transaction runs
@@ -129,26 +136,113 @@ class UtilityDB:
             # so the publisher sends them once more rather than trusting a publication that may never have arrived.
             self.c.execute("ALTER TABLE artifacts ADD COLUMN confirmed INTEGER NOT NULL DEFAULT 0")
 
-    @contextmanager
-    def tx(self):
-        """One atomic, durable transaction."""
-        with self.lock:
-            self.c.execute("BEGIN IMMEDIATE")
+        existing = self.c.execute("SELECT value FROM restore_fence WHERE id=1").fetchone()
+        if existing is None:
+            if os.path.exists(self.fence_path):
+                self.c.close()
+                raise RuntimeError("restore fence exists without matching database: reconcile trusted state")
+            self._write_fence(0)
+            self.c.execute("INSERT INTO restore_fence VALUES (1, 0)")
+        self.check_fence()
+        # No dual-protocol fallback: old sealed credentials must do full authentication.
+        with self.tx() as c:
+            c.execute("DROP TABLE IF EXISTS used_tickets")
+            c.execute("DROP TABLE IF EXISTS stek")
+
+    def _read_fence(self) -> int:
+        require_owner_only(self.fence_path)
+        try:
+            with open(self.fence_path, "rb") as f:
+                raw = f.read(32)
+            return int(raw.decode("ascii"))
+        except (OSError, ValueError) as e:
+            raise RuntimeError("restore fence missing or invalid: refuse restored authority") from e
+
+    def _write_fence(self, value: int) -> None:
+        import tempfile
+        directory = os.path.dirname(os.path.abspath(self.fence_path))
+        fd, tmp = tempfile.mkstemp(prefix=".pasr-fence-", dir=directory)
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(str(value).encode("ascii"))
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.fence_path)
+            fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
             try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+        finally:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+
+    def check_fence(self) -> None:
+        with self.lock:
+            row = self.c.execute("SELECT value FROM restore_fence WHERE id=1").fetchone()
+            if self._poisoned or row is None or self._read_fence() != row[0]:
+                self._poisoned = True
+                raise RuntimeError("restore generation mismatch: stop and reconcile trusted registry and credentials")
+
+    @contextmanager
+    def tx(self, *, join=False):
+        """Atomic write, fenced against stale backups. One utility writer is supported.
+
+        Advance the external fence before COMMIT. A crash in that interval fails
+        closed on restart; availability requires trusted reconciliation.
+        """
+        with self.lock:
+            if join and self.c.in_transaction:  # A DF can commit its credential and inbox in one transaction.
                 yield self.c
+                return
+            self.c.execute("BEGIN IMMEDIATE")
+            advanced = False
+            try:
+                self.check_fence()
+                yield self.c
+                value = self.c.execute("SELECT value FROM restore_fence WHERE id=1").fetchone()[0] + 1
+                advanced = True
+                self._write_fence(value)
+                self.c.execute("UPDATE restore_fence SET value=? WHERE id=1", (value,))
+                self.c.execute("COMMIT")
             except BaseException:
-                self.c.execute("ROLLBACK")
+                if self.c.in_transaction:
+                    self.c.execute("ROLLBACK")
+                if advanced:
+                    self._poisoned = True
                 raise
-            self.c.execute("COMMIT")
 
     def execute(self, sql: str, params=()) -> list:
-        """One statement (its own durable transaction in autocommit mode); returns all rows."""
         with self.lock:
-            return self.c.execute(sql, params).fetchall()
+            if self.c.in_transaction:
+                return self.c.execute(sql, params).fetchall()
+            if sql.lstrip().upper().startswith(("SELECT", "PRAGMA")):
+                self.check_fence()
+                return self.c.execute(sql, params).fetchall()
+            with self.tx() as c:
+                return c.execute(sql, params).fetchall()
 
     def one(self, sql: str, params=()):
         rows = self.execute(sql, params)
         return rows[0] if rows else None
+
+    def alert_payload(self, device_id: bytes, alert_id: bytes) -> bytes | None:
+        row = self.one("SELECT payload FROM alert_inbox WHERE device_id=? AND alert_id=?", (device_id, alert_id))
+        return row[0] if row is not None else None
+
+    @contextmanager
+    def accept_alerts(self, device_id: bytes, alerts: list[tuple[bytes, bytes]]):
+        """Commit these alerts together with any credential issued while building their reply."""
+        with self.tx() as c:
+            duplicates = []
+            for aid, payload in alerts:
+                stored = self.alert_payload(device_id, aid)
+                if stored is None:
+                    c.execute("INSERT INTO alert_inbox VALUES (?, ?, ?)", (device_id, aid, payload))
+                elif stored != payload:
+                    raise EnvelopeError("alert ID already committed with a different payload")
+                duplicates.append(stored is not None)
+            yield duplicates
 
     # ------------------------------------------------------------------------------ rollout state (U-4)
     def save_policy(self, slot: str, signed: bytes, payload: bytes, anchors: dict, revoked) -> None:
@@ -180,7 +274,7 @@ class UtilityDB:
         self.execute("INSERT OR IGNORE INTO revoked_anchors VALUES (?)", (anchor,))
 
     def backup_to(self, path: str) -> None:
-        """A consistent copy (for restore tests: V-S1). It holds the same private keys and STEKs, so it is owner-only
+        """A consistent copy (for restore tests: V-S1). It holds the same private keys and per-device PSKs, so it is owner-only
         like the database (P1-3): created 0600 whatever the umask, and an existing file is narrowed to 0600 before
         anything is written into it (sqlite3.connect alone created it with the default mode, 0644 under umask 022).
         SQLite gives the copy's journal the copy's mode."""
@@ -200,43 +294,33 @@ class UtilityDB:
 
 
 # ====================================================================================================== PASR
-class SqlStekTable(StekTable):
+class SqlCredentials:
+    """One row per device; replacement and parent check share one SQLite transaction."""
     def __init__(self, db: UtilityDB):
-        super().__init__()
         self.db = db
-        for kid, key, created, retire in db.execute("SELECT kid, key, created_at, retire_at FROM stek"):
-            self._keys[kid] = StekKey(kid, key, created, retire)
-        if self._keys:
-            self._current = max(self._keys.values(), key=lambda k: k.created_at)
 
-    def _store_new(self, k: StekKey) -> None:
-        self.db.execute("INSERT OR REPLACE INTO stek VALUES (?, ?, ?, ?)", (k.kid, k.key, k.created_at, k.retire_at))
+    def get(self, blob: bytes) -> Ticket | None:
+        row = self.db.one("SELECT record FROM pasr_credentials WHERE handle=?", (blob,))
+        return Ticket.decode(row[0]) if row else None
 
-    def _store_retired(self, kids: list[int]) -> None:
-        with self.db.tx() as c:
-            c.executemany("DELETE FROM stek WHERE kid = ?", [(k,) for k in kids])
+    def replace(self, ticket: Ticket, parent: bytes | None) -> None:
+        with self.db.tx(join=True) as c:
+            row = c.execute("SELECT handle FROM pasr_credentials WHERE device_id=?", (ticket.device_id,)).fetchone()
+            if parent is not None and (row is None or row[0] != parent):
+                raise TicketReusedError("credential superseded: full authentication required")
+            # The live registry is authoritative even if another process changed it.
+            rec = c.execute("SELECT active, provisioned_at, dclass FROM registry WHERE device_id=?",
+                            (ticket.device_id,)).fetchone()
+            if rec is None or not rec[0] or rec[1] != ticket.provisioned_at or rec[2] != ticket.dclass:
+                raise TicketReusedError("device authorization changed during handshake")
+            c.execute("INSERT OR REPLACE INTO pasr_credentials VALUES (?, ?, ?)",
+                      (ticket.device_id, ticket.blob, ticket.encode()))
 
-
-class SqlUsedTickets(UsedTickets):
-    PRUNE_EVERY_S = 60                                     # E43
-
-    def __init__(self, db: UtilityDB):
-        super().__init__()
-        self.db = db
-        self._last_prune = float("-inf")
-
-    def consume(self, ticket_id: bytes, expires_at: int, now: int) -> bool:
-        if now - self._last_prune >= self.PRUNE_EVERY_S:
-            self.db.execute("DELETE FROM used_tickets WHERE expires_at <= ?", (now,))
-            self._last_prune = now
-        try:                                               # one insert, committed (fsync) before returning
-            self.db.execute("INSERT INTO used_tickets VALUES (?, ?)", (ticket_id, expires_at))
-        except sqlite3.IntegrityError:
-            return False
-        return True
+    def invalidate(self, device_id: bytes) -> None:
+        self.db.execute("DELETE FROM pasr_credentials WHERE device_id=?", (device_id,))
 
     def __len__(self) -> int:
-        return self.db.one("SELECT COUNT(*) FROM used_tickets")[0]
+        return self.db.one("SELECT COUNT(*) FROM pasr_credentials")[0]
 
 
 # ================================================================================================= commands
@@ -506,7 +590,7 @@ class UtilityNode:
                 and mldsa_public_bytes(self.commands.cmd_key) == p.utility_cmd_pk)
 
 
-def open_utility(path: str, policy, static, cmd_key, clock) -> UtilityNode:
+def open_utility(path: str, policy, static, cmd_key, clock, *, fence_path: str | None = None) -> UtilityNode:
     """A utility process whose durable state is the database at `path`. Opening it again is a restart. `policy` is
     the bootstrap configuration and (`static`, `cmd_key`) the bootstrap keys, added to the keyring. A newer policy
     the utility activated earlier (rollout state, U-4) is resumed from the database, re-verified against the anchors
@@ -514,7 +598,7 @@ def open_utility(path: str, policy, static, cmd_key, clock) -> UtilityNode:
     use are then taken from the keyring by the public keys the active policy names (DR-051): a restart after a key
     rotation resumes the new keys, and a policy whose private keys the utility does not hold is refused here
     (KeyringError) instead of starting a utility that no device can reach."""
-    db = UtilityDB(path)
+    db = UtilityDB(path, fence_path=fence_path)
     keyring = SqlKeyring(db)
     keyring.add(kem=static, cmd=cmd_key)
     stored = db.load_policy("active")
@@ -524,8 +608,9 @@ def open_utility(path: str, policy, static, cmd_key, clock) -> UtilityNode:
         if active.version > policy.version:
             policy = active
     static, cmd_key = keyring.keys_for(policy)
-    tickets = TicketIssuer(SqlStekTable(db), SqlUsedTickets(db))
-    endpoint = UtilityEndpoint(policy, static, SqlRegistry(db), clock=clock, tickets=tickets)
+    tickets = TicketIssuer(SqlCredentials(db))
+    endpoint = UtilityEndpoint(policy, static, SqlRegistry(db), clock=clock, tickets=tickets,
+                               state_guard=db.check_fence, alert_inbox=db)
     endpoint.retired = keyring.retired_kems(static.pk)
     commands = CommandService(endpoint, cmd_key, store=SqlCommandStore(db))
     return UtilityNode(db, endpoint, tickets, commands, SqlZoneManager(commands, db), keyring)

@@ -1,0 +1,39 @@
+{
+  "attempt_timeout_s": 30,
+  "benchmark_sha256": "0c1d624588c4848e7e081d68e04b8a98ccc9c2fb7425786f021f27e7b520e0bf",
+  "blocks": 3,
+  "broker_version": "mosquitto version 2.0.21",
+  "campaign_budget_s": null,
+  "client_openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "dependencies": {
+    "cryptography": "51.0.0",
+    "paho-mqtt": "2.1.0",
+    "pyOpenSSL": "26.5.1",
+    "pytest": "9.1.1"
+  },
+  "environment": "docker",
+  "experiment": "resources",
+  "limitations": [
+    "RSS endpoint samples bracket the connection probe; peaks are sampled, not exact",
+    "broker CPU is quantized by the OS clock tick",
+    "cache and flash counters cover this probe in the software stores"
+  ],
+  "memory": "Linux per-process RSS sampled during recovery (target 2 ms); Python tracemalloc separately counts Python allocations. Ignore this run's latency for timing comparisons.",
+  "observer": "standard",
+  "openssl_cli": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "profiling": "disabled",
+  "python": "3.13.5",
+  "quantile_method": "nearest rank",
+  "runtime_sha256": "e66c746415a08bacd75a199d400ffa7e12d1a23f740f8e3df884467ec6d8c1ec",
+  "schedule_seed": 301,
+  "schema_version": 1,
+  "scope": "single isolated TLS client role in its own process, broker separate, no E2E traffic",
+  "source_commit": "8deb9a938fb0b34c24d398a231e92fd351420f4e",
+  "sqlite": "3.46.1",
+  "timed_attempts_per_case": 30,
+  "tls_stream_counts": "per-hop encrypted TCP stream bytes, measured once at the local relay; no TCP/IP framing",
+  "uncertainty_method": "case-wise percentile bootstrap of successful block means (500 draws)",
+  "warmups_per_case": 0,
+  "workload": "live"
+}

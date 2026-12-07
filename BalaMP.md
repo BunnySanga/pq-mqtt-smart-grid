@@ -1,5 +1,10 @@
 # BalaMP — Final Design and Build Plan (v2.1)
 
+> **Historical baseline.** This document retains its original design/experiment context. The current
+> stateful recovery implementation is [documented here](docs/STATEFUL-PASR.md); updated-file and evidence status is in
+> [CLAUDE.md](CLAUDE.md). Old STEK, ticket-consumption, byte-count and timing statements are not current v3 results.
+
+
 **Project:** Post-Quantum Secure MQTT for Smart Grid Communication
 **Team 14:** Sanga Balanarsimha (231IT062) · C. Lohith Kumar Reddy (231IT016) · P. Pavan Kumar (231IT046)
 **Guide:** Dr. Bhawana Rudra · B.Tech IT, NIT Karnataka · Major Project IT449

@@ -62,7 +62,7 @@ def test_M2_resumed_session_ends_exactly_at_its_chain_expiry():
         proc.on_control(CTL, late_env)
     assert d.session is None and d.ticket is None and not d.can_resume() and actuated == [b"TRIP"]
     d.ticket = stale_ticket                                          # a copy of the same-chain ticket
-    with pytest.raises(TicketError, match="ticket expired"):
+    with pytest.raises(TicketError, match="credential expired"):
         world.utility.on_resume_hello(D1, d.resume_hello())
     d.ticket = None
     world.full(d)                                                    # full handshake: a new chain
@@ -122,7 +122,7 @@ def test_M2_device_with_a_lagging_clock_is_refused_then_recovers_through_the_res
     with pytest.raises(UnknownSessionError, match="chain expired") as e:
         world.utility.open_alert(T1, env)
     assert d.on_resync_hint(e.value.hint) and d.can_resume()
-    with pytest.raises(TicketError, match="ticket expired"):
+    with pytest.raises(TicketError, match="credential expired"):
         world.utility.on_resume_hello(D1, d.resume_hello())         # refused (not answered over MQTT: E49)
     d.ticket = None                                                  # the transport's fallback: full handshake
     world.full(d)

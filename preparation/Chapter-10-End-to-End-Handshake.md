@@ -1,5 +1,11 @@
 # Chapter 10: The End-to-End Handshake
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can walk through our end-to-end handshake step by step and byte by
 byte:
 
@@ -14,13 +20,16 @@ This is the longest technical chapter. Take it in two sittings if you need to: �
 
 **Reading time:** about 70 minutes. New words are in **bold** the first time and collected in the word list at the end.
 
+**Current full-project note:** v3 adds the complete canonical policy digest and a new key-schedule domain;
+its opaque-handle NT is 99 B for the documented fixture. The standalone Objective 1 transcript below is unchanged.
+
 **Where the facts come from:** the report's Chapter 3 (§3.5); the design document BalaMP-Master.md (§9); the results
-(§6); and the code: [pqgrid/e2e/handshake.py](<../objective 1/pqgrid/e2e/handshake.py>),
-[pqgrid/e2e/keys.py](<../objective 1/pqgrid/e2e/keys.py>),
-[pqgrid/suite/hkem.py](<../objective 1/pqgrid/suite/hkem.py>),
-[pqgrid/mqtt/device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>) and
-[pqgrid/mqtt/utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>). The sizes are pinned by
-[tests/unit/test_sizes.py](<../objective 1/tests/unit/test_sizes.py>).
+(§6); and the code: [pqgrid/e2e/handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>),
+[pqgrid/e2e/keys.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/keys.py>),
+[pqgrid/suite/hkem.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/hkem.py>),
+[pqgrid/mqtt/device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>) and
+[pqgrid/mqtt/utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>). The sizes are pinned by
+[tests/unit/test_sizes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/unit/test_sizes.py>).
 
 ---
 
@@ -77,7 +86,7 @@ Two round trips. After SH the device already has the session keys; after DF the 
 
 ## 10.4 Step 1: the client hello (CH)
 
-### What the device does ([handshake.py](<../objective 1/pqgrid/e2e/handshake.py>), `DeviceEndpoint.client_hello`)
+### What the device does ([handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>), `DeviceEndpoint.client_hello`)
 
 ```
  (pk_e, sk_e) ← HKEM.KeyGen()                        a throw-away hybrid key pair     → forward secrecy
@@ -194,7 +203,7 @@ both are inside `th2`.
        (MAC_U)    (MAC_D)    (8 B id)    (FIN)      alerts      commands        ACKs        zone-key requests
 ```
 
-([keys.py](<../objective 1/pqgrid/e2e/keys.py>)). Three things to notice:
+([keys.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/keys.py>)). Three things to notice:
 
 1. **`K_master` needs all three secrets.** Missing any one of them, you cannot compute it.
 2. **Its salt is the transcript hash `th2`**, which covers CH and SH completely, including both POLICY_INFOs. Change
@@ -226,7 +235,7 @@ publish it as a normal ALERT right after DF? Because MQTT keeps order only **wit
 
 How many alerts may ride in DF is limited by the **reply**: FIN carries one 69-byte ACK per alert, and FIN must fit the
 device's packet limit. So DF carries at most `min(64, (max_packet − 109) ÷ 69)` alerts
-([envelopes.py](<../objective 1/pqgrid/e2e/envelopes.py>), `df_alert_limit`): 64 for our 65,536-byte classes, 57 for
+([envelopes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/envelopes.py>), `df_alert_limit`): 64 for our 65,536-byte classes, 57 for
 `c2_meter` (4,096 B). Any others are sent as normal ALERTs right after FIN.
 
 ### What the utility checks (`on_finished`), in order
@@ -277,7 +286,7 @@ the acknowledged alerts from its outbox.
 zone keys, and any still-valid demand-response events. And the device sends any alerts that did not fit in DF.
 
 **FIN in this build, NT in the full project.** In the full three-objective design, the last message is NT (about 270
-B), which also carries a ticket for session resumption (Objective 3). Our build ends with FIN (47 B), so the full
+B in the historical sealed-ticket layout), which also carries a ticket for session resumption (Objective 3). Our build ends with FIN (47 B), so the full
 handshake here is 4,998 B instead of 5,221 B. CH, DF and the envelopes are the same; SH carries the resume mode `NONE`.
 
 ---
@@ -437,13 +446,13 @@ commands.
 
 | What | Where |
 |---|---|
-| Device side: `client_hello`, `on_server_hello`, `finished`, `on_final`, `on_resync_hint`, `end_expired_chain` | [pqgrid/e2e/handshake.py](<../objective 1/pqgrid/e2e/handshake.py>), `DeviceEndpoint` |
-| Utility side: `on_client_hello`, `on_finished`, duplicate cache, half-open states, `install_policy`, revocation | [pqgrid/e2e/handshake.py](<../objective 1/pqgrid/e2e/handshake.py>), `UtilityEndpoint` |
-| The key schedule | [pqgrid/e2e/keys.py](<../objective 1/pqgrid/e2e/keys.py>) |
-| The hybrid KEM | [pqgrid/suite/hkem.py](<../objective 1/pqgrid/suite/hkem.py>) |
-| Resending identical bytes; establishment; back-off | [pqgrid/mqtt/device_node.py](<../objective 1/pqgrid/mqtt/device_node.py>), `establish`, `_exchange`, `_connection_step` |
-| Answering on the `down` topic; the resync hint; the flush after FIN | [pqgrid/mqtt/utility_node.py](<../objective 1/pqgrid/mqtt/utility_node.py>), `_handshake`, `_alert_topic`, `_flush` |
-| Tests | [tests/security/test_handshake.py](<../objective 1/tests/security/test_handshake.py>), [tests/unit/test_sizes.py](<../objective 1/tests/unit/test_sizes.py>), [tests/security/test_restart.py](<../objective 1/tests/security/test_restart.py>), [tests/security/test_time_freshness.py](<../objective 1/tests/security/test_time_freshness.py>), [tests/security/test_chain_expiry.py](<../objective 1/tests/security/test_chain_expiry.py>) |
+| Device side: `client_hello`, `on_server_hello`, `finished`, `on_final`, `on_resync_hint`, `end_expired_chain` | [pqgrid/e2e/handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>), `DeviceEndpoint` |
+| Utility side: `on_client_hello`, `on_finished`, duplicate cache, half-open states, `install_policy`, revocation | [pqgrid/e2e/handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/handshake.py>), `UtilityEndpoint` |
+| The key schedule | [pqgrid/e2e/keys.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/e2e/keys.py>) |
+| The hybrid KEM | [pqgrid/suite/hkem.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/suite/hkem.py>) |
+| Resending identical bytes; establishment; back-off | [pqgrid/mqtt/device_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/device_node.py>), `establish`, `_exchange`, `_connection_step` |
+| Answering on the `down` topic; the resync hint; the flush after FIN | [pqgrid/mqtt/utility_node.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/pqgrid/mqtt/utility_node.py>), `_handshake`, `_alert_topic`, `_flush` |
+| Tests | [tests/security/test_handshake.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_handshake.py>), [tests/unit/test_sizes.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/unit/test_sizes.py>), [tests/security/test_restart.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_restart.py>), [tests/security/test_time_freshness.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_time_freshness.py>), [tests/security/test_chain_expiry.py](<https://github.com/BunnySanga/pq-mqtt-smart-grid-objective1/blob/c0b168fe9e7768f39f142f37bec6067b08aed652/tests/security/test_chain_expiry.py>) |
 
 ---
 

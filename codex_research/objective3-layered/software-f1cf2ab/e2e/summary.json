@@ -1,0 +1,899 @@
+{
+  "enrollment": {
+    "attempts": 100,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 100,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "CH_bytes": {
+        "max": 2493,
+        "mean": 2493,
+        "mean_block_bootstrap_95": [
+          2493,
+          2493
+        ],
+        "median": 2493.0,
+        "min": 2493,
+        "n": 100,
+        "p95": 2493
+      },
+      "DF_bytes": {
+        "max": 46,
+        "mean": 46,
+        "mean_block_bootstrap_95": [
+          46,
+          46
+        ],
+        "median": 46.0,
+        "min": 46,
+        "n": 100,
+        "p95": 46
+      },
+      "NT_bytes": {
+        "max": 99,
+        "mean": 99,
+        "mean_block_bootstrap_95": [
+          99,
+          99
+        ],
+        "median": 99.0,
+        "min": 99,
+        "n": 100,
+        "p95": 99
+      },
+      "SH_bytes": {
+        "max": 2415,
+        "mean": 2415,
+        "mean_block_bootstrap_95": [
+          2415,
+          2415
+        ],
+        "median": 2415.0,
+        "min": 2415,
+        "n": 100,
+        "p95": 2415
+      },
+      "boot_through_exchange_ns": {
+        "max": 7292083,
+        "mean": 3142523.25,
+        "mean_block_bootstrap_95": [
+          2929360.77,
+          3394068.67
+        ],
+        "median": 2786916.5,
+        "min": 1980916,
+        "n": 100,
+        "p95": 5103583
+      },
+      "device_boot_erases": {
+        "max": 8,
+        "mean": 8,
+        "mean_block_bootstrap_95": [
+          8,
+          8
+        ],
+        "median": 8.0,
+        "min": 8,
+        "n": 100,
+        "p95": 8
+      },
+      "device_boot_ns": {
+        "max": 144250,
+        "mean": 75799.11,
+        "mean_block_bootstrap_95": [
+          65123.73,
+          90880.37
+        ],
+        "median": 75541.5,
+        "min": 49500,
+        "n": 100,
+        "p95": 119500
+      },
+      "device_boot_programmed_bytes": {
+        "max": 34,
+        "mean": 34,
+        "mean_block_bootstrap_95": [
+          34,
+          34
+        ],
+        "median": 34.0,
+        "min": 34,
+        "n": 100,
+        "p95": 34
+      },
+      "device_cpu_including_boot_ns": {
+        "max": 1067209,
+        "mean": 607196.62,
+        "mean_block_bootstrap_95": [
+          546569.09,
+          682111.63
+        ],
+        "median": 596209.0,
+        "min": 469459,
+        "n": 100,
+        "p95": 896541
+      },
+      "device_cpu_ns_including_boot": {
+        "max": 1067209,
+        "mean": 607196.62,
+        "mean_block_bootstrap_95": [
+          546569.09,
+          682111.63
+        ],
+        "median": 596209.0,
+        "min": 469459,
+        "n": 100,
+        "p95": 896541
+      },
+      "device_credential_bytes": {
+        "max": 166,
+        "mean": 166,
+        "mean_block_bootstrap_95": [
+          166,
+          166
+        ],
+        "median": 166.0,
+        "min": 166,
+        "n": 100,
+        "p95": 166
+      },
+      "device_live_flash_bytes": {
+        "max": 206,
+        "mean": 206,
+        "mean_block_bootstrap_95": [
+          206,
+          206
+        ],
+        "median": 206.0,
+        "min": 206,
+        "n": 100,
+        "p95": 206
+      },
+      "device_reserved_flash_bytes": {
+        "max": 32768,
+        "mean": 32768,
+        "mean_block_bootstrap_95": [
+          32768,
+          32768
+        ],
+        "median": 32768.0,
+        "min": 32768,
+        "n": 100,
+        "p95": 32768
+      },
+      "e2e_confirmation_round_trips": {
+        "max": 2,
+        "mean": 2,
+        "mean_block_bootstrap_95": [
+          2,
+          2
+        ],
+        "median": 2.0,
+        "min": 2,
+        "n": 100,
+        "p95": 2
+      },
+      "e2e_messages": {
+        "max": 4,
+        "mean": 4,
+        "mean_block_bootstrap_95": [
+          4,
+          4
+        ],
+        "median": 4.0,
+        "min": 4,
+        "n": 100,
+        "p95": 4
+      },
+      "e2e_payload_bytes": {
+        "max": 5053,
+        "mean": 5053,
+        "mean_block_bootstrap_95": [
+          5053,
+          5053
+        ],
+        "median": 5053.0,
+        "min": 5053,
+        "n": 100,
+        "p95": 5053
+      },
+      "e2e_total_bytes": {
+        "max": 5053,
+        "mean": 5053,
+        "mean_block_bootstrap_95": [
+          5053,
+          5053
+        ],
+        "median": 5053.0,
+        "min": 5053,
+        "n": 100,
+        "p95": 5053
+      },
+      "exchange_erases": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": [
+          0,
+          0
+        ],
+        "median": 0.0,
+        "min": 0,
+        "n": 100,
+        "p95": 0
+      },
+      "exchange_programmed_bytes": {
+        "max": 206,
+        "mean": 206,
+        "mean_block_bootstrap_95": [
+          206,
+          206
+        ],
+        "median": 206.0,
+        "min": 206,
+        "n": 100,
+        "p95": 206
+      },
+      "exchange_wall_ns": {
+        "max": 7237750,
+        "mean": 3065533.66,
+        "mean_block_bootstrap_95": [
+          2861062.48,
+          3303145.31
+        ],
+        "median": 2701958.0,
+        "min": 1911791,
+        "n": 100,
+        "p95": 5050875
+      },
+      "utility_cpu_ns": {
+        "max": 2731125,
+        "mean": 860353.4,
+        "mean_block_bootstrap_95": [
+          756953.86,
+          972295.0800000001
+        ],
+        "median": 758708.5,
+        "min": 502542,
+        "n": 100,
+        "p95": 1365542
+      },
+      "utility_credential_bytes": {
+        "max": 242,
+        "mean": 242,
+        "mean_block_bootstrap_95": [
+          242,
+          242
+        ],
+        "median": 242.0,
+        "min": 242,
+        "n": 100,
+        "p95": 242
+      },
+      "utility_dispatch_cpu_ns": {
+        "max": 2731125,
+        "mean": 860353.4,
+        "mean_block_bootstrap_95": [
+          756953.86,
+          972295.0800000001
+        ],
+        "median": 758708.5,
+        "min": 502542,
+        "n": 100,
+        "p95": 1365542
+      },
+      "utility_fenced_transactions": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": [
+          1,
+          1
+        ],
+        "median": 1.0,
+        "min": 1,
+        "n": 100,
+        "p95": 1
+      }
+    }
+  },
+  "full": {
+    "attempts": 100,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 100,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "CH_bytes": {
+        "max": 2493,
+        "mean": 2493,
+        "mean_block_bootstrap_95": [
+          2493,
+          2493
+        ],
+        "median": 2493.0,
+        "min": 2493,
+        "n": 100,
+        "p95": 2493
+      },
+      "DF_bytes": {
+        "max": 46,
+        "mean": 46,
+        "mean_block_bootstrap_95": [
+          46,
+          46
+        ],
+        "median": 46.0,
+        "min": 46,
+        "n": 100,
+        "p95": 46
+      },
+      "FIN_bytes": {
+        "max": 47,
+        "mean": 47,
+        "mean_block_bootstrap_95": [
+          47,
+          47
+        ],
+        "median": 47.0,
+        "min": 47,
+        "n": 100,
+        "p95": 47
+      },
+      "SH_bytes": {
+        "max": 2412,
+        "mean": 2412,
+        "mean_block_bootstrap_95": [
+          2412,
+          2412
+        ],
+        "median": 2412.0,
+        "min": 2412,
+        "n": 100,
+        "p95": 2412
+      },
+      "boot_through_exchange_ns": {
+        "max": 5442791,
+        "mean": 2888401.23,
+        "mean_block_bootstrap_95": [
+          2683683.25,
+          3199610.47
+        ],
+        "median": 2564291.5,
+        "min": 1864250,
+        "n": 100,
+        "p95": 4755292
+      },
+      "device_boot_erases": {
+        "max": 8,
+        "mean": 0.32,
+        "mean_block_bootstrap_95": [
+          0.16,
+          0.4
+        ],
+        "median": 0.0,
+        "min": 0,
+        "n": 100,
+        "p95": 0
+      },
+      "device_boot_ns": {
+        "max": 130417,
+        "mean": 44140.45,
+        "mean_block_bootstrap_95": [
+          39299.64,
+          49465.51
+        ],
+        "median": 39999.5,
+        "min": 25208,
+        "n": 100,
+        "p95": 73042
+      },
+      "device_boot_programmed_bytes": {
+        "max": 34,
+        "mean": 1.36,
+        "mean_block_bootstrap_95": [
+          0.6799999999999999,
+          1.7
+        ],
+        "median": 0.0,
+        "min": 0,
+        "n": 100,
+        "p95": 0
+      },
+      "device_cpu_including_boot_ns": {
+        "max": 1208875,
+        "mean": 502335.78,
+        "mean_block_bootstrap_95": [
+          468532.06,
+          554828.7
+        ],
+        "median": 462707.5,
+        "min": 420416,
+        "n": 100,
+        "p95": 729958
+      },
+      "device_cpu_ns_including_boot": {
+        "max": 1208875,
+        "mean": 502335.78,
+        "mean_block_bootstrap_95": [
+          468532.06,
+          554828.7
+        ],
+        "median": 462707.5,
+        "min": 420416,
+        "n": 100,
+        "p95": 729958
+      },
+      "device_credential_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": [
+          0,
+          0
+        ],
+        "median": 0.0,
+        "min": 0,
+        "n": 100,
+        "p95": 0
+      },
+      "device_live_flash_bytes": {
+        "max": 24,
+        "mean": 24,
+        "mean_block_bootstrap_95": [
+          24,
+          24
+        ],
+        "median": 24.0,
+        "min": 24,
+        "n": 100,
+        "p95": 24
+      },
+      "device_reserved_flash_bytes": {
+        "max": 32768,
+        "mean": 32768,
+        "mean_block_bootstrap_95": [
+          32768,
+          32768
+        ],
+        "median": 32768.0,
+        "min": 32768,
+        "n": 100,
+        "p95": 32768
+      },
+      "e2e_confirmation_round_trips": {
+        "max": 2,
+        "mean": 2,
+        "mean_block_bootstrap_95": [
+          2,
+          2
+        ],
+        "median": 2.0,
+        "min": 2,
+        "n": 100,
+        "p95": 2
+      },
+      "e2e_messages": {
+        "max": 4,
+        "mean": 4,
+        "mean_block_bootstrap_95": [
+          4,
+          4
+        ],
+        "median": 4.0,
+        "min": 4,
+        "n": 100,
+        "p95": 4
+      },
+      "e2e_payload_bytes": {
+        "max": 4998,
+        "mean": 4998,
+        "mean_block_bootstrap_95": [
+          4998,
+          4998
+        ],
+        "median": 4998.0,
+        "min": 4998,
+        "n": 100,
+        "p95": 4998
+      },
+      "e2e_total_bytes": {
+        "max": 4998,
+        "mean": 4998,
+        "mean_block_bootstrap_95": [
+          4998,
+          4998
+        ],
+        "median": 4998.0,
+        "min": 4998,
+        "n": 100,
+        "p95": 4998
+      },
+      "exchange_erases": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": [
+          0,
+          0
+        ],
+        "median": 0.0,
+        "min": 0,
+        "n": 100,
+        "p95": 0
+      },
+      "exchange_programmed_bytes": {
+        "max": 24,
+        "mean": 24,
+        "mean_block_bootstrap_95": [
+          24,
+          24
+        ],
+        "median": 24.0,
+        "min": 24,
+        "n": 100,
+        "p95": 24
+      },
+      "exchange_wall_ns": {
+        "max": 5381791,
+        "mean": 2843387.88,
+        "mean_block_bootstrap_95": [
+          2639460.73,
+          3151009.2199999997
+        ],
+        "median": 2519021.0,
+        "min": 1838459,
+        "n": 100,
+        "p95": 4701500
+      },
+      "utility_cpu_ns": {
+        "max": 1915376,
+        "mean": 791484.36,
+        "mean_block_bootstrap_95": [
+          695793.87,
+          933775.65
+        ],
+        "median": 697479.0,
+        "min": 618876,
+        "n": 100,
+        "p95": 1178167
+      },
+      "utility_credential_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": [
+          0,
+          0
+        ],
+        "median": 0.0,
+        "min": 0,
+        "n": 100,
+        "p95": 0
+      },
+      "utility_dispatch_cpu_ns": {
+        "max": 1915376,
+        "mean": 791484.36,
+        "mean_block_bootstrap_95": [
+          695793.87,
+          933775.65
+        ],
+        "median": 697479.0,
+        "min": 618876,
+        "n": 100,
+        "p95": 1178167
+      },
+      "utility_fenced_transactions": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": [
+          1,
+          1
+        ],
+        "median": 1.0,
+        "min": 1,
+        "n": 100,
+        "p95": 1
+      }
+    }
+  },
+  "resume": {
+    "attempts": 100,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 100,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "DF_bytes": {
+        "max": 46,
+        "mean": 46,
+        "mean_block_bootstrap_95": [
+          46,
+          46
+        ],
+        "median": 46.0,
+        "min": 46,
+        "n": 100,
+        "p95": 46
+      },
+      "NT_bytes": {
+        "max": 99,
+        "mean": 99,
+        "mean_block_bootstrap_95": [
+          99,
+          99
+        ],
+        "median": 99.0,
+        "min": 99,
+        "n": 100,
+        "p95": 99
+      },
+      "RH_bytes": {
+        "max": 1386,
+        "mean": 1386,
+        "mean_block_bootstrap_95": [
+          1386,
+          1386
+        ],
+        "median": 1386.0,
+        "min": 1386,
+        "n": 100,
+        "p95": 1386
+      },
+      "RS_bytes": {
+        "max": 1226,
+        "mean": 1226,
+        "mean_block_bootstrap_95": [
+          1226,
+          1226
+        ],
+        "median": 1226.0,
+        "min": 1226,
+        "n": 100,
+        "p95": 1226
+      },
+      "boot_through_exchange_ns": {
+        "max": 4561750,
+        "mean": 2696046.25,
+        "mean_block_bootstrap_95": [
+          2542737.08,
+          2858441.27
+        ],
+        "median": 2480125.5,
+        "min": 1493333,
+        "n": 100,
+        "p95": 4107959
+      },
+      "device_boot_erases": {
+        "max": 4,
+        "mean": 3.84,
+        "mean_block_bootstrap_95": [
+          3.8,
+          3.92
+        ],
+        "median": 4.0,
+        "min": 0,
+        "n": 100,
+        "p95": 4
+      },
+      "device_boot_ns": {
+        "max": 423125,
+        "mean": 93154.97,
+        "mean_block_bootstrap_95": [
+          85087.0,
+          102950.44
+        ],
+        "median": 85187.0,
+        "min": 29750,
+        "n": 100,
+        "p95": 140834
+      },
+      "device_boot_programmed_bytes": {
+        "max": 240,
+        "mean": 230.4,
+        "mean_block_bootstrap_95": [
+          228,
+          235.2
+        ],
+        "median": 240.0,
+        "min": 0,
+        "n": 100,
+        "p95": 240
+      },
+      "device_cpu_including_boot_ns": {
+        "max": 1439125,
+        "mean": 462419.33,
+        "mean_block_bootstrap_95": [
+          431295.19,
+          503365.9
+        ],
+        "median": 427167.5,
+        "min": 345750,
+        "n": 100,
+        "p95": 620167
+      },
+      "device_cpu_ns_including_boot": {
+        "max": 1439125,
+        "mean": 462419.33,
+        "mean_block_bootstrap_95": [
+          431295.19,
+          503365.9
+        ],
+        "median": 427167.5,
+        "min": 345750,
+        "n": 100,
+        "p95": 620167
+      },
+      "device_credential_bytes": {
+        "max": 166,
+        "mean": 166,
+        "mean_block_bootstrap_95": [
+          166,
+          166
+        ],
+        "median": 166.0,
+        "min": 166,
+        "n": 100,
+        "p95": 166
+      },
+      "device_live_flash_bytes": {
+        "max": 206,
+        "mean": 206,
+        "mean_block_bootstrap_95": [
+          206,
+          206
+        ],
+        "median": 206.0,
+        "min": 206,
+        "n": 100,
+        "p95": 206
+      },
+      "device_reserved_flash_bytes": {
+        "max": 32768,
+        "mean": 32768,
+        "mean_block_bootstrap_95": [
+          32768,
+          32768
+        ],
+        "median": 32768.0,
+        "min": 32768,
+        "n": 100,
+        "p95": 32768
+      },
+      "e2e_confirmation_round_trips": {
+        "max": 2,
+        "mean": 2,
+        "mean_block_bootstrap_95": [
+          2,
+          2
+        ],
+        "median": 2.0,
+        "min": 2,
+        "n": 100,
+        "p95": 2
+      },
+      "e2e_messages": {
+        "max": 4,
+        "mean": 4,
+        "mean_block_bootstrap_95": [
+          4,
+          4
+        ],
+        "median": 4.0,
+        "min": 4,
+        "n": 100,
+        "p95": 4
+      },
+      "e2e_payload_bytes": {
+        "max": 2757,
+        "mean": 2757,
+        "mean_block_bootstrap_95": [
+          2757,
+          2757
+        ],
+        "median": 2757.0,
+        "min": 2757,
+        "n": 100,
+        "p95": 2757
+      },
+      "e2e_total_bytes": {
+        "max": 2757,
+        "mean": 2757,
+        "mean_block_bootstrap_95": [
+          2757,
+          2757
+        ],
+        "median": 2757.0,
+        "min": 2757,
+        "n": 100,
+        "p95": 2757
+      },
+      "exchange_erases": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": [
+          0,
+          0
+        ],
+        "median": 0.0,
+        "min": 0,
+        "n": 100,
+        "p95": 0
+      },
+      "exchange_programmed_bytes": {
+        "max": 239,
+        "mean": 239,
+        "mean_block_bootstrap_95": [
+          239,
+          239
+        ],
+        "median": 239.0,
+        "min": 239,
+        "n": 100,
+        "p95": 239
+      },
+      "exchange_wall_ns": {
+        "max": 4442333,
+        "mean": 2559210.81,
+        "mean_block_bootstrap_95": [
+          2415350.35,
+          2706915.44
+        ],
+        "median": 2357396.0,
+        "min": 1375291,
+        "n": 100,
+        "p95": 3770750
+      },
+      "utility_cpu_ns": {
+        "max": 1284792,
+        "mean": 655913.47,
+        "mean_block_bootstrap_95": [
+          603466.45,
+          720414.16
+        ],
+        "median": 630022.0,
+        "min": 424874,
+        "n": 100,
+        "p95": 892874
+      },
+      "utility_credential_bytes": {
+        "max": 242,
+        "mean": 242,
+        "mean_block_bootstrap_95": [
+          242,
+          242
+        ],
+        "median": 242.0,
+        "min": 242,
+        "n": 100,
+        "p95": 242
+      },
+      "utility_dispatch_cpu_ns": {
+        "max": 1284792,
+        "mean": 655913.47,
+        "mean_block_bootstrap_95": [
+          603466.45,
+          720414.16
+        ],
+        "median": 630022.0,
+        "min": 424874,
+        "n": 100,
+        "p95": 892874
+      },
+      "utility_fenced_transactions": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": [
+          1,
+          1
+        ],
+        "median": 1.0,
+        "min": 1,
+        "n": 100,
+        "p95": 1
+      }
+    }
+  }
+}

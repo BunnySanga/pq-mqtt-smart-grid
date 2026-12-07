@@ -1,0 +1,193 @@
+{"attempt_id": 0, "role": "device", "event": "tcp_start", "time_ns": 1636946620078, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 0, "role": "device", "event": "tcp_connected", "time_ns": 1636948355119, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 0, "role": "device", "event": "tls_start", "time_ns": 1636949654078, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 0, "role": "device", "event": "tls_client_complete", "time_ns": 1636954156828, "client_to_broker_bytes": 2480, "broker_to_client_bytes": 2396}
+{"attempt_id": 0, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1636956091578, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 0, "role": "device", "event": "cache_save_returned", "time_ns": 1636956582703, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 0, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1636957189036, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 0, "role": "device", "event": "successful_suback", "time_ns": 1636959053578, "client_to_broker_bytes": 2813, "broker_to_client_bytes": 3892}
+{"attempt_id": 0, "role": "device", "event": "successful_suback", "time_ns": 1636959534119, "client_to_broker_bytes": 2813, "broker_to_client_bytes": 3892}
+{"attempt_id": 0, "role": "device", "event": "tls_mode_validated", "time_ns": 1636959832536, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 0, "role": "device", "event": "probe_end", "time_ns": 1636959854286, "client_to_broker_bytes": 2813, "broker_to_client_bytes": 3892}
+{"attempt_id": 1, "role": "device", "event": "tcp_start", "time_ns": 1637615651161, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 1, "role": "device", "event": "tcp_connected", "time_ns": 1637616198995, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 1, "role": "device", "event": "tls_start", "time_ns": 1637616669911, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 1, "role": "device", "event": "tls_client_complete", "time_ns": 1637618424536, "client_to_broker_bytes": 2220, "broker_to_client_bytes": 1329}
+{"attempt_id": 1, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1637619229286, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 1, "role": "device", "event": "cache_save_returned", "time_ns": 1637619570120, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 1, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1637619781453, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 1, "role": "device", "event": "tls_mode_validated", "time_ns": 1637619982286, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 1, "role": "device", "event": "probe_end", "time_ns": 1637620055911, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 2, "role": "utility", "event": "tcp_start", "time_ns": 1638243612870, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 2, "role": "utility", "event": "tcp_connected", "time_ns": 1638244315870, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 2, "role": "utility", "event": "tls_start", "time_ns": 1638245403453, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 2, "role": "utility", "event": "tls_client_complete", "time_ns": 1638254258370, "client_to_broker_bytes": 1437, "broker_to_client_bytes": 2396}
+{"attempt_id": 2, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638256586578, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3808}
+{"attempt_id": 2, "role": "utility", "event": "cache_save_returned", "time_ns": 1638265970578, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3808}
+{"attempt_id": 2, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638267103662, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3808}
+{"attempt_id": 2, "role": "utility", "event": "successful_suback", "time_ns": 1638267843703, "client_to_broker_bytes": 2651, "broker_to_client_bytes": 3840}
+{"attempt_id": 2, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638267922620, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 2, "role": "utility", "event": "probe_end", "time_ns": 1638267935662, "client_to_broker_bytes": 2651, "broker_to_client_bytes": 3840}
+{"attempt_id": 3, "role": "utility", "event": "tcp_start", "time_ns": 1638913053162, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 3, "role": "utility", "event": "tcp_connected", "time_ns": 1638913476329, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 3, "role": "utility", "event": "tls_start", "time_ns": 1638915488662, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 3, "role": "utility", "event": "tls_client_complete", "time_ns": 1638916668454, "client_to_broker_bytes": 2140, "broker_to_client_bytes": 1329}
+{"attempt_id": 3, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638917169079, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 3, "role": "utility", "event": "cache_save_returned", "time_ns": 1638919185829, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 3, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638919387412, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 3, "role": "utility", "event": "successful_suback", "time_ns": 1638919775829, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 3, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638919825370, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 3, "role": "utility", "event": "probe_end", "time_ns": 1638919835704, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 4, "role": "device", "event": "tcp_start", "time_ns": 1638921150787, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 4, "role": "device", "event": "tcp_connected", "time_ns": 1638921327620, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 4, "role": "device", "event": "tls_start", "time_ns": 1638921646120, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 4, "role": "device", "event": "tls_client_complete", "time_ns": 1638922568579, "client_to_broker_bytes": 2220, "broker_to_client_bytes": 1329}
+{"attempt_id": 4, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1638922943412, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 4, "role": "device", "event": "cache_save_returned", "time_ns": 1638923161287, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 4, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638923280829, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 4, "role": "device", "event": "tls_mode_validated", "time_ns": 1638923427620, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 4, "role": "device", "event": "probe_end", "time_ns": 1638923600079, "client_to_broker_bytes": 2460, "broker_to_client_bytes": 2054}
+{"attempt_id": 5, "role": "device", "event": "tcp_start", "time_ns": 1638924611245, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 5, "role": "device", "event": "tcp_connected", "time_ns": 1638924767370, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 5, "role": "device", "event": "tls_start", "time_ns": 1638924882954, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 5, "role": "device", "event": "tls_client_complete", "time_ns": 1638926116995, "client_to_broker_bytes": 1437, "broker_to_client_bytes": 2396}
+{"attempt_id": 5, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1638926686537, "client_to_broker_bytes": 2584, "broker_to_client_bytes": 3808}
+{"attempt_id": 5, "role": "device", "event": "cache_save_returned", "time_ns": 1638926872245, "client_to_broker_bytes": 2584, "broker_to_client_bytes": 3808}
+{"attempt_id": 5, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638926969954, "client_to_broker_bytes": 2584, "broker_to_client_bytes": 3808}
+{"attempt_id": 5, "role": "device", "event": "tls_mode_validated", "time_ns": 1638927100662, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 5, "role": "device", "event": "probe_end", "time_ns": 1638927110245, "client_to_broker_bytes": 2584, "broker_to_client_bytes": 3808}
+{"attempt_id": 6, "role": "utility", "event": "tcp_start", "time_ns": 1638933996454, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 6, "role": "utility", "event": "tcp_connected", "time_ns": 1638934152162, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 6, "role": "utility", "event": "tls_start", "time_ns": 1638934393704, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 6, "role": "utility", "event": "tls_client_complete", "time_ns": 1638935526412, "client_to_broker_bytes": 2476, "broker_to_client_bytes": 2395}
+{"attempt_id": 6, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638936012120, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3807}
+{"attempt_id": 6, "role": "utility", "event": "cache_save_returned", "time_ns": 1638937284745, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3807}
+{"attempt_id": 6, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638937378287, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3807}
+{"attempt_id": 6, "role": "utility", "event": "successful_suback", "time_ns": 1638937882495, "client_to_broker_bytes": 2651, "broker_to_client_bytes": 3839}
+{"attempt_id": 6, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638937921495, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 6, "role": "utility", "event": "probe_end", "time_ns": 1638937926704, "client_to_broker_bytes": 2651, "broker_to_client_bytes": 3839}
+{"attempt_id": 7, "role": "utility", "event": "tcp_start", "time_ns": 1638942069537, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 7, "role": "utility", "event": "tcp_connected", "time_ns": 1638942184829, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 7, "role": "utility", "event": "tls_start", "time_ns": 1638943222120, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 7, "role": "utility", "event": "tls_client_complete", "time_ns": 1638943847620, "client_to_broker_bytes": 2220, "broker_to_client_bytes": 1329}
+{"attempt_id": 7, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638944129787, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 7, "role": "utility", "event": "cache_save_returned", "time_ns": 1638944960954, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 7, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638945075412, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 7, "role": "utility", "event": "successful_suback", "time_ns": 1638945313204, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 7, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638945346537, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 7, "role": "utility", "event": "probe_end", "time_ns": 1638945351287, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 8, "role": "device", "event": "tcp_start", "time_ns": 1638946221995, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 8, "role": "device", "event": "tcp_connected", "time_ns": 1638946332204, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 8, "role": "device", "event": "tls_start", "time_ns": 1638946416620, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 8, "role": "device", "event": "tls_client_complete", "time_ns": 1638947330454, "client_to_broker_bytes": 1437, "broker_to_client_bytes": 2395}
+{"attempt_id": 8, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1638947837579, "client_to_broker_bytes": 2582, "broker_to_client_bytes": 3807}
+{"attempt_id": 8, "role": "device", "event": "cache_save_returned", "time_ns": 1638947988620, "client_to_broker_bytes": 2582, "broker_to_client_bytes": 3807}
+{"attempt_id": 8, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638948070120, "client_to_broker_bytes": 2582, "broker_to_client_bytes": 3807}
+{"attempt_id": 8, "role": "device", "event": "tls_mode_validated", "time_ns": 1638948173620, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 8, "role": "device", "event": "probe_end", "time_ns": 1638948233829, "client_to_broker_bytes": 2651, "broker_to_client_bytes": 3807}
+{"attempt_id": 9, "role": "utility", "event": "tcp_start", "time_ns": 1638952221412, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 9, "role": "utility", "event": "tcp_connected", "time_ns": 1638952315995, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 9, "role": "utility", "event": "tls_start", "time_ns": 1638953435745, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 9, "role": "utility", "event": "tls_client_complete", "time_ns": 1638954001245, "client_to_broker_bytes": 2220, "broker_to_client_bytes": 1329}
+{"attempt_id": 9, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638954227162, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 9, "role": "utility", "event": "cache_save_returned", "time_ns": 1638955152579, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 9, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638955243287, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 9, "role": "utility", "event": "successful_suback", "time_ns": 1638955451704, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 9, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638955480620, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 9, "role": "utility", "event": "probe_end", "time_ns": 1638955484662, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 10, "role": "device", "event": "tcp_start", "time_ns": 1638956196620, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 10, "role": "device", "event": "tcp_connected", "time_ns": 1638956286870, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 10, "role": "device", "event": "tls_start", "time_ns": 1638956456329, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 10, "role": "device", "event": "tls_client_complete", "time_ns": 1638956994662, "client_to_broker_bytes": 2140, "broker_to_client_bytes": 1329}
+{"attempt_id": 10, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1638957247245, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 10, "role": "device", "event": "cache_save_returned", "time_ns": 1638957383204, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 10, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638957453954, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 10, "role": "device", "event": "tls_mode_validated", "time_ns": 1638957595995, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 10, "role": "device", "event": "probe_end", "time_ns": 1638957613245, "client_to_broker_bytes": 2460, "broker_to_client_bytes": 2109}
+{"attempt_id": 10, "role": "device", "event": "successful_suback", "time_ns": 1638957738662, "client_to_broker_bytes": 2460, "broker_to_client_bytes": 2109}
+{"attempt_id": 11, "role": "utility", "event": "tcp_start", "time_ns": 1638961925245, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 11, "role": "utility", "event": "tcp_connected", "time_ns": 1638962031787, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 11, "role": "utility", "event": "tls_start", "time_ns": 1638962212787, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 11, "role": "utility", "event": "tls_client_complete", "time_ns": 1638963054037, "client_to_broker_bytes": 2476, "broker_to_client_bytes": 2396}
+{"attempt_id": 11, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638963419204, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3808}
+{"attempt_id": 11, "role": "utility", "event": "cache_save_returned", "time_ns": 1638964492662, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3808}
+{"attempt_id": 11, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638964569829, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3808}
+{"attempt_id": 11, "role": "utility", "event": "successful_suback", "time_ns": 1638964766245, "client_to_broker_bytes": 2651, "broker_to_client_bytes": 3840}
+{"attempt_id": 11, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638964794662, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 11, "role": "utility", "event": "probe_end", "time_ns": 1638964798870, "client_to_broker_bytes": 2651, "broker_to_client_bytes": 3840}
+{"attempt_id": 12, "role": "device", "event": "tcp_start", "time_ns": 1638965491412, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 12, "role": "device", "event": "tcp_connected", "time_ns": 1638965576787, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 12, "role": "device", "event": "tls_start", "time_ns": 1638965753662, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 12, "role": "device", "event": "tls_client_complete", "time_ns": 1638966248954, "client_to_broker_bytes": 2220, "broker_to_client_bytes": 1329}
+{"attempt_id": 12, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1638966424412, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 12, "role": "device", "event": "cache_save_returned", "time_ns": 1638966553870, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 12, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638966621537, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 12, "role": "device", "event": "tls_mode_validated", "time_ns": 1638966698954, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 12, "role": "device", "event": "probe_end", "time_ns": 1638966771954, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 13, "role": "utility", "event": "tcp_start", "time_ns": 1638970666579, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 13, "role": "utility", "event": "tcp_connected", "time_ns": 1638970744329, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 13, "role": "utility", "event": "tls_start", "time_ns": 1638970902620, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 13, "role": "utility", "event": "tls_client_complete", "time_ns": 1638971653787, "client_to_broker_bytes": 1437, "broker_to_client_bytes": 2397}
+{"attempt_id": 13, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638972003662, "client_to_broker_bytes": 2526, "broker_to_client_bytes": 3809}
+{"attempt_id": 13, "role": "utility", "event": "cache_save_returned", "time_ns": 1638973103954, "client_to_broker_bytes": 2526, "broker_to_client_bytes": 3809}
+{"attempt_id": 13, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638973175620, "client_to_broker_bytes": 2526, "broker_to_client_bytes": 3809}
+{"attempt_id": 13, "role": "utility", "event": "successful_suback", "time_ns": 1638973344995, "client_to_broker_bytes": 2652, "broker_to_client_bytes": 3841}
+{"attempt_id": 13, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638973371787, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 13, "role": "utility", "event": "probe_end", "time_ns": 1638973375662, "client_to_broker_bytes": 2652, "broker_to_client_bytes": 3841}
+{"attempt_id": 14, "role": "device", "event": "tcp_start", "time_ns": 1638974043787, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 14, "role": "device", "event": "tcp_connected", "time_ns": 1638974135829, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 14, "role": "device", "event": "tls_start", "time_ns": 1638974209204, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 14, "role": "device", "event": "tls_client_complete", "time_ns": 1638974911954, "client_to_broker_bytes": 2480, "broker_to_client_bytes": 2396}
+{"attempt_id": 14, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1638975279870, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 14, "role": "device", "event": "cache_save_returned", "time_ns": 1638975405287, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 14, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638975466287, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 14, "role": "device", "event": "tls_mode_validated", "time_ns": 1638975535662, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 14, "role": "device", "event": "probe_end", "time_ns": 1638975574787, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 15, "role": "utility", "event": "tcp_start", "time_ns": 1638978757662, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 15, "role": "utility", "event": "tcp_connected", "time_ns": 1638978838287, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 15, "role": "utility", "event": "tls_start", "time_ns": 1638979945870, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 15, "role": "utility", "event": "tls_client_complete", "time_ns": 1638980428079, "client_to_broker_bytes": 2220, "broker_to_client_bytes": 1329}
+{"attempt_id": 15, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638980606120, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 15, "role": "utility", "event": "cache_save_returned", "time_ns": 1638981288662, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 15, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638981364204, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 15, "role": "utility", "event": "successful_suback", "time_ns": 1638981559579, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 15, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638981585620, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 15, "role": "utility", "event": "probe_end", "time_ns": 1638981588787, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 16, "role": "utility", "event": "tcp_start", "time_ns": 1638986739120, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 16, "role": "utility", "event": "tcp_connected", "time_ns": 1638986821037, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 16, "role": "utility", "event": "tls_start", "time_ns": 1638986987245, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 16, "role": "utility", "event": "tls_client_complete", "time_ns": 1638987732287, "client_to_broker_bytes": 2476, "broker_to_client_bytes": 2396}
+{"attempt_id": 16, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638988085829, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3808}
+{"attempt_id": 16, "role": "utility", "event": "cache_save_returned", "time_ns": 1638988744745, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3808}
+{"attempt_id": 16, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638988814037, "client_to_broker_bytes": 2525, "broker_to_client_bytes": 3808}
+{"attempt_id": 16, "role": "utility", "event": "successful_suback", "time_ns": 1638988996579, "client_to_broker_bytes": 2651, "broker_to_client_bytes": 3840}
+{"attempt_id": 16, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638989029787, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 16, "role": "utility", "event": "probe_end", "time_ns": 1638989033537, "client_to_broker_bytes": 2651, "broker_to_client_bytes": 3840}
+{"attempt_id": 17, "role": "utility", "event": "tcp_start", "time_ns": 1638991805579, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 17, "role": "utility", "event": "tcp_connected", "time_ns": 1638991886454, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 17, "role": "utility", "event": "tls_start", "time_ns": 1638992802787, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 17, "role": "utility", "event": "tls_client_complete", "time_ns": 1638993278370, "client_to_broker_bytes": 2220, "broker_to_client_bytes": 1329}
+{"attempt_id": 17, "role": "utility", "event": "serialized_ticket_at_cache", "time_ns": 1638993472454, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 17, "role": "utility", "event": "cache_save_returned", "time_ns": 1638994714454, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 17, "role": "utility", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638994784370, "client_to_broker_bytes": 2269, "broker_to_client_bytes": 2054}
+{"attempt_id": 17, "role": "utility", "event": "successful_suback", "time_ns": 1638994965787, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 17, "role": "utility", "event": "tls_mode_validated", "time_ns": 1638994991954, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 17, "role": "utility", "event": "probe_end", "time_ns": 1638994995787, "client_to_broker_bytes": 2395, "broker_to_client_bytes": 2086}
+{"attempt_id": 18, "role": "device", "event": "tcp_start", "time_ns": 1638995611745, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 18, "role": "device", "event": "tcp_connected", "time_ns": 1638995685620, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 18, "role": "device", "event": "tls_start", "time_ns": 1638995772912, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 18, "role": "device", "event": "tls_client_complete", "time_ns": 1638996252829, "client_to_broker_bytes": 2220, "broker_to_client_bytes": 1329}
+{"attempt_id": 18, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1638996436287, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 18, "role": "device", "event": "cache_save_returned", "time_ns": 1638996556995, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 18, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638996617954, "client_to_broker_bytes": 2323, "broker_to_client_bytes": 2054}
+{"attempt_id": 18, "role": "device", "event": "tls_mode_validated", "time_ns": 1638996740495, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": true, "requested_resumption": true}
+{"attempt_id": 18, "role": "device", "event": "probe_end", "time_ns": 1638996751829, "client_to_broker_bytes": 2460, "broker_to_client_bytes": 2054}
+{"attempt_id": 19, "role": "device", "event": "tcp_start", "time_ns": 1638997352995, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 19, "role": "device", "event": "tcp_connected", "time_ns": 1638997419370, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 19, "role": "device", "event": "tls_start", "time_ns": 1638997452745, "client_to_broker_bytes": 0, "broker_to_client_bytes": 0}
+{"attempt_id": 19, "role": "device", "event": "tls_client_complete", "time_ns": 1638998227412, "client_to_broker_bytes": 2480, "broker_to_client_bytes": 2396}
+{"attempt_id": 19, "role": "device", "event": "serialized_ticket_at_cache", "time_ns": 1638998564745, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 19, "role": "device", "event": "cache_save_returned", "time_ns": 1638998683662, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 19, "role": "device", "event": "mqtt_connack_peer_accept_observed", "time_ns": 1638998991454, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}
+{"attempt_id": 19, "role": "device", "event": "tls_mode_validated", "time_ns": 1638999057870, "version": "TLSv1.3", "group": "X25519MLKEM768", "cipher": "TLS_AES_256_GCM_SHA384", "session_reused": false, "requested_resumption": false}
+{"attempt_id": 19, "role": "device", "event": "probe_end", "time_ns": 1638999069495, "client_to_broker_bytes": 2583, "broker_to_client_bytes": 3808}

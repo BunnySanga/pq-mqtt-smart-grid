@@ -206,6 +206,9 @@ def test_a_policy_that_grows_the_outbox_reconnects_once_for_the_queue_bound(plan
     """Third Codex review, finding 7, over the broker: the outbox grows (CONNECT unchanged), so paho's queue bound must
     grow too, which paho allows only between connections: exactly one planned reconnect."""
     m = plant.add(M1, "smart_meter")
+    from pqgrid.persistence.flash import FlashSim
+    m.flash = FlashSim(pages=10)  # larger outbox plus durable TLS credentials needs extra capacity
+    plant.boot(m)
     v2 = with_class(plant, 2, "smart_meter", outbox_cap=4608)
     start(plant)
     with loops(plant, m):

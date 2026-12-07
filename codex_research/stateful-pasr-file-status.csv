@@ -1,0 +1,230 @@
+path,status,scope
+.dockerignore,unchanged,project file
+.gitignore,unchanged,project file
+BalaMP-Audit.md,unchanged,excluded historical report/result
+BalaMP-Master.md,updated,project file
+BalaMP-Rationale.md,updated,project file
+BalaMP.md,updated,project file
+Base Paper.pdf,unchanged,project file
+CLAUDE.md,added,project file
+IMPLEMENTATION-ROADMAP.md,updated,project file
+Reference Papers/2019-911.pdf,unchanged,project file
+Reference Papers/2026-1020.pdf,unchanged,project file
+Reference Papers/2511.02924v2.pdf,unchanged,project file
+Reference Papers/3664476.3670463.pdf,unchanged,project file
+Reference Papers/Samandari-Gritti-2023-Post-Quantum-Authentication-in-MQTT.pdf,unchanged,project file
+codex_research/Objective3-Layered-Evaluation-Execution-Plan.md,added,detailed evaluation execution plan; implementation and experiments pending
+codex_research/Objective3-Layered-Metrics-Plan.md,added,measurement plan and coverage audit; experiments pending
+codex_research/Objective3-Review-and-Results.md,added,project file
+codex_research/Objective3-Stateful-PASR-Implementation-Map.md,added,project file
+codex_research/objective3-review/benchmarks-before-dependency-upgrade.json,added,new review evidence
+codex_research/objective3-review/benchmarks-upgraded-first-pass.json,added,new review evidence
+codex_research/objective3-review/benchmarks.json,added,new review evidence
+codex_research/objective3-review/connect-targeted.txt,added,new review evidence
+codex_research/objective3-review/dependency-review.md,added,new review evidence
+codex_research/objective3-review/environment.json,added,new review evidence
+codex_research/objective3-review/fix-mutations.json,added,new review evidence
+codex_research/objective3-review/preserved-reports.json,added,new review evidence
+codex_research/objective3-review/pytest-before-dependency-upgrade.txt,added,new review evidence
+codex_research/objective3-review/pytest-final.txt,added,new review evidence
+codex_research/stateful-pasr-file-status.csv,added,project file
+codex_research/stateful-pasr-local-benchmark.json,added,project file
+design-validation/Dockerfile,unchanged,project file
+design-validation/README.md,updated,project file
+design-validation/broker/acl,unchanged,project file
+design-validation/broker/cert_compare.sh,unchanged,project file
+design-validation/broker/hybrid-only.cnf,unchanged,project file
+design-validation/broker/mosquitto.conf,unchanged,project file
+design-validation/broker/mosquitto_maxpkt.conf,unchanged,project file
+design-validation/broker/mosquitto_nodelay.conf,unchanged,project file
+design-validation/broker/mosquitto_nopersist.conf,unchanged,project file
+design-validation/broker/mosquitto_persist.conf,unchanged,project file
+design-validation/broker/mosquitto_pinned.conf,unchanged,project file
+design-validation/broker/mosquitto_plain.conf,unchanged,project file
+design-validation/broker/setup_pki.sh,unchanged,project file
+design-validation/broker/test_broker.py,unchanged,project file
+design-validation/broker/test_followup.py,unchanged,project file
+design-validation/broker/test_network_attacks.py,unchanged,project file
+design-validation/broker/test_paho_resume.py,unchanged,project file
+design-validation/constrained-audit/Dockerfile,unchanged,project file
+design-validation/constrained-audit/README.md,updated,project file
+design-validation/constrained-audit/analysis.py,unchanged,project file
+design-validation/constrained-audit/audit_state.py,unchanged,project file
+design-validation/constrained-audit/linkproxy.py,unchanged,project file
+design-validation/constrained-audit/mosquitto_audit.conf,unchanged,project file
+design-validation/constrained-audit/mosquitto_faketime.conf,unchanged,project file
+design-validation/constrained-audit/mosquitto_psk.conf,unchanged,project file
+design-validation/constrained-audit/pki_ecdsa.sh,unchanged,project file
+design-validation/constrained-audit/results/analysis.txt,unchanged,excluded historical report/result
+design-validation/constrained-audit/results/state.txt,unchanged,excluded historical report/result
+design-validation/constrained-audit/results/tls_time.txt,unchanged,excluded historical report/result
+design-validation/constrained-audit/results/transport.txt,unchanged,excluded historical report/result
+design-validation/constrained-audit/run_audit.sh,unchanged,project file
+design-validation/constrained-audit/test_tls_time.py,unchanged,project file
+design-validation/constrained-audit/test_transport.py,unchanged,project file
+design-validation/reference/bench.py,unchanged,project file
+design-validation/reference/pqgrid_ref/__init__.py,unchanged,project file
+design-validation/reference/pqgrid_ref/broadcast.py,unchanged,project file
+design-validation/reference/pqgrid_ref/e2e.py,unchanged,project file
+design-validation/reference/pqgrid_ref/fota.py,unchanged,project file
+design-validation/reference/pqgrid_ref/pasr.py,unchanged,project file
+design-validation/reference/pqgrid_ref/policy.py,unchanged,project file
+design-validation/reference/pqgrid_ref/suite.py,unchanged,project file
+design-validation/reference/pqgrid_ref/wire.py,unchanged,project file
+design-validation/reference/validate.py,unchanged,project file
+design-validation/results/bench.txt,unchanged,excluded historical report/result
+design-validation/results/broker.txt,unchanged,excluded historical report/result
+design-validation/results/hybrid_cost.txt,unchanged,excluded historical report/result
+design-validation/results/network.txt,unchanged,excluded historical report/result
+design-validation/results/signature_speed.txt,unchanged,excluded historical report/result
+design-validation/results/validate.txt,unchanged,excluded historical report/result
+design-validation/run_all.sh,unchanged,project file
+docker/pqgrid-tests.Dockerfile,updated,project file
+docker/substitute-ubuntu.Dockerfile,unchanged,project file
+docs/STATEFUL-PASR.md,added,project file
+docs/history/PASR-v2.2.md,added,project file
+objective 2 reference papers/2007.11427v3.pdf,unchanged,project file
+objective 2 reference papers/sensors-22-04148.pdf,unchanged,project file
+pqgrid/__init__.py,unchanged,project file
+pqgrid/commands/__init__.py,unchanged,project file
+pqgrid/commands/codec.py,unchanged,project file
+pqgrid/commands/device.py,unchanged,project file
+pqgrid/commands/utility.py,unchanged,project file
+pqgrid/commands/zones.py,unchanged,project file
+pqgrid/e2e/__init__.py,unchanged,project file
+pqgrid/e2e/envelopes.py,unchanged,project file
+pqgrid/e2e/handshake.py,updated,project file
+pqgrid/e2e/keys.py,updated,project file
+pqgrid/e2e/replay.py,unchanged,project file
+pqgrid/e2e/session.py,updated,project file
+pqgrid/errors.py,updated,project file
+pqgrid/fota/__init__.py,unchanged,project file
+pqgrid/fota/artifact.py,unchanged,project file
+pqgrid/fota/installer.py,unchanged,project file
+pqgrid/fota/merkle.py,unchanged,project file
+pqgrid/fota/policy_artifact.py,unchanged,project file
+pqgrid/fota/publisher.py,unchanged,project file
+pqgrid/fota/station.py,unchanged,project file
+pqgrid/keyring.py,unchanged,project file
+pqgrid/mqtt/__init__.py,unchanged,project file
+pqgrid/mqtt/broker.py,unchanged,project file
+pqgrid/mqtt/client.py,added,project file
+pqgrid/mqtt/device_node.py,updated,project file
+pqgrid/mqtt/guard.py,unchanged,project file
+pqgrid/mqtt/pki.py,unchanged,project file
+pqgrid/mqtt/tls.py,updated,project file
+pqgrid/mqtt/topics.py,unchanged,project file
+pqgrid/mqtt/utility_node.py,updated,project file
+pqgrid/pasr/__init__.py,updated,project file
+pqgrid/pasr/stek.py,deleted,project file
+pqgrid/pasr/tickets.py,updated,project file
+pqgrid/persistence/__init__.py,unchanged,project file
+pqgrid/persistence/atomic.py,unchanged,project file
+pqgrid/persistence/device.py,updated,project file
+pqgrid/persistence/flash.py,updated,project file
+pqgrid/persistence/tls_cache.py,added,project file
+pqgrid/persistence/utility_db.py,updated,project file
+pqgrid/policy/__init__.py,unchanged,project file
+pqgrid/policy/codec.py,unchanged,project file
+pqgrid/policy/engine.py,unchanged,project file
+pqgrid/policy/model.py,updated,project file
+pqgrid/policy/validator.py,unchanged,project file
+pqgrid/registry.py,unchanged,project file
+pqgrid/suite/__init__.py,unchanged,project file
+pqgrid/suite/aead.py,unchanged,project file
+pqgrid/suite/hkem.py,unchanged,project file
+pqgrid/suite/kdf.py,unchanged,project file
+pqgrid/suite/rand.py,unchanged,project file
+pqgrid/suite/sig.py,unchanged,project file
+pqgrid/wire.py,unchanged,project file
+preparation/Chapter-01-The-Whole-Story.md,updated,project file
+preparation/Chapter-02-Smart-Grid-and-Its-Messages.md,updated,project file
+preparation/Chapter-03-MQTT-From-Zero.md,updated,project file
+preparation/Chapter-04-Symmetric-Cryptography.md,updated,project file
+preparation/Chapter-05-Public-Key-Cryptography-and-TLS.md,updated,project file
+preparation/Chapter-06-Quantum-Threat-and-PQC.md,updated,project file
+preparation/Chapter-07-Problem-Approach-and-Objectives.md,updated,project file
+preparation/Chapter-08-Architecture-and-Threat-Model.md,updated,project file
+preparation/Chapter-09-Tiers-and-Signed-Policy.md,updated,project file
+preparation/Chapter-10-End-to-End-Handshake.md,updated,project file
+preparation/Chapter-11-ALERT-Tier.md,updated,project file
+preparation/Chapter-12-CONTROL-Tier.md,updated,project file
+preparation/Chapter-13-Policy-Updates-and-Robustness.md,updated,project file
+preparation/Chapter-14-Code-Tour-and-Docker.md,updated,project file
+preparation/Chapter-15-Results-Limits-and-Viva.md,updated,project file
+preparation/README.md,updated,project file
+pytest.ini,unchanged,project file
+requirements.txt,updated,project file
+results/OBJECTIVE1-REPORT.md,unchanged,excluded historical report/result
+results/objective1-scenarios.md,unchanged,excluded historical report/result
+results/objective1.md,unchanged,excluded historical report/result
+tests/conftest.py,unchanged,project file
+tests/integration/harness.py,unchanged,project file
+tests/integration/test_ca_rollover.py,unchanged,project file
+tests/integration/test_composed_attack.py,unchanged,project file
+tests/integration/test_connect_properties.py,updated,project file
+tests/integration/test_fota_mqtt.py,unchanged,project file
+tests/integration/test_mqtt.py,updated,project file
+tests/integration/test_orchestration.py,unchanged,project file
+tests/integration/test_publish_outage.py,unchanged,project file
+tests/integration/test_reprovision_mqtt.py,updated,project file
+tests/integration/test_tls_resumption.py,added,project file
+tests/security/test_adversarial_pasr_review.py,added,project file
+tests/security/test_alerts.py,unchanged,project file
+tests/security/test_anchor_lifecycle.py,unchanged,project file
+tests/security/test_anchors.py,unchanged,project file
+tests/security/test_chain_expiry.py,updated,project file
+tests/security/test_command_persistence.py,unchanged,project file
+tests/security/test_control.py,unchanged,project file
+tests/security/test_db_permissions.py,unchanged,project file
+tests/security/test_dr_power_loss.py,unchanged,project file
+tests/security/test_flash_capacity.py,updated,project file
+tests/security/test_fota.py,unchanged,project file
+tests/security/test_fota_recovery.py,unchanged,project file
+tests/security/test_fuzz.py,unchanged,project file
+tests/security/test_handshake.py,updated,project file
+tests/security/test_hygiene.py,updated,project file
+tests/security/test_key_rotation.py,unchanged,project file
+tests/security/test_policy_race.py,unchanged,project file
+tests/security/test_reprovision.py,updated,project file
+tests/security/test_republish.py,unchanged,project file
+tests/security/test_restart.py,updated,project file
+tests/security/test_restore_generation.py,added,project file
+tests/security/test_resume.py,updated,project file
+tests/security/test_review_flash_concurrency.py,added,project file
+tests/security/test_revocation.py,unchanged,project file
+tests/security/test_revocation_authority.py,unchanged,project file
+tests/security/test_secret_scrub.py,unchanged,project file
+tests/security/test_stateful_rotation.py,added,project file
+tests/security/test_time_freshness.py,updated,project file
+tests/security/test_utility_publish.py,unchanged,project file
+tests/security/test_zone_sync.py,unchanged,project file
+tests/security/test_zones_logical.py,unchanged,project file
+tests/unit/test_ca_trust.py,unchanged,project file
+tests/unit/test_commands.py,unchanged,project file
+tests/unit/test_connect_refusal.py,added,project file
+tests/unit/test_device_flash.py,unchanged,project file
+tests/unit/test_device_loop.py,unchanged,project file
+tests/unit/test_device_queue.py,unchanged,project file
+tests/unit/test_flash.py,unchanged,project file
+tests/unit/test_identifiers.py,unchanged,project file
+tests/unit/test_keys.py,unchanged,project file
+tests/unit/test_merkle.py,unchanged,project file
+tests/unit/test_pasr.py,updated,project file
+tests/unit/test_policy.py,unchanged,project file
+tests/unit/test_setpoint_ack.py,unchanged,project file
+tests/unit/test_sizes.py,updated,project file
+tests/unit/test_suite.py,unchanged,project file
+tests/unit/test_tls_cache.py,added,project file
+tests/unit/test_transport_units.py,unchanged,project file
+tests/unit/test_utility_db.py,updated,project file
+tests/unit/test_utility_inbox.py,unchanged,project file
+tests/unit/test_utility_loop.py,updated,project file
+tests/unit/test_vectors.py,updated,project file
+tests/unit/test_wire.py,unchanged,project file
+tests/vectors/xwing_draft11_vector1.json,unchanged,project file
+tools/bench_objective1.py,unchanged,project file
+tools/bench_objective3.py,added,project file
+tools/bench_recovery.py,added,project file
+tools/demo_objective1.py,unchanged,project file
+tools/mutation_check.py,updated,project file

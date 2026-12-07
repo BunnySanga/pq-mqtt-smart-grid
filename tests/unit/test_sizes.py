@@ -5,12 +5,10 @@ and the design cannot drift apart silently.
     ALERT envelope 137 B for a 64-byte payload               [DOCKER bench]
     DF alone 46 B · DF + one ALERT 193 B                      [ANALYTICAL, Appendix C]
 
-Resume and NT sizes are the v2.2 layout measured here (IMPLEMENTATION-ROADMAP §8.2). They differ from Master's
-v2.1 bench table (§9.4: PSK 337 + 110 + 42 + 266) by the 16-bit kid (+1), the DF bundle field (+4), the NT ACK
-field (+4, +1 kid) and the flat RS layout (−4, E17). Pinned so the layout cannot drift silently.
-    PSK resume (meter-0001 / smart_meter)   RH 338 · RS 106 · DF 46 · NT 271 = 761 B
-    PSK_KEM resume (der-0001 / der_ctrl)    RH 1,555 · RS 1,226 · DF 46 · NT 270 = 3,097 B
-    Full handshake with NT                  2,493 + 2,411 + 46 + 271 = 5,221 B
+Current stateful v3 sizes (no MQTT/TLS framing or bundled alerts):
+    PSK: 166 + 106 + 46 + 99 = 417 B (meter-0001 / smart_meter)
+    PSK_KEM: 1384 + 1226 + 46 + 99 = 2755 B (der-0001 / der_ctrl)
+Historical sealed-ticket report sizes are preserved in the reports, not asserted here.
 
 CONTROL (v2.2 layout, der-0001 / der_ctrl, measured here; Master Appendix C figures are [ANALYTICAL] and omit
 cmd_seq (C5) and the ZONEKEY aead field (DR-047)):
@@ -54,12 +52,12 @@ def _resume_sizes(world: World, did: bytes, dclass: str):
     return len(full), (len(rh), len(rs), len(df), len(nt))
 
 
-def test_resume_sizes_v22_layout(world: World):
+def test_resume_sizes_stateful_v3_layout(world: World):
     nt_full, psk = _resume_sizes(world, b"meter-0001", "smart_meter")
     _, psk_kem = _resume_sizes(world, b"der-0001", "der_ctrl")
-    assert nt_full == 271
-    assert psk == (338, 106, 46, 271) and sum(psk) == 761
-    assert psk_kem == (1555, 1226, 46, 270) and sum(psk_kem) == 3097
+    assert nt_full == 99
+    assert psk == (166, 106, 46, 99) and sum(psk) == 417
+    assert psk_kem == (1384, 1226, 46, 99) and sum(psk_kem) == 2755
 
 
 def test_control_sizes_v22_layout(world: World):

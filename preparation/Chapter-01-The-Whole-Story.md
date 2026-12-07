@@ -1,5 +1,11 @@
 # Chapter 1: The Whole Story in Plain Words
 
+> **Scope checked 2026-12-03.** Objective 1 explanations and measured results below describe the standalone
+> baseline. For the full project's implemented stateful Objective 3 recovery, use
+> [the current contract](../docs/STATEFUL-PASR.md) and [file/evidence status](../CLAUDE.md).
+> Earlier TLS lifetimes and performance figures are observations from that baseline, not universal guarantees.
+
+
 **Goal of this chapter.** After this chapter you can explain the whole project to a friend in two minutes: what
 problem we solve, what our idea is, what we built, and how we know it works. You will not know the details yet;
 every later chapter zooms into one part of this story.

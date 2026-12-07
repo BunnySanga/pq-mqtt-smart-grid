@@ -1,0 +1,34 @@
+{
+  "attempt_timeout_s": 150.0,
+  "benchmark_sha256": "9708f0f9dd1868dc43792e3fe3897df963cba5624df2bef189b4cadbe73edad9",
+  "blocks": 3,
+  "broker_version": "mosquitto version 2.0.21",
+  "campaign_budget_s": null,
+  "client_openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "dependencies": {
+    "cryptography": "51.0.0",
+    "paho-mqtt": "2.1.0",
+    "pyOpenSSL": "26.5.1",
+    "pytest": "9.1.1"
+  },
+  "environment": "docker",
+  "experiment": "fleet",
+  "limitations": [
+    "client reconstruction, utility and the driver share one Python process",
+    "client worker pool is capped at 16; reported delay includes the offer queue",
+    "local single-broker diagnostic; no distributed capacity claim"
+  ],
+  "openssl_cli": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "python": "3.13.5",
+  "quantile_method": "nearest rank",
+  "runtime_sha256": "e66c746415a08bacd75a199d400ffa7e12d1a23f740f8e3df884467ec6d8c1ec",
+  "schedule_seed": 301,
+  "schema_version": 1,
+  "scope": "1, 10 or 100 DER test clients offered together to an isolated real broker and one utility",
+  "source_commit": "8deb9a938fb0b34c24d398a231e92fd351420f4e",
+  "sqlite": "3.46.1",
+  "timed_attempts_per_case": 3,
+  "uncertainty_method": "case-wise percentile bootstrap of successful block means (500 draws)",
+  "warmups_per_case": 0
+}

@@ -17,7 +17,7 @@ Receivers check the tier from their **own** installed policy and that the topic'
 """
 from __future__ import annotations
 
-from ..errors import CryptoError, EnvelopeError, WireError
+from ..errors import CryptoError, EnvelopeError, ReplayError, WireError
 from ..policy.model import Tier
 from ..suite import aead
 from ..suite.kdf import ct_eq, h, mac
@@ -75,8 +75,8 @@ def envelope_sid(env: bytes) -> bytes:
     return sid
 
 
-def open_alert(policy, s: Session, topic: str, env: bytes) -> tuple[bytes, bytes, int]:
-    """Utility side. Returns (alert_id, payload, msg_seq). Replay check is two-phase (I-7)."""
+def authenticate_alert(policy, s: Session, topic: str, env: bytes, *, guard=None) -> tuple[bytes, bytes, int]:
+    """Authenticate and decode without consuming the sequence. The caller decides when acceptance commits."""
     try:
         t, sid, seq_b, ct = dec(env, 4)
         seq = r64(seq_b)
@@ -85,20 +85,28 @@ def open_alert(policy, s: Session, topic: str, env: bytes) -> tuple[bytes, bytes
     if t != T_ALERT or not ct_eq(sid, s.sid):
         raise EnvelopeError("not an alert for this session")
     _check_alert_topic(policy, topic, s)
-    guard = s.guard("ALERT", "up")
-    guard.validate(seq)                                   # phase 1: before decryption
+    if not seq:
+        raise ReplayError("zero alert sequence")
+    if guard is not None:
+        guard.validate(seq)
     try:
         pt = aead.open_(s.aead, s.key("ALERT", "up"), aead.counter_nonce(aead.DIR_ALERT_UP, seq), ct,
                         h(b"ALERT", topic.encode(), s.sid, seq_b))
     except CryptoError as e:
         raise EnvelopeError("alert failed authentication") from e
-    guard.accept(seq)                                     # phase 2: only after authentication
     try:
         alert_id, payload = dec(pt, 2)
     except WireError as e:
         raise EnvelopeError("malformed alert plaintext") from e
     if len(alert_id) != ALERT_ID_LEN:
         raise EnvelopeError("bad alert_id length")
+    return alert_id, payload, seq
+
+
+def open_alert(policy, s: Session, topic: str, env: bytes, *, guard=None) -> tuple[bytes, bytes, int]:
+    guard = s.guard("ALERT", "up") if guard is None else guard
+    alert_id, payload, seq = authenticate_alert(policy, s, topic, env, guard=guard)
+    guard.accept(seq)
     return alert_id, payload, seq
 
 

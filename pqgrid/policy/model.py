@@ -102,6 +102,12 @@ class Policy:
         from .engine import tier_for
         return tier_for(self, topic)
 
+    def digest(self) -> bytes:
+        """Bind the complete canonical policy, even when its ID/version is reused."""
+        from hashlib import sha256
+        from .codec import encode_policy
+        return sha256(encode_policy(self)).digest()
+
     def profile(self, dclass: str) -> ClassProfile:
         try:
             return self.classes[dclass]

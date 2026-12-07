@@ -247,7 +247,7 @@ def _sh_from_the_utility_key(w: World, d, ch: bytes, pinfo: bytes, mode: bytes) 
     n_u, nonce, now = os.urandom(32), os.urandom(12), int(w.t)
     inner = aead.seal(d.profile.aead, keys.k1_key(ss_e, ss_u, ch), nonce,
                       enc([ct_d, pinfo, mode, u64(now + 3600), u64(now)]), h(b"SH", ct_e, n_u))
-    th2 = h(ch, b"SH", ct_e, n_u, nonce, inner)
+    th2 = h(ch, b"SH", ct_e, n_u, nonce, inner, w.policy.digest())
     return enc([b"SH", ct_e, n_u, nonce, inner, keys.mac_u(keys.derive_master(th2, ss_e + ss_u + ss_d).kc_u, th2)])
 
 

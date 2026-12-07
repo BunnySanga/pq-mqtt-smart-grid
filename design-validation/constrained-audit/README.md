@@ -1,5 +1,10 @@
 # constrained-audit
 
+> **Historical baseline.** This document retains its original design/experiment context. The current
+> stateful recovery implementation is [documented here](../../docs/STATEFUL-PASR.md); updated-file and evidence status is in
+> [CLAUDE.md](../../CLAUDE.md). Old STEK, ticket-consumption, byte-count and timing statements are not current v3 results.
+
+
 Evidence behind [`../../BalaMP-Audit.md`](../../BalaMP-Audit.md): the constrained-IoT and smart-grid review of
 design v2.1. Everything runs **inside Docker**, with no host installs, no bind mounts, no `--privileged` and
 no host network.

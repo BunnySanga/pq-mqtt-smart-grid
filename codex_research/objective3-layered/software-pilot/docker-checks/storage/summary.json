@@ -1,0 +1,777 @@
+{
+  "1": {
+    "attempts": 1,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 1,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "backup_bytes": {
+        "max": 143360,
+        "mean": 143360,
+        "mean_block_bootstrap_95": null,
+        "median": 143360,
+        "min": 143360,
+        "n": 1,
+        "p95": 143360
+      },
+      "checkpoint_wall_ns": {
+        "max": 139583,
+        "mean": 139583,
+        "mean_block_bootstrap_95": null,
+        "median": 139583,
+        "min": 139583,
+        "n": 1,
+        "p95": 139583
+      },
+      "credential_index_bytes": {
+        "max": 8192,
+        "mean": 8192,
+        "mean_block_bootstrap_95": null,
+        "median": 8192,
+        "min": 8192,
+        "n": 1,
+        "p95": 8192
+      },
+      "credential_logical_payload_bytes": {
+        "max": 242,
+        "mean": 242,
+        "mean_block_bootstrap_95": null,
+        "median": 242,
+        "min": 242,
+        "n": 1,
+        "p95": 242
+      },
+      "credential_table_bytes": {
+        "max": 4096,
+        "mean": 4096,
+        "mean_block_bootstrap_95": null,
+        "median": 4096,
+        "min": 4096,
+        "n": 1,
+        "p95": 4096
+      },
+      "db_growth_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "devices": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "registry_only_db_bytes": {
+        "max": 143360,
+        "mean": 143360,
+        "mean_block_bootstrap_95": null,
+        "median": 143360,
+        "min": 143360,
+        "n": 1,
+        "p95": 143360
+      },
+      "registry_only_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "registry_only_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_after_checkpoint_db_bytes": {
+        "max": 143360,
+        "mean": 143360,
+        "mean_block_bootstrap_95": null,
+        "median": 143360,
+        "min": 143360,
+        "n": 1,
+        "p95": 143360
+      },
+      "with_credentials_after_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_after_checkpoint_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_before_checkpoint_db_bytes": {
+        "max": 143360,
+        "mean": 143360,
+        "mean_block_bootstrap_95": null,
+        "median": 143360,
+        "min": 143360,
+        "n": 1,
+        "p95": 143360
+      },
+      "with_credentials_before_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_before_checkpoint_wal_bytes": {
+        "max": 16512,
+        "mean": 16512,
+        "mean_block_bootstrap_95": null,
+        "median": 16512,
+        "min": 16512,
+        "n": 1,
+        "p95": 16512
+      }
+    }
+  },
+  "10": {
+    "attempts": 1,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 1,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "backup_bytes": {
+        "max": 159744,
+        "mean": 159744,
+        "mean_block_bootstrap_95": null,
+        "median": 159744,
+        "min": 159744,
+        "n": 1,
+        "p95": 159744
+      },
+      "checkpoint_wall_ns": {
+        "max": 138459,
+        "mean": 138459,
+        "mean_block_bootstrap_95": null,
+        "median": 138459,
+        "min": 138459,
+        "n": 1,
+        "p95": 138459
+      },
+      "credential_index_bytes": {
+        "max": 8192,
+        "mean": 8192,
+        "mean_block_bootstrap_95": null,
+        "median": 8192,
+        "min": 8192,
+        "n": 1,
+        "p95": 8192
+      },
+      "credential_logical_payload_bytes": {
+        "max": 2420,
+        "mean": 2420,
+        "mean_block_bootstrap_95": null,
+        "median": 2420,
+        "min": 2420,
+        "n": 1,
+        "p95": 2420
+      },
+      "credential_table_bytes": {
+        "max": 4096,
+        "mean": 4096,
+        "mean_block_bootstrap_95": null,
+        "median": 4096,
+        "min": 4096,
+        "n": 1,
+        "p95": 4096
+      },
+      "db_growth_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "devices": {
+        "max": 10,
+        "mean": 10,
+        "mean_block_bootstrap_95": null,
+        "median": 10,
+        "min": 10,
+        "n": 1,
+        "p95": 10
+      },
+      "registry_only_db_bytes": {
+        "max": 159744,
+        "mean": 159744,
+        "mean_block_bootstrap_95": null,
+        "median": 159744,
+        "min": 159744,
+        "n": 1,
+        "p95": 159744
+      },
+      "registry_only_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "registry_only_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_after_checkpoint_db_bytes": {
+        "max": 159744,
+        "mean": 159744,
+        "mean_block_bootstrap_95": null,
+        "median": 159744,
+        "min": 159744,
+        "n": 1,
+        "p95": 159744
+      },
+      "with_credentials_after_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_after_checkpoint_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_before_checkpoint_db_bytes": {
+        "max": 159744,
+        "mean": 159744,
+        "mean_block_bootstrap_95": null,
+        "median": 159744,
+        "min": 159744,
+        "n": 1,
+        "p95": 159744
+      },
+      "with_credentials_before_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_before_checkpoint_wal_bytes": {
+        "max": 16512,
+        "mean": 16512,
+        "mean_block_bootstrap_95": null,
+        "median": 16512,
+        "min": 16512,
+        "n": 1,
+        "p95": 16512
+      }
+    }
+  },
+  "100": {
+    "attempts": 1,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 1,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "backup_bytes": {
+        "max": 315392,
+        "mean": 315392,
+        "mean_block_bootstrap_95": null,
+        "median": 315392,
+        "min": 315392,
+        "n": 1,
+        "p95": 315392
+      },
+      "checkpoint_wall_ns": {
+        "max": 1535208,
+        "mean": 1535208,
+        "mean_block_bootstrap_95": null,
+        "median": 1535208,
+        "min": 1535208,
+        "n": 1,
+        "p95": 1535208
+      },
+      "credential_index_bytes": {
+        "max": 8192,
+        "mean": 8192,
+        "mean_block_bootstrap_95": null,
+        "median": 8192,
+        "min": 8192,
+        "n": 1,
+        "p95": 8192
+      },
+      "credential_logical_payload_bytes": {
+        "max": 24200,
+        "mean": 24200,
+        "mean_block_bootstrap_95": null,
+        "median": 24200,
+        "min": 24200,
+        "n": 1,
+        "p95": 24200
+      },
+      "credential_table_bytes": {
+        "max": 36864,
+        "mean": 36864,
+        "mean_block_bootstrap_95": null,
+        "median": 36864,
+        "min": 36864,
+        "n": 1,
+        "p95": 36864
+      },
+      "db_growth_bytes": {
+        "max": 32768,
+        "mean": 32768,
+        "mean_block_bootstrap_95": null,
+        "median": 32768,
+        "min": 32768,
+        "n": 1,
+        "p95": 32768
+      },
+      "devices": {
+        "max": 100,
+        "mean": 100,
+        "mean_block_bootstrap_95": null,
+        "median": 100,
+        "min": 100,
+        "n": 1,
+        "p95": 100
+      },
+      "registry_only_db_bytes": {
+        "max": 282624,
+        "mean": 282624,
+        "mean_block_bootstrap_95": null,
+        "median": 282624,
+        "min": 282624,
+        "n": 1,
+        "p95": 282624
+      },
+      "registry_only_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "registry_only_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_after_checkpoint_db_bytes": {
+        "max": 315392,
+        "mean": 315392,
+        "mean_block_bootstrap_95": null,
+        "median": 315392,
+        "min": 315392,
+        "n": 1,
+        "p95": 315392
+      },
+      "with_credentials_after_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_after_checkpoint_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_before_checkpoint_db_bytes": {
+        "max": 282624,
+        "mean": 282624,
+        "mean_block_bootstrap_95": null,
+        "median": 282624,
+        "min": 282624,
+        "n": 1,
+        "p95": 282624
+      },
+      "with_credentials_before_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_before_checkpoint_wal_bytes": {
+        "max": 53592,
+        "mean": 53592,
+        "mean_block_bootstrap_95": null,
+        "median": 53592,
+        "min": 53592,
+        "n": 1,
+        "p95": 53592
+      }
+    }
+  },
+  "1000": {
+    "attempts": 1,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 1,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "backup_bytes": {
+        "max": 1875968,
+        "mean": 1875968,
+        "mean_block_bootstrap_95": null,
+        "median": 1875968,
+        "min": 1875968,
+        "n": 1,
+        "p95": 1875968
+      },
+      "checkpoint_wall_ns": {
+        "max": 750291,
+        "mean": 750291,
+        "mean_block_bootstrap_95": null,
+        "median": 750291,
+        "min": 750291,
+        "n": 1,
+        "p95": 750291
+      },
+      "credential_index_bytes": {
+        "max": 57344,
+        "mean": 57344,
+        "mean_block_bootstrap_95": null,
+        "median": 57344,
+        "min": 57344,
+        "n": 1,
+        "p95": 57344
+      },
+      "credential_logical_payload_bytes": {
+        "max": 242000,
+        "mean": 242000,
+        "mean_block_bootstrap_95": null,
+        "median": 242000,
+        "min": 242000,
+        "n": 1,
+        "p95": 242000
+      },
+      "credential_table_bytes": {
+        "max": 299008,
+        "mean": 299008,
+        "mean_block_bootstrap_95": null,
+        "median": 299008,
+        "min": 299008,
+        "n": 1,
+        "p95": 299008
+      },
+      "db_growth_bytes": {
+        "max": 344064,
+        "mean": 344064,
+        "mean_block_bootstrap_95": null,
+        "median": 344064,
+        "min": 344064,
+        "n": 1,
+        "p95": 344064
+      },
+      "devices": {
+        "max": 1000,
+        "mean": 1000,
+        "mean_block_bootstrap_95": null,
+        "median": 1000,
+        "min": 1000,
+        "n": 1,
+        "p95": 1000
+      },
+      "registry_only_db_bytes": {
+        "max": 1531904,
+        "mean": 1531904,
+        "mean_block_bootstrap_95": null,
+        "median": 1531904,
+        "min": 1531904,
+        "n": 1,
+        "p95": 1531904
+      },
+      "registry_only_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "registry_only_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_after_checkpoint_db_bytes": {
+        "max": 1875968,
+        "mean": 1875968,
+        "mean_block_bootstrap_95": null,
+        "median": 1875968,
+        "min": 1875968,
+        "n": 1,
+        "p95": 1875968
+      },
+      "with_credentials_after_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_after_checkpoint_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_before_checkpoint_db_bytes": {
+        "max": 1531904,
+        "mean": 1531904,
+        "mean_block_bootstrap_95": null,
+        "median": 1531904,
+        "min": 1531904,
+        "n": 1,
+        "p95": 1531904
+      },
+      "with_credentials_before_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_before_checkpoint_wal_bytes": {
+        "max": 366712,
+        "mean": 366712,
+        "mean_block_bootstrap_95": null,
+        "median": 366712,
+        "min": 366712,
+        "n": 1,
+        "p95": 366712
+      }
+    }
+  },
+  "10000": {
+    "attempts": 1,
+    "outcomes": {
+      "failure": 0,
+      "fallback": 0,
+      "success": 1,
+      "timeout": 0
+    },
+    "successful_metrics": {
+      "backup_bytes": {
+        "max": 17461248,
+        "mean": 17461248,
+        "mean_block_bootstrap_95": null,
+        "median": 17461248,
+        "min": 17461248,
+        "n": 1,
+        "p95": 17461248
+      },
+      "checkpoint_wall_ns": {
+        "max": 4485458,
+        "mean": 4485458,
+        "mean_block_bootstrap_95": null,
+        "median": 4485458,
+        "min": 4485458,
+        "n": 1,
+        "p95": 4485458
+      },
+      "credential_index_bytes": {
+        "max": 495616,
+        "mean": 495616,
+        "mean_block_bootstrap_95": null,
+        "median": 495616,
+        "min": 495616,
+        "n": 1,
+        "p95": 495616
+      },
+      "credential_logical_payload_bytes": {
+        "max": 2420000,
+        "mean": 2420000,
+        "mean_block_bootstrap_95": null,
+        "median": 2420000,
+        "min": 2420000,
+        "n": 1,
+        "p95": 2420000
+      },
+      "credential_table_bytes": {
+        "max": 2940928,
+        "mean": 2940928,
+        "mean_block_bootstrap_95": null,
+        "median": 2940928,
+        "min": 2940928,
+        "n": 1,
+        "p95": 2940928
+      },
+      "db_growth_bytes": {
+        "max": 3424256,
+        "mean": 3424256,
+        "mean_block_bootstrap_95": null,
+        "median": 3424256,
+        "min": 3424256,
+        "n": 1,
+        "p95": 3424256
+      },
+      "devices": {
+        "max": 10000,
+        "mean": 10000,
+        "mean_block_bootstrap_95": null,
+        "median": 10000,
+        "min": 10000,
+        "n": 1,
+        "p95": 10000
+      },
+      "registry_only_db_bytes": {
+        "max": 14036992,
+        "mean": 14036992,
+        "mean_block_bootstrap_95": null,
+        "median": 14036992,
+        "min": 14036992,
+        "n": 1,
+        "p95": 14036992
+      },
+      "registry_only_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "registry_only_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_after_checkpoint_db_bytes": {
+        "max": 17461248,
+        "mean": 17461248,
+        "mean_block_bootstrap_95": null,
+        "median": 17461248,
+        "min": 17461248,
+        "n": 1,
+        "p95": 17461248
+      },
+      "with_credentials_after_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_after_checkpoint_wal_bytes": {
+        "max": 0,
+        "mean": 0,
+        "mean_block_bootstrap_95": null,
+        "median": 0,
+        "min": 0,
+        "n": 1,
+        "p95": 0
+      },
+      "with_credentials_before_checkpoint_db_bytes": {
+        "max": 14036992,
+        "mean": 14036992,
+        "mean_block_bootstrap_95": null,
+        "median": 14036992,
+        "min": 14036992,
+        "n": 1,
+        "p95": 14036992
+      },
+      "with_credentials_before_checkpoint_fence_bytes": {
+        "max": 1,
+        "mean": 1,
+        "mean_block_bootstrap_95": null,
+        "median": 1,
+        "min": 1,
+        "n": 1,
+        "p95": 1
+      },
+      "with_credentials_before_checkpoint_wal_bytes": {
+        "max": 3464952,
+        "mean": 3464952,
+        "mean_block_bootstrap_95": null,
+        "median": 3464952,
+        "min": 3464952,
+        "n": 1,
+        "p95": 3464952
+      }
+    }
+  }
+}
